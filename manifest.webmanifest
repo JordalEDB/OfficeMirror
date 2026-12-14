@@ -2,7 +2,7 @@
   "id": "./",
   "name": "OfficeMirror – Jordal EDB",
   "short_name": "OfficeMirror",
-  "description": "Rear-view mirror & door guard. Noise-cancelling headphones don't cancel colleagues.",
+  "description": "Rear-view mirror and door guard. Noise-cancelling headphones don't cancel colleagues.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
