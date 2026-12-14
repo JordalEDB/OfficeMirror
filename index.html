@@ -1,0 +1,2183 @@
+<!DOCTYPE html>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.17" data-build="2026-12-14 11:48"><head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="OfficeMirror">
+<meta name="theme-color" content="#121212">
+<link rel="apple-touch-icon" id="touchIcon" href="">
+<meta name="application-name" content="OfficeMirror - Jordal EDB">
+<meta name="version" content="v1.10.17">
+<title>OfficeMirror v1.10.17 – Jordal EDB</title>
+<link rel="icon" id="favicon" href="">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; background: #121212; color: #eee; padding: 16px;
+         padding: max(16px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(16px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+         -webkit-text-size-adjust: 100%; }
+  .panel { background: #1e1e1e; padding: 18px; border-radius: 10px; max-width: 560px; border: 1px solid #333; margin: 0 auto; }
+  .header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; border-bottom: 1px solid #2c2c2c; padding-bottom: 12px; }
+  .header-left { display: flex; align-items: center; gap: 12px; }
+  .logo-tile { background: #fff; border-radius: 8px; padding: 3px 4px 2px; display: flex; align-items: center; justify-content: center; }
+  .logo-tile img { width: 62px; height: 38px; display: block; }
+  .header-title h3 { font-size: 19px; color: #fff; position: relative; display: inline-block; cursor: help; }
+  .header-title h3::after { content: "?"; display: inline-block; margin-left: 6px; width: 15px; height: 15px; line-height: 15px; text-align: center; font-size: 10px; border-radius: 50%; background: #333; color: #aaa; vertical-align: middle; }
+  .header-title span { font-size: 12px; color: #888; }
+  .header-title .tagline { display: block; font-size: 12.5px; color: #f59e0b; font-style: italic; margin-top: 2px; }
+  .header-title .tip { position: absolute; left: 0; top: calc(100% + 8px); width: 330px; background: #18222f; border: 1px solid #2b5485; color: #dde6f0; border-radius: 8px; padding: 10px 12px; font-size: 12.5px; font-weight: normal; line-height: 1.5; box-shadow: 0 6px 20px rgba(0,0,0,.6); opacity: 0; visibility: hidden; transition: opacity .15s; z-index: 50; pointer-events: none; }
+  .header-title h3:hover .tip, .header-title h3.show .tip { opacity: 1; visibility: visible; }
+  .header-title .tip b { color: #f59e0b; }
+  .pin-steps { margin: 6px 0 0 18px; font-size: 12px; color: #bbb; line-height: 1.6; }
+  .pin-steps b { color: #eee; }
+  input[readonly] { font-family: Consolas, monospace; font-size: 11.5px; color: #9fb3c8; }
+  .header-actions { display: flex; align-items: flex-start; gap: 8px; }
+  .stamp { background: #183556; color: #f59e0b; border: 1px solid #2b5485; padding: 3px 8px; border-radius: 6px; font-family: Consolas, monospace; font-size: 10.5px; line-height: 1.35; text-align: right; white-space: nowrap; }
+  .stamp b { font-size: 12px; }
+  .stamp span { color: #9fb3c8; }
+  .share-btn { display: inline-flex; align-items: center; gap: 6px; background: #262626; color: #eee; border: 1px solid #444; padding: 6px 10px; border-radius: 6px; font-size: 12px; font-weight: 600; cursor: pointer; white-space: nowrap; }
+  .share-btn:hover { background: #333; border-color: #666; }
+  .share-btn svg { width: 15px; height: 15px; fill: currentColor; }
+  label { display: block; font-size: 13px; color: #bbb; margin-top: 10px; }
+  select, input[type="range"], input[type="number"], input[type="text"] { width: 100%; margin-top: 4px; padding: 7px; border-radius: 6px; border: 1px solid #333; background: #2a2a2a; color: #fff; font: inherit; font-size: 13px; }
+  input[type="range"] { padding: 0; accent-color: #0066cc; }
+  optgroup { background: #1e1e1e; color: #f59e0b; font-style: normal; }
+  option { color: #fff; }
+  .inline-group { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
+  .inline-group select, .inline-group input[type="text"] { margin-top: 0; flex: 1; min-width: 0; }
+  .preview-wrap { position: relative; margin-top: 12px; border-radius: 6px; overflow: hidden; border: 1px solid #444; background: #000; cursor: crosshair; user-select: none; touch-action: none; }
+  #setupCvs { display: block; width: 100%; height: auto; }
+  .meter { height: 6px; background: #2a2a2a; border-radius: 3px; position: relative; margin-top: 6px; }
+  .meter .fill { height: 100%; width: 0; background: #2ecc71; border-radius: 3px; transition: width .15s linear; }
+  .meter .fill.hot { background: #e74c3c; }
+  .meter .mark { position: absolute; top: -3px; bottom: -3px; width: 2px; background: #f59e0b; }
+  .row { display: flex; gap: 8px; margin-top: 12px; }
+  button.btn { flex: 1; padding: 11px; border-radius: 6px; border: none; background: #0066cc; color: #fff; font-weight: bold; font-size: 14px; cursor: pointer; transition: background .15s; }
+  button.btn:hover { background: #0055aa; }
+  button.sec { background: #2c2c2c; border: 1px solid #444; font-weight: normal; color: #ddd; }
+  button.sec:hover { background: #383838; }
+  button.small { flex: 0 0 auto; padding: 7px 12px; font-size: 13px; }
+  button.toggle-on { background: #183556; border: 1px solid #f59e0b; color: #f59e0b; font-weight: bold; }
+  button.toggle-on:hover { background: #1f426b; }
+  button.visit-mode { background: #5a3808; border: 1px solid #f59e0b; color: #fde68a; font-weight: bold; }
+  button.stop { background: #cc3333; }
+  button.stop:hover { background: #aa2222; }
+  .hint { font-size: 12px; color: #999; margin-top: 6px; line-height: 1.4; }
+  .warn { font-size: 12px; color: #fde68a; background: #3a2a08; border: 1px solid #8a6414; border-radius: 6px; padding: 6px 8px; margin-top: 8px; display: none; cursor: pointer; }
+  .env-warn { background: #4a1212; border: 1px solid #e74c3c; color: #fde2e2; border-radius: 8px; padding: 12px; margin-bottom: 14px; font-size: 13px; line-height: 1.5; }
+  .env-warn strong { color: #fff; font-size: 14px; }
+  .env-warn ol { margin: 6px 0 0 20px; }
+  .env-warn .btn { margin-top: 8px; padding: 8px 12px; font-size: 13px; background: #e74c3c; }
+  .env-warn .btn:hover { background: #c0392b; }
+  .cam-warn { display: none; background: #3a2a08; border: 1px solid #8a6414; color: #fde68a; border-radius: 6px; padding: 8px 10px; margin-top: 8px; font-size: 12px; line-height: 1.45; }
+  .share-box { display: none; margin-top: -4px; margin-bottom: 12px; padding: 12px; background: #18222f; border: 1px solid #2b5485; border-radius: 8px; font-size: 12px; line-height: 1.5; }
+  .share-box.open { display: block; }
+  .share-box-actions { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+  .share-box-actions .btn { padding: 7px 10px; font-size: 12px; }
+  .section { margin-top: 16px; border-top: 1px solid #2c2c2c; padding-top: 10px; }
+  details summary { font-size: 13px; color: #aaa; cursor: pointer; font-weight: 600; user-select: none; }
+  details summary:hover { color: #fff; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .history-list { margin-top: 8px; font-size: 12px; color: #999; line-height: 1.5; padding-left: 16px; }
+  .history-list li { margin-bottom: 4px; }
+  .history-list strong { color: #ccc; }
+  .footer-rev { margin-top: 14px; padding-top: 10px; border-top: 1px solid #262626; display: flex; justify-content: space-between; font-family: monospace; font-size: 11px; color: #666; }
+  .custom-wrap input { border: 1px solid #f59e0b !important; background: #262014 !important; }
+  button.danger { background: #5a1414; border: 1px solid #e74c3c; color: #fecaca; }
+  button.danger:hover { background: #7a1c1c; }
+  /* Full-screen mirror (iPhone / iPad / touch screens) */
+  .fs-view { position: fixed; inset: 0; background: #000; z-index: 1000; display: none; user-select: none; -webkit-user-select: none; }
+  .fs-view.open { display: block; }
+  .fs-view canvas { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; display: block; }
+  .fs-view.shaking { background: #cc1111; animation: fsShake .2s infinite; }
+  @keyframes fsShake { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-9px,6px); } 40% { transform: translate(9px,-6px); } 60% { transform: translate(-7px,-5px); } 80% { transform: translate(7px,5px); } }
+  .fs-top { position: absolute; top: max(10px, env(safe-area-inset-top)); left: 12px; right: 12px; display: flex; align-items: center; justify-content: space-between; pointer-events: none; z-index: 2; }
+  .fs-badge { display: flex; align-items: center; gap: 6px; background: rgba(18,18,18,.72); padding: 4px 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,.18); color: #eee; font-size: 12px; font-weight: 700; }
+  .fs-badge img { width: 20px; height: 20px; }
+  .fs-dot { width: 12px; height: 12px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 5px #000; }
+  .fs-visit { position: absolute; top: max(48px, calc(env(safe-area-inset-top) + 40px)); left: 50%; transform: translateX(-50%); display: none; z-index: 3; }
+  .fs-visit button { background: #f59e0b; color: #111; border: 1px solid #fff; border-radius: 8px; padding: 10px 16px; font-size: 15px; font-weight: 800; }
+  .fs-bar { position: absolute; left: 0; right: 0; bottom: 0; padding: 10px 12px max(12px, env(safe-area-inset-bottom)); display: flex; gap: 8px; justify-content: center; background: linear-gradient(transparent, rgba(0,0,0,.75)); z-index: 2; transition: opacity .3s; }
+  .fs-bar.hide { opacity: 0; pointer-events: none; }
+  .fs-bar button { padding: 11px 14px; font-size: 14px; font-weight: 700; border-radius: 8px; border: 1px solid rgba(255,255,255,.3); background: #222; color: #fff; }
+  .fs-bar button.active { background: #183556; border-color: #f59e0b; color: #f59e0b; }
+  .fs-bar button.visit { background: #f59e0b; color: #111; }
+  .fs-bar button.paused { background: #7f1d1d; border-color: #f87171; color: #fecaca; }
+  .fs-bar button.close { background: #cc3333; border-color: #ff8080; }
+  html, body { overflow-x: hidden; }
+  @media (max-width: 720px) {
+    .header { flex-wrap: wrap; }
+    .header-left { flex: 1 1 100%; }
+    .header-actions { flex: 1 1 100%; justify-content: flex-end; }
+  }
+  @media (max-width: 600px) {
+    body { padding-left: max(8px, env(safe-area-inset-left)); padding-right: max(8px, env(safe-area-inset-right)); }
+    .panel { padding: 14px; }
+    .header { flex-wrap: wrap; }
+    .header-left { flex: 1 1 100%; }
+    .header-actions { flex: 1 1 100%; justify-content: space-between; align-items: center; }
+    .header-title .tip { width: min(330px, calc(100vw - 40px)); left: -80px; }
+    .row { flex-wrap: wrap; }
+    .row .btn:not(.small) { flex: 1 1 30%; }
+    button.btn { padding: 12px 8px; font-size: 13.5px; }
+    .grid2 { grid-template-columns: 1fr; }
+  }
+  /* Basic / Advanced mode */
+  body.basic .adv { display: none !important; }
+  .adv-row { margin-top: 16px; border-top: 1px solid #2c2c2c; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .adv-row .hint { margin: 0; }
+  /* Advanced disclaimer */
+  .modal { position: fixed; inset: 0; background: rgba(0,0,0,.7); z-index: 1500; display: none; align-items: center; justify-content: center; padding: 16px; }
+  .modal.open { display: flex; }
+  .modal-card { background: #1e1e1e; border: 1px solid #f59e0b; border-radius: 12px; max-width: 440px; padding: 18px; box-shadow: 0 10px 40px rgba(0,0,0,.7); }
+  .modal-card h4 { color: #f59e0b; font-size: 16px; margin-bottom: 8px; }
+  .modal-card p, .modal-card li { font-size: 13px; color: #ddd; line-height: 1.5; }
+  .modal-card ul { margin: 6px 0 10px 18px; }
+  .modal-card .fine { font-size: 12px; color: #aaa; font-style: italic; }
+  /* Loading screen */
+  .splash { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: center; justify-content: center; cursor: pointer;
+            background: radial-gradient(circle at 50% 40%, #1d2a3a 0%, #121212 70%); animation: splashOut .45s ease 2.6s forwards; }
+  .splash.hide { animation: splashOut .3s ease forwards; }
+  @keyframes splashOut { to { opacity: 0; visibility: hidden; pointer-events: none; } }
+  .splash-card { text-align: center; padding: 20px; animation: splashIn .5s ease both; }
+  @keyframes splashIn { from { opacity: 0; transform: translateY(10px) scale(.97); } to { opacity: 1; transform: none; } }
+  .splash .logo-tile { display: inline-flex; padding: 10px 14px 8px; border-radius: 14px; box-shadow: 0 6px 30px rgba(0,0,0,.5); }
+  .splash .logo-tile img { width: 130px; height: 80px; }
+  .splash h1 { font-size: 32px; color: #fff; margin-top: 18px; letter-spacing: .3px; }
+  .splash-tag { color: #f59e0b; font-style: italic; font-size: 14px; margin-top: 4px; }
+  .splash-bar { width: 220px; height: 4px; background: #2a2a2a; border-radius: 2px; margin: 22px auto 14px; overflow: hidden; }
+  .splash-bar div { height: 100%; width: 0; background: linear-gradient(90deg, #0066cc, #f59e0b); animation: splashBar 2.4s ease-out forwards; }
+  @keyframes splashBar { to { width: 100%; } }
+  .splash-meta { font-family: Consolas, monospace; font-size: 12px; color: #9fb3c8; }
+  .splash-skip { font-size: 11px; color: #666; margin-top: 10px; }
+  .check { display: flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 13px; color: #bbb; cursor: pointer; }
+  .check input { width: 16px; height: 16px; accent-color: #f59e0b; flex: none; }
+  .check span { flex: 1; }
+  .check button { flex: none; padding: 4px 10px !important; font-size: 12px !important; }
+  .offscreen { position: fixed; left: -20px; top: -20px; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+</style>
+</head>
+<body class="basic">
+<div id="splash" class="splash" title="Click to skip">
+  <div class="splash-card">
+    <div class="logo-tile"><img class="logo-full" alt="Jordal EDB"></div>
+    <h1>OfficeMirror</h1>
+    <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
+    <div class="splash-bar"><div></div></div>
+    <p class="splash-meta">v1.10.17 • Build 2026-12-14 11:48<br>Jordal EDB Apps</p>
+    <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
+  </div>
+</div>
+
+<div id="advModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="advTitle">
+  <div class="modal-card">
+    <h4 id="advTitle">Enable Advanced Features</h4>
+    <p>Advanced Features add settings for experienced users:</p>
+    <ul>
+      <li>Voice selection, voice styles, spoken alerts and custom greetings</li>
+      <li>Additional alert sounds and output to several speakers at once</li>
+      <li>Visitor mode timing, re-arm sounds, taskbar shortcut, backup and factory reset</li>
+    </ul>
+    <p class="fine">Some of these options can be loud or clearly audible to people around you. Please use them with consideration for your colleagues and in line with your workplace guidelines. The features are used at your own responsibility.</p>
+    <div class="row">
+      <button id="advAcceptBtn" class="btn" type="button">Enable Advanced Features</button>
+      <button id="advCancelBtn" class="btn sec" type="button">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="panel">
+  <!-- Shown by default. Hidden by the script when the app runs in a place where the camera works.
+       If scripts are blocked (e.g. SharePoint preview), this message stays visible. -->
+  <div id="envWarn" class="env-warn">
+    <strong>⚠ OfficeMirror can't run from here</strong><br>
+    <span id="envReason">This app needs your camera. SharePoint, OneDrive and Teams previews block the camera, sound and pop-up for web pages.</span>
+    <ol>
+      <li>Download the file to your PC.</li>
+      <li>Open it from your PC (double-click) in <b>Microsoft Edge</b> or <b>Google Chrome</b>.</li>
+    </ol>
+    <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
+    <a class="btn" href="https://jordaledb.github.io/officemirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.17.html</button>
+  </div>
+
+  <div class="header">
+    <div class="header-left">
+      <div class="logo-tile"><img class="logo-full" alt="Jordal EDB"></div>
+      <div class="header-title">
+        <h3>OfficeMirror<span class="tip"><b>Why does this exist?</b><br>I wear noise-cancelling headphones. They cancel the noise, but not the colleague who suddenly appears at my shoulder. After one jump scare too many, I built a rear-view mirror for my desk.<br><br>OfficeMirror watches the door with your webcam, shows a tiny mirror in the corner of your screen and gives you a heads-up <i>before</i> the shoulder tap.<br><br><b>Fewer jump scares. More dignity. Coffee stays in the cup.</b></span></h3>
+        <span class="tagline">Noise-cancelling headphones don't cancel colleagues.</span>
+        <span>Jordal EDB Apps • Rear-view mirror &amp; guard</span>
+      </div>
+    </div>
+    <div class="header-actions">
+      <button id="installBtn" class="share-btn" type="button" style="display:none; background:#0066cc; border-color:#0066cc; color:#fff;" title="Install OfficeMirror as an app – own window, own icon, pin to taskbar">⬇ Install app</button>
+      <button id="shareBtn" class="share-btn" title="Share the HTML file with colleagues (Teams / Outlook)">
+        <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
+        Share app
+      </button>
+      <div class="stamp" title="Build Stamp"><b>v1.10.17</b><br><span>2026-12-14 11:48</span></div>
+    </div>
+  </div>
+
+  <div id="shareBox" class="share-box">
+    <strong>Easiest: share the web link</strong> – <a href="https://jordaledb.github.io/officemirror/" target="_blank" rel="noopener" style="color:#9fc5ff">jordaledb.github.io/officemirror</a>
+    <div class="share-box-actions" style="margin-bottom:10px"><button id="copyLinkBtn" class="btn sec" type="button">Copy web link</button></div>
+    <strong>Or share OfficeMirror as a file:</strong><br>
+    Send it as a <code>.html</code> file in a <strong>Teams chat</strong> or as an <strong>Outlook</strong> attachment. Tell them to <b>download it and open it from their PC</b> – it will not work inside the Teams, SharePoint or OneDrive preview.
+    <div class="share-box-actions">
+      <button id="shareNativeBtn" class="btn sec">Share file (Windows / Teams / e-mail)</button>
+      <button id="shareOutlookBtn" class="btn sec">Download &amp; open Outlook</button>
+    </div>
+    <div style="margin-top:10px; padding-top:10px; border-top:1px solid #2b5485;">
+      <strong>🌐 Publish as a web link</strong> (works on PC, iPhone and iPad):
+      <ol class="pin-steps">
+        <li>Click <b>Publish as web link</b> – a zip file is saved and Netlify Drop opens.</li>
+        <li>Drag the zip file onto the Netlify Drop page.</li>
+        <li>Sign up / log in to <b>claim</b> the site – otherwise it is deleted within an hour.</li>
+        <li>In Netlify: <b>Site configuration → Change site name</b>, e.g. <i>officemirror-jordal</i>.</li>
+        <li>Share the link (…<b>.netlify.app</b>). New version later? Drag the new zip onto the site's <b>Deploys</b> page.</li>
+      </ol>
+      <div class="share-box-actions"><button id="publishBtn" class="btn">Publish as web link (Netlify Drop)</button></div>
+    </div>
+  </div>
+
+  <label id="camLabel">Camera (laptop or external USB camera):</label>
+  <div class="inline-group">
+    <select id="camSelect"></select>
+    <button id="refreshDevicesBtn" class="btn sec small">Refresh devices</button>
+  </div>
+  <div id="camWarn" class="cam-warn"></div>
+
+  <div class="preview-wrap">
+    <canvas id="setupCvs" width="480" height="270"></canvas>
+  </div>
+  <p class="hint">Click and drag a yellow box around the <strong>door</strong> – the mirror zooms in on that area automatically.</p>
+
+  <label>Extra zoom: <span id="zoomVal">1.0</span>x</label>
+  <input type="range" id="zoom" min="1" max="3" step="0.1" value="1">
+
+  <label>Sensitivity in door zone: <span id="sensVal">40</span>% &nbsp;<span style="color:#777">(movement now: <span id="meterVal">–</span>)</span></label>
+  <input type="range" id="sens" min="5" max="95" value="40">
+  <div class="meter" title="Green/red bar = movement in the door zone. Orange line = trigger level."><div class="fill" id="meterFill"></div><div class="mark" id="meterMark"></div></div>
+
+  <label>Alert sound:</label>
+  <div class="inline-group">
+    <select id="soundSelect">
+      <optgroup label="Sounds">
+        <option value="default">Classic Ding-Dong (default)</option>
+        <option value="chime">Discreet office chime</option>
+        <option value="buzz">Phone buzzing on desk (stealth)</option>
+        <option value="klaxon">Klaxon alarm (loud)</option>
+      </optgroup>
+      <optgroup label="Fun">
+        <option value="sonar">Submarine – hunted by enemy sonar</option>
+        <option value="boing">Cartoon boing</option>
+        <option value="trombone">Sad trombone</option>
+        <option value="cuckoo">Cuckoo clock</option>
+        <option value="slide">Slide whistle</option>
+      </optgroup>
+      <optgroup label="Spoken (uses the voice settings below)">
+        <option value="say_intruder">"Intruder detected"</option>
+        <option value="say_timewaster">"Incoming time-waster"</option>
+        <option value="say_houston">"Houston, we have a visitor"</option>
+        <option value="say_shallnot">"You shall not pass… without a meeting invite"</option>
+        <option value="say_johnny">"Heeere's… a colleague!"</option>
+        <option value="say_droids">"These are not the colleagues you're looking for"</option>
+        <option value="say_lookbusy">"Look busy! Somebody's coming!"</option>
+        <option value="say_smalltalk">"Warning: small talk incoming"</option>
+        <option value="say_custom">Custom text…</option>
+      </optgroup>
+    </select>
+    <button id="testSoundBtn" class="btn sec small">Test sound</button>
+  </div>
+  <div id="customAlertWrap" class="custom-wrap" style="display:none">
+    <label for="customAlertText">✏️ Type what the alert should say:</label>
+    <div class="inline-group"><input type="text" id="customAlertText" maxlength="160" value="Heads up, someone is behind you" placeholder="e.g. Boss incoming, look busy!"><button id="testCustomBtn" class="btn sec small" type="button">▶ Test</button></div>
+  </div>
+  <div id="soundWarn" class="warn">🔇 Sound is blocked by the browser until you click once in this window. Click here to enable sound.</div>
+
+  <div id="speakerWrap" class="adv">
+  <label>Extra speaker for alerts (in addition to headset):</label>
+  <div class="inline-group">
+    <select id="speakerSelect"><option value="">No extra speaker (default output / headset only)</option></select>
+    <button id="findSpeakersBtn" class="btn sec small" type="button" title="List all speakers: laptop speaker, headphone jack, USB, Bluetooth, HDMI">🔊 Find speakers</button>
+  </div>
+  <p class="hint" id="speakerHint" style="display:none"></p>
+  </div>
+
+  <div class="row">
+    <button id="monitoringToggleBtn" class="btn toggle-on">Monitoring: ACTIVE</button>
+    <button id="soundToggleBtn" class="btn toggle-on">Sound alert: ON</button>
+    <button id="shakeToggleBtn" class="btn toggle-on adv">Shake: ON</button>
+  </div>
+
+  <div class="row">
+    <button id="toggleBtn" class="btn">Open mirror (top right)</button>
+    <button id="resetPipPosBtn" class="btn sec small adv" title="Reset the pop-up to its small default size">Reset size</button>
+    <button id="resetZoneBtn" class="btn sec small">Reset zone</button>
+  </div>
+  <p id="status" style="margin-top: 10px; font-size: 13px; color: #888;">Status: Starting…</p>
+
+  <div class="section adv">
+    <details id="voiceDetails">
+      <summary>Voice, greetings &amp; spoken alerts</summary>
+      <label>Voice (★ = Natural voices, the most human – best in Microsoft Edge):</label>
+      <div class="inline-group"><select id="voiceSelect"><option value="">Default – authoritative man</option></select><button id="testVoiceSelBtn" class="btn sec small" type="button">▶ Test</button></div>
+      <label class="check" style="margin-top:6px"><input type="checkbox" id="allVoicesChk"><span>Show all installed voices (long list)</span></label>
+      <label>Voice style:</label>
+      <div class="inline-group">
+        <select id="voiceStyle"></select>
+        <button id="testVoiceBtn" class="btn sec small" type="button">▶ Test</button>
+      </div>
+      <label>Welcome text (when the app starts):</label>
+      <div class="inline-group"><input type="text" id="welcomeText" maxlength="160" value="Welcome to Jordal E D B apps."><button id="testWelcomeBtn" class="btn sec small" type="button">▶ Test</button></div>
+      <label>Custom spoken alert (used when Alert sound = "Custom text…"):</label>
+      <div class="inline-group"><input type="text" id="customAlertText2" maxlength="160"><button id="testCustom2Btn" class="btn sec small" type="button">▶ Test</button></div>
+      <label>Visitor greeting (when someone stays in the doorway):</label>
+      <div class="inline-group"><input type="text" id="greetText" maxlength="160" value="Hello there, stranger."><button id="testGreetBtn" class="btn sec small" type="button">▶ Test</button></div>
+      <div class="row">
+        <button id="voiceToggleBtn" class="btn toggle-on">Voice greetings: ON</button>
+      </div>
+      <p class="hint">Tip: write "E D B" with spaces so it is spelled out. More voices: Windows Settings → Time &amp; language → Speech → Add voices. Microsoft Edge also adds online Natural voices.</p>
+    </details>
+  </div>
+
+  <div class="section adv">
+    <details id="pinDetails">
+      <summary id="pinSummary">📌 Install as an app / pin to taskbar</summary>
+      <div id="pinMobile" style="display:none">
+        <p class="hint">Get OfficeMirror as an app icon on your iPhone / iPad – opens full screen, no Safari bars.</p>
+        <ol class="pin-steps">
+          <li>Open OfficeMirror's <b>web address</b> in <b>Safari</b>.</li>
+          <li>Tap the <b>Share</b> button (square with an arrow).</li>
+          <li>Tap <b>Add to Home Screen</b> → name it <b>OfficeMirror</b> → <b>Add</b>.</li>
+          <li>Open it from the new icon and allow the camera.</li>
+        </ol>
+        <p class="hint">Tip: put the phone in a stand on your desk, pointing at the door (or use the back camera and point it behind you). The screen stays on while the mirror is open.</p>
+      </div>
+      <div id="pinDesktop">
+      <p class="hint">Install OfficeMirror as an app: its own window, its own icon in the taskbar and Start menu – no browser tabs.</p>
+      <div id="pinWeb" style="display:none">
+        <div class="row"><button id="installBtn2" class="btn" type="button">⬇ Install OfficeMirror as an app</button></div>
+        <p class="hint">In the install window, tick <b>Pin to taskbar</b>. Already installed? Right-click the OfficeMirror icon in the taskbar → <b>Pin to taskbar</b>.</p>
+      </div>
+      <div id="pinFile" style="display:none">
+        <p class="hint">Apps can only be installed from a web address. Open the web version of OfficeMirror (your <b>…netlify.app</b> link) and click <b>⬇ Install app</b> at the top.</p>
+        <label>Your OfficeMirror web link:</label>
+        <div class="inline-group"><input type="text" id="webUrl" placeholder="https://officemirror-….netlify.app"><button id="openWebBtn" class="btn sec small" type="button">Open</button></div>
+      </div>
+      <p id="pinInstalled" class="hint" style="display:none">✓ OfficeMirror is running as an installed app. To pin it: right-click its icon in the taskbar → <b>Pin to taskbar</b>.</p>
+      </div>
+    </details>
+  </div>
+
+  <div class="section adv">
+    <details>
+      <summary>Advanced settings</summary>
+      <div class="grid2">
+        <div>
+          <label>Alert repeats per detection:</label>
+          <input type="number" id="repeats" min="1" max="10" value="3">
+        </div>
+        <div>
+          <label>Alert volume: <span id="volumeVal">90</span>%</label>
+          <input type="range" id="volume" min="5" max="100" value="90">
+        </div>
+        <div>
+          <label>Visitor mode after (s movement):</label>
+          <input type="number" id="visitAfter" min="0" max="30" value="3">
+        </div>
+        <div>
+          <label>Auto re-arm after (s quiet, 0 = off):</label>
+          <input type="number" id="autoRearm" min="0" max="600" step="5" value="20">
+        </div>
+      </div>
+      <label class="check"><input type="checkbox" id="rearmSoundChk" checked=""><span>Confirmation sound when <b>you</b> re-arm the guard</span><button id="testRearmBtn" class="btn sec small" type="button">▶ Test</button></label>
+      <label class="check"><input type="checkbox" id="autoRearmSoundChk" checked=""><span>Different sound when the guard re-arms <b>automatically</b></span><button id="testAutoRearmBtn" class="btn sec small" type="button">▶ Test</button></label>
+      <p class="hint">Visitor mode: if someone stays in the doorway, the alert repeats the set number of times, the visitor greeting is spoken, and then it goes quiet while you talk. The guard re-arms by itself when the doorway has been quiet.</p>
+    </details>
+  </div>
+
+  <div class="section adv">
+    <details>
+      <summary>Version history &amp; backup</summary>
+      <ul class="history-list">
+        <li><strong>v1.10.17 (2026-12-14):</strong> OfficeMirror has its own web address: jordaledb.github.io/officemirror. The HTML file shows "Install app" and links there; sharing includes the link.</li>
+        <li><strong>v1.10.16 (2026-12-14):</strong> Spoken alerts are now short (just the alert line) and come at most once every 3 seconds. ▶ Test buttons next to the voice list, welcome text, visitor greeting and custom alert text.</li>
+        <li><strong>v1.10.15 (2026-12-14):</strong> One "Install app" button: OfficeMirror installs as a real app with its own icon and window, and can be pinned to the taskbar. Replaces the Windows installer and manual shortcut steps.</li>
+        <li><strong>v1.10.14 (2026-12-14):</strong> Windows installer package: unzip, double-click "Install OfficeMirror", and you get a desktop and Start menu shortcut with the Jordal EDB icon. Includes an uninstaller.</li>
+        <li><strong>v1.10.13 (2026-12-14):</strong> Formal, plain wording in the Advanced Features dialog and status texts.</li>
+        <li><strong>v1.10.12 (2026-12-14):</strong> "All audio outputs at once" is always in the speaker list, plus a "Find speakers" button that lists the laptop speaker, headphone jack, USB, Bluetooth and HDMI outputs.</li>
+        <li><strong>v1.10.11 (2026-12-14):</strong> Voice list cut down to a short, hand-picked list: Recommended, Classic &amp; famous (old Windows, Google Translate, Siri and Mac novelty voices) and Fun accents. Default voice is now an authoritative man.</li>
+        <li><strong>v1.10.10 (2026-12-14):</strong> Small, reassuring confirmation sound when you re-arm the guard, and a different one when it re-arms automatically. Both can be switched off in Advanced settings.</li>
+        <li><strong>v1.10.9 (2026-12-14):</strong> Fixed spoken alerts going silent. Six new spoken presets in Advanced: "Houston, we have a visitor", "You shall not pass", "Heeere's… a colleague!", "These are not the colleagues you're looking for", "Look busy!" and "Small talk incoming".</li>
+        <li><strong>v1.10.8 (2026-12-14):</strong> Clean Basic mode for first-time users; everything else behind the "Advanced Features" switch. Short loading screen. Voice list trimmed to US and UK English.</li>
+        <li><strong>v1.10.7 (2026-12-13):</strong> "Publish as web link" button: makes a ready Netlify Drop package and opens Netlify Drop, so the app gets its own web address (needed for iPhone/iPad).</li>
+        <li><strong>v1.10.6 (2026-12-13):</strong> Works on iPhone and iPad (from a web address): full-screen mirror, screen stays awake, sound also with the silent switch on, Add to Home Screen. "Incoming time-waster" spelling.</li>
+        <li><strong>v1.10.5 (2026-12-13):</strong> Custom text field now always opens right below the alert sound list (and is always available under Voice). Factory reset button.</li>
+        <li><strong>v1.10.4 (2026-12-13):</strong> Alerts start instantly and the first word is no longer cut off (headset is kept awake, sounds start with no silence). Voice styles reworked so Pirate, Military and the others speak clearly instead of grunting.</li>
+        <li><strong>v1.10.3 (2026-12-13):</strong> Short tagline under the title, the full story as a tooltip on "OfficeMirror", and a "Pin to taskbar" helper (shortcut + icon).</li>
+        <li><strong>v1.10.2 (2026-12-13):</strong> Sonar now sounds like being inside a hunted submarine. Spoken alerts: "Intruder detected", "Incoming time-waster" and your own text. Four new sounds (cuckoo clock, slide whistle, phone buzz, klaxon). "All audio outputs at once" option. 13 voice styles and editable welcome and visitor greeting. Warning and download button when opened from SharePoint, OneDrive or Teams.</li>
+        <li><strong>v1.10.1 (2026-12-13):</strong> New Jordal EDB logo, dark look restored, new sound engine, repeated alerts, Natural/Goofy voices.</li>
+        <li><strong>v1.10.0 (2026-12-13):</strong> Mirror keeps running when minimised, shake alert fix, full-resolution zoom, motion meter, auto re-arm, settings import, clean sharing.</li>
+        <li><strong>v1.9:</strong> Choice of 5 built-in alert sounds on headset and extra speaker.</li>
+        <li><strong>v1.8:</strong> Smart visitor mode with re-arm button in the pop-up.</li>
+        <li><strong>v1.7:</strong> Watermark, hover buttons, greeting, welcome voice, small pop-up and sharing.</li>
+        <li><strong>v1.6:</strong> External USB camera, sound on headset and PC speaker, shaking pop-up.</li>
+        <li><strong>v1.5:</strong> Automatic zoom on the door zone, sound alert and shake.</li>
+        <li><strong>v1.4:</strong> Version number in file name, tab, header and exports.</li>
+        <li><strong>v1.3:</strong> Jordal EDB logo in the app and as watermark.</li>
+        <li><strong>v1.2:</strong> Digital zoom and door zone marking.</li>
+        <li><strong>v1.1:</strong> Clean mirror in Picture-in-Picture with red alert frame.</li>
+        <li><strong>v1.0:</strong> First version with mirrored video and camera release for Windows Hello.</li>
+      </ul>
+      <div class="row" style="margin-top: 8px; flex-wrap: wrap;">
+        <button id="exportBtn" class="btn sec small">Export settings (JSON)</button>
+        <button id="importBtn" class="btn sec small">Import settings</button>
+        <button id="saveCopyBtn" class="btn sec small">Save version copy (.html)</button>
+        <button id="factoryResetBtn" class="btn danger small" title="Delete all saved settings and start fresh">Factory reset</button>
+        <input type="file" id="importFile" accept=".json,application/json" hidden="">
+      </div>
+    </details>
+  </div>
+
+  <div class="adv-row">
+    <p class="hint" id="advHint">More settings: voices, additional sounds and extra speakers.</p>
+    <button id="advToggleBtn" class="btn sec small" type="button">⚙️ Advanced Features: OFF</button>
+  </div>
+
+  <div class="footer-rev">
+    <span>Jordal EDB • OfficeMirror v1.10.17.html</span>
+    <span>Build 2026-12-14 11:48</span>
+  </div>
+</div>
+
+<video id="vid" class="offscreen" autoplay="" muted="" playsinline=""></video>
+<canvas id="mirrorCvs" class="offscreen" width="640" height="360"></canvas>
+<canvas id="motionCvs" class="offscreen" width="64" height="36"></canvas>
+<video id="pipVid" class="offscreen" autoplay="" muted="" playsinline=""></video>
+
+<div id="fsView" class="fs-view">
+  <div class="fs-top"><div class="fs-dot" id="fsDot"></div><div class="fs-badge"><img class="logo-icon" alt="">Jordal EDB</div></div>
+  <div class="fs-visit" id="fsVisit"><button id="fsVisitBtn" type="button">Visitor – Re-arm guard</button></div>
+  <div class="fs-bar" id="fsBar">
+    <button id="fsMonBtn" type="button" class="active">Guard: ON</button>
+    <button id="fsSndBtn" type="button" class="active">Sound: ON</button>
+    <button id="fsPipBtn" type="button" style="display:none">Float</button>
+    <button id="fsCloseBtn" type="button" class="close">Close</button>
+  </div>
+</div>
+
+<script>
+// ---------------------------------------------------------------
+// Meta + clean copy of this file (captured before anything changes)
+// ---------------------------------------------------------------
+const WEB_URL = 'https://jordaledb.github.io/officemirror/';
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.17', build: '2026-12-14 11:48' };
+const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+const STATE_KEY = 'officemirror-settings-v1';
+
+// Jordal EDB logo
+const LOGO_MARK =
+  '<rect width="48" height="48" rx="9" fill="#12355b"/>' +
+  '<rect x="7" y="9" width="34" height="23" rx="3" fill="#ffffff"/>' +
+  '<rect x="10" y="12" width="28" height="17" rx="1.5" fill="#12355b"/>' +
+  '<path d="M19.5 16.5 15 20.5l4.5 4M28.5 16.5l4.5 4-4.5 4M26 15.5l-4 10" fill="none" stroke="#f5a623" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>' +
+  '<rect x="21.5" y="32" width="5" height="4" fill="#ffffff"/>' +
+  '<rect x="15" y="36" width="18" height="3" rx="1.5" fill="#ffffff"/>';
+const LOGO_FULL_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 74" width="240" height="148">' +
+  '<g transform="translate(36 2)">' + LOGO_MARK + '</g>' +
+  '<text x="60" y="67" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="700" letter-spacing="0.6" fill="#12355b">Jordal EDB</text></svg>';
+const LOGO_ICON_SVG = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="96" height="96">' + LOGO_MARK + '</svg>';
+const svgUri = s => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(s);
+const LOGO_FULL_URI = svgUri(LOGO_FULL_SVG);
+const LOGO_ICON_URI = svgUri(LOGO_ICON_SVG);
+document.getElementById('favicon').href = LOGO_ICON_URI;
+document.querySelectorAll('img.logo-full').forEach(i => { i.src = LOGO_FULL_URI; });
+const logoImg = new Image();
+logoImg.src = LOGO_ICON_URI;
+
+// ---------------------------------------------------------------
+// Elements + state
+// ---------------------------------------------------------------
+const $ = id => document.getElementById(id);
+const vid = $('vid'), pipVid = $('pipVid');
+const setupCvs = $('setupCvs'), sCtx = setupCvs.getContext('2d');
+const cvs = $('mirrorCvs'), ctx = cvs.getContext('2d');
+const mCvs = $('motionCvs'), mCtx = mCvs.getContext('2d', { willReadFrequently: true });
+const buf = document.createElement('canvas'), bCtx = buf.getContext('2d');
+buf.width = 0;
+
+const camSelect = $('camSelect'), soundSelect = $('soundSelect'), speakerSelect = $('speakerSelect');
+const zoomInput = $('zoom'), sensInput = $('sens'), volInput = $('volume'), repeatsInput = $('repeats');
+const visitAfterInput = $('visitAfter'), autoRearmInput = $('autoRearm');
+const voiceSelect = $('voiceSelect'), voiceStyle = $('voiceStyle');
+const welcomeText = $('welcomeText'), greetText = $('greetText'), customAlertText = $('customAlertText');
+const monitoringToggleBtn = $('monitoringToggleBtn'), soundToggleBtn = $('soundToggleBtn');
+const shakeToggleBtn = $('shakeToggleBtn'), voiceToggleBtn = $('voiceToggleBtn');
+const toggleBtn = $('toggleBtn'), statusEl = $('status');
+
+const S = { monitoring: true, sound: true, shake: true, voice: true, rearmSound: true, autoRearmSound: true };
+let zone = { x: 0, y: 0, w: 1, h: 1 };
+let pipBounds = { width: 240, height: 140 };
+let saved = {};
+let advanced = false;
+const BASIC_SOUNDS = ['default', 'chime', 'buzz', 'say_intruder'];
+let envProblem = '';
+
+let stream = null, ticker = null;
+let prevFrame = null, lastCheck = 0, alertUntil = 0, motionStart = 0;
+let visitorActive = false, visitorQuietSince = 0, visitorHasLeftOnce = false, greetPending = false;
+let pipWindowRef = null, videoPipActive = false, pipShaking = false;
+let MW = 64, MH = 36;
+let isDrawing = false, startX = 0, startY = 0;
+let welcomeSpoken = false;
+let audioOutputs = [];
+
+function setStatus(t) { statusEl.textContent = 'Status: ' + t; }
+function num(input, fallback = 0) { const v = parseFloat(input.value); return isFinite(v) ? v : fallback; }
+function thresholdPct() { return (100 - num(sensInput, 40)) * 0.25; }
+function alertVolume() { return Math.max(0.05, Math.min(1, num(volInput, 90) / 100)); }
+
+// ---------------------------------------------------------------
+// Where is the app running? (SharePoint / OneDrive / Teams preview)
+// ---------------------------------------------------------------
+function detectEnvironmentProblem() {
+  let framed = false;
+  try { framed = window.self !== window.top; } catch (e) { framed = true; }
+  if (/sharepoint\.com|onedrive\.|1drv\.ms|live\.net|teams\.microsoft|officeapps\.live/i.test(location.href)) return 'This file is open inside SharePoint / OneDrive. They block the camera, sound and pop-up for web pages.';
+  if (framed) return 'This file is open inside a preview window (Teams, SharePoint, OneDrive or similar), which blocks the camera, sound and pop-up.';
+  if (IS_IOS && !/^https?:$/.test(location.protocol)) return 'On iPhone / iPad the app must be opened from a web address (https link) in Safari – not from the Files app or a preview.';
+  if (!window.isSecureContext) return 'This page is not opened from a secure location, so the browser will not allow the camera.';
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) return 'This browser does not allow camera access here.';
+  const pp = document.permissionsPolicy || document.featurePolicy;
+  try { if (pp && pp.allowsFeature && !pp.allowsFeature('camera')) return 'The website hosting this file blocks camera access.'; } catch (e) {}
+  return '';
+}
+
+// ---------------------------------------------------------------
+// SOUND ENGINE (Web Audio) – sounds are rendered once, played live
+// ---------------------------------------------------------------
+const AC = window.AudioContext || window.webkitAudioContext;
+const IS_IOS = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+const IS_TOUCH = IS_IOS || (window.matchMedia && matchMedia('(pointer: coarse)').matches && !matchMedia('(pointer: fine)').matches);
+const HAS_DOC_PIP = 'documentPictureInPicture' in window;
+const USE_FULLSCREEN_MIRROR = IS_TOUCH || !HAS_DOC_PIP && !document.pictureInPictureEnabled;
+const CAN_PICK_SPEAKER = !IS_IOS && ((AC && typeof AC.prototype.setSinkId === 'function') || typeof HTMLMediaElement.prototype.setSinkId === 'function');
+// iPhone/iPad: let alerts play even when the silent switch is on (Safari 17+)
+try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
+let audioCtx = null, masterGain = null;
+const outs = new Map();           // deviceId -> { ctx, gain, el }
+const soundBuffers = {};
+// Seconds between repeats for each sound
+const SOUND_SPACING = { default: 1.6, chime: 1.6, buzz: 1.7, klaxon: 2.3, sonar: 2.6, boing: 1.3, trombone: 2.9, cuckoo: 2.0, slide: 1.4 };
+const SPOKEN = {
+  say_intruder: () => 'Intruder detected',
+  say_timewaster: () => 'Incoming time waster',
+  say_houston: () => 'Houston, we have a visitor',
+  say_shallnot: () => 'You shall not pass... without a meeting invite',
+  say_johnny: () => "Heeere's... a colleague",
+  say_droids: () => "These are not the colleagues you're looking for. Move along",
+  say_lookbusy: () => "Look busy! Somebody's coming",
+  say_smalltalk: () => 'Warning. Small talk incoming. Prepare to discuss the weather',
+  say_custom: () => (customAlertText.value || '').trim() || 'Heads up, someone is behind you'
+};
+const isSpoken = k => k in SPOKEN;
+const ALL_OUTPUTS = '__all__';
+
+function ensureAudio() {
+  if (!AC) return null;
+  if (!audioCtx) {
+    audioCtx = new AC();
+    masterGain = audioCtx.createGain();
+    masterGain.connect(audioCtx.destination);
+    keepAwake(audioCtx, audioCtx.destination);
+  }
+  if (audioCtx.state !== 'running') audioCtx.resume().then(updateSoundWarn).catch(() => {});
+  updateSoundWarn();
+  return audioCtx;
+}
+// Headsets and USB/Bluetooth speakers go to sleep in silence and wake up a moment too late,
+// cutting off the start of a sound or the first word. A constant, inaudible signal (-80 dB) keeps them awake.
+function keepAwake(c, dest) {
+  try {
+    const len = c.sampleRate * 2, b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1);
+    const src = c.createBufferSource(); src.buffer = b; src.loop = true;
+    const g = c.createGain(); g.gain.value = 0.0001;
+    src.connect(g); g.connect(dest); src.start();
+  } catch (e) {}
+}
+function updateSoundWarn() {
+  const blocked = !audioCtx || audioCtx.state !== 'running';
+  $('soundWarn').style.display = blocked && S.sound && !envProblem ? 'block' : 'none';
+}
+['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, () => { ensureAudio(); configureOutputs(); }, { capture: true }));
+window.addEventListener('pointerdown', () => setTimeout(() => { if (isSpoken(soundSelect.value)) warmSpeech(); }, 3000), { once: true });
+$('soundWarn').onclick = () => { ensureAudio(); playAlert(true); };
+
+// One audio context per extra output device
+async function makeOut(id) {
+  if (!AC) return null;
+  try {
+    const c = new AC(), g = c.createGain();
+    let el = null;
+    if (typeof c.setSinkId === 'function') {
+      await c.setSinkId(id);
+      g.connect(c.destination);
+    } else if (typeof HTMLMediaElement.prototype.setSinkId === 'function') {
+      const dest = c.createMediaStreamDestination();
+      g.connect(dest);
+      el = new Audio(); el.srcObject = dest.stream;
+      await el.setSinkId(id);
+      el.play().catch(() => {});
+    } else { c.close(); return null; }
+    keepAwake(c, g);
+    if (c.state !== 'running') c.resume().catch(() => {});
+    return { ctx: c, gain: g, el };
+  } catch (e) { return null; }
+}
+function closeOut(o) {
+  try { if (o.el) { o.el.pause(); o.el.srcObject = null; } o.ctx.close(); } catch (e) {}
+}
+let configuring = null;
+async function configureOutputs() {
+  if (configuring) return configuring;
+  configuring = (async () => {
+    const sel = speakerSelect.value;
+    const wanted = sel === ALL_OUTPUTS ? audioOutputs.map(d => d.deviceId) : (sel ? [sel] : []);
+    for (const [id, o] of outs) if (!wanted.includes(id)) { closeOut(o); outs.delete(id); }
+    for (const id of wanted) if (!outs.has(id)) { const o = await makeOut(id); if (o) outs.set(id, o); }
+    for (const o of outs.values()) if (o.ctx.state !== 'running') o.ctx.resume().catch(() => {});
+    updateSpeakerHint();
+  })();
+  try { await configuring; } finally { configuring = null; }
+}
+function updateSpeakerHint() {
+  const h = $('speakerHint');
+  const sel = speakerSelect.value;
+  if (sel === ALL_OUTPUTS && !audioOutputs.length) {
+    h.style.display = 'block';
+    h.textContent = 'Click "Find speakers" and allow the microphone once – the browser only shows the list of speakers after that. Nothing is recorded.';
+  } else if (sel === ALL_OUTPUTS) {
+    h.style.display = 'block';
+    h.textContent = `Alerts play on all ${audioOutputs.length} audio outputs at once. Spoken text can only come from the Windows default output – the others play a short alert tone at the same time. Tip: if the laptop speaker goes quiet when headphones are plugged into the jack, that is Windows/Realtek switching – turn on "multi-stream" in the Realtek Audio Console to use both.`;
+  } else if (sel) {
+    h.style.display = 'block';
+    h.textContent = 'Spoken text can only come from the Windows default output – the extra speaker plays a short alert tone at the same time.';
+  } else h.style.display = 'none';
+}
+
+function playBuffer(key) {
+  const b = soundBuffers[key] || soundBuffers.default;
+  if (!b) return;
+  const vol = alertVolume();
+  const all = speakerSelect.value === ALL_OUTPUTS && outs.size > 0;
+  // In "all outputs" mode the default device is one of the outputs, so skip the default context
+  if (!all) {
+    const c = ensureAudio();
+    if (c) { const s = c.createBufferSource(); s.buffer = b; masterGain.gain.value = vol; s.connect(masterGain); s.start(); }
+  }
+  for (const o of outs.values()) {
+    const s = o.ctx.createBufferSource(); s.buffer = b; o.gain.gain.value = vol; s.connect(o.gain); s.start();
+  }
+}
+function playToExtrasOnly(key) {
+  const b = soundBuffers[key];
+  if (!b) return;
+  for (const o of outs.values()) {
+    const s = o.ctx.createBufferSource(); s.buffer = b; o.gain.gain.value = alertVolume() * 0.8; s.connect(o.gain); s.start();
+  }
+}
+function playAlert(force = false, repeat = false) {
+  if (!S.sound && !force) return;
+  const key = soundSelect.value;
+  if (isSpoken(key)) {
+    // Alerts: only the short line (style sets the voice), no long intro – less chatter
+    speak(styled(SPOKEN[key](), false), { cancel: force, volume: alertVolume() });
+    playToExtrasOnly('attn');
+  } else {
+    playBuffer(key);
+  }
+}
+
+// ---- Sound design helpers (offline rendering) ----
+function impulse(c, seconds, decay) {
+  const len = Math.floor(c.sampleRate * seconds), b = c.createBuffer(2, len, c.sampleRate);
+  for (let ch = 0; ch < 2; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, decay); }
+  return b;
+}
+function reverbBus(c, out, seconds, decay, wet) {
+  const conv = c.createConvolver(); conv.buffer = impulse(c, seconds, decay);
+  const wg = c.createGain(); wg.gain.value = wet;
+  conv.connect(wg); wg.connect(out);
+  return conv;
+}
+function noiseBuffer(c, seconds, brown = false) {
+  const len = Math.floor(c.sampleRate * seconds), b = c.createBuffer(1, len, c.sampleRate), d = b.getChannelData(0);
+  let last = 0;
+  for (let i = 0; i < len; i++) { const w = Math.random() * 2 - 1; if (brown) { last = (last + 0.02 * w) / 1.02; d[i] = last * 3.5; } else d[i] = w; }
+  return b;
+}
+function normalize(b, peak = 0.92) {
+  let m = 0;
+  for (let ch = 0; ch < b.numberOfChannels; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < d.length; i++) m = Math.max(m, Math.abs(d[i])); }
+  if (m > 0) { const k = peak / m; for (let ch = 0; ch < b.numberOfChannels; ch++) { const d = b.getChannelData(ch); for (let i = 0; i < d.length; i++) d[i] *= k; } }
+  return b;
+}
+async function render(seconds, build, peak) {
+  const OAC = window.OfflineAudioContext || window.webkitOfflineAudioContext;
+  const c = new OAC(2, Math.ceil(44100 * seconds), 44100);
+  const out = c.createGain(); out.connect(c.destination);
+  build(c, out);
+  return trimStart(normalize(await c.startRendering(), peak));
+}
+// Remove silence at the start so the alert is heard the instant it is triggered
+function trimStart(b) {
+  const d = b.getChannelData(0);
+  let i = 0;
+  while (i < d.length && Math.abs(d[i]) < 0.003) i++;
+  const start = Math.max(0, i - Math.floor(b.sampleRate * 0.003));
+  if (start < b.sampleRate * 0.004) return b;
+  const out = new AudioBuffer({ length: b.length - start, numberOfChannels: b.numberOfChannels, sampleRate: b.sampleRate });
+  for (let ch = 0; ch < b.numberOfChannels; ch++) out.copyToChannel(b.getChannelData(ch).subarray(start), ch);
+  return out;
+}
+function bell(c, dest, t, f, len, gain, partials) {
+  partials.forEach(([ratio, g, decay]) => {
+    const o = c.createOscillator(), a = c.createGain();
+    o.type = 'sine'; o.frequency.value = f * ratio;
+    a.gain.setValueAtTime(0, t);
+    a.gain.linearRampToValueAtTime(gain * g, t + 0.004);
+    a.gain.exponentialRampToValueAtTime(0.0001, t + len * decay);
+    o.connect(a); a.connect(dest);
+    o.start(t); o.stop(t + len * decay + 0.05);
+  });
+}
+function envGain(c, t, attack, peak, holdEnd, end) {
+  const g = c.createGain();
+  g.gain.setValueAtTime(0, t);
+  g.gain.linearRampToValueAtTime(peak, t + attack);
+  g.gain.setValueAtTime(peak, holdEnd);
+  g.gain.linearRampToValueAtTime(0, end);
+  return g;
+}
+
+async function buildSounds() {
+  // Classic Ding-Dong doorbell (high E, low C)
+  soundBuffers.default = await render(2.4, (c, out) => {
+    const dry = c.createGain(); dry.gain.value = 0.9; dry.connect(out);
+    const rev = reverbBus(c, out, 1.6, 3, 0.25);
+    const P = [[1, 1, 1], [2, 0.45, 0.7], [2.76, 0.28, 0.45], [5.4, 0.1, 0.25], [0.5, 0.25, 1]];
+    [[0.02, 659.25], [0.55, 523.25]].forEach(([t, f]) => { bell(c, dry, t, f, 1.7, 0.5, P); bell(c, rev, t, f, 1.7, 0.5, P); });
+  });
+
+  // Discreet office chime
+  soundBuffers.chime = await render(2.2, (c, out) => {
+    const dry = c.createGain(); dry.gain.value = 0.7; dry.connect(out);
+    const rev = reverbBus(c, out, 2.0, 2.5, 0.45);
+    const P = [[1, 1, 1], [3, 0.12, 0.4], [4.2, 0.05, 0.25]];
+    [[0, 1046.5], [0.11, 1318.5], [0.22, 1568]].forEach(([t, f]) => { bell(c, dry, t, f, 1.3, 0.35, P); bell(c, rev, t, f, 1.3, 0.35, P); });
+  });
+
+  // Phone buzzing on a desk – two vibration pulses with desk rattle
+  soundBuffers.buzz = await render(1.6, (c, out) => {
+    [[0.02, 0.5], [0.75, 0.5]].forEach(([t, len]) => {
+      const env = envGain(c, t, 0.02, 0.9, t + len - 0.04, t + len);
+      const o = c.createOscillator(); o.type = 'square'; o.frequency.value = 172;
+      const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 520; lp.Q.value = 2;
+      const am = c.createGain(); am.gain.value = 0.6;
+      const lfo = c.createOscillator(), lg = c.createGain(); lfo.frequency.value = 28; lg.gain.value = 0.4;
+      lfo.connect(lg); lg.connect(am.gain);
+      o.connect(lp); lp.connect(am); am.connect(env); env.connect(out);
+      const ns = c.createBufferSource(); ns.buffer = noiseBuffer(c, len);
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 2600; bp.Q.value = 3;
+      const ng = c.createGain(); ng.gain.value = 0.12;
+      ns.connect(bp); bp.connect(ng); ng.connect(am);
+      o.start(t); o.stop(t + len); lfo.start(t); lfo.stop(t + len); ns.start(t);
+    });
+  }, 0.75);
+
+  // Klaxon alarm – two loud "ah-OO-gah" blasts
+  soundBuffers.klaxon = await render(2.2, (c, out) => {
+    const rev = reverbBus(c, out, 1.2, 3, 0.2);
+    const bus = c.createGain(); bus.connect(out); bus.connect(rev);
+    [0.02, 1.05].forEach(t => {
+      const env = envGain(c, t, 0.03, 0.8, t + 0.75, t + 0.9);
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = 900; bp.Q.value = 1.2;
+      const shaper = c.createWaveShaper();
+      const curve = new Float32Array(1024); for (let i = 0; i < 1024; i++) { const x = i / 512 - 1; curve[i] = Math.tanh(x * 3); }
+      shaper.curve = curve;
+      [1, 1.01].forEach(det => {
+        const o = c.createOscillator(); o.type = 'sawtooth';
+        o.frequency.setValueAtTime(190 * det, t);
+        o.frequency.exponentialRampToValueAtTime(420 * det, t + 0.28);
+        o.frequency.setValueAtTime(420 * det, t + 0.6);
+        o.frequency.linearRampToValueAtTime(380 * det, t + 0.9);
+        o.connect(shaper); o.start(t); o.stop(t + 0.92);
+      });
+      shaper.connect(bp); bp.connect(env); env.connect(bus);
+    });
+  });
+
+  // Submarine hunted by enemy sonar – the ping as heard INSIDE the hull:
+  // sharp metallic "piiing" ringing through the steel, muffled, with hull creak and low engine drone
+  soundBuffers.sonar = await render(2.8, (c, out) => {
+    const hull = reverbBus(c, out, 1.0, 5, 0.6);            // short, metallic room (the hull)
+    const muff = c.createBiquadFilter(); muff.type = 'lowpass'; muff.frequency.value = 3400; muff.Q.value = 0.5;
+    const dry = c.createGain(); dry.gain.value = 0.75;
+    muff.connect(dry); dry.connect(out); muff.connect(hull);
+    const t = 0.06;
+    // The ping
+    const env = c.createGain();
+    env.gain.setValueAtTime(0, t);
+    env.gain.linearRampToValueAtTime(1, t + 0.003);
+    env.gain.exponentialRampToValueAtTime(0.38, t + 0.09);
+    env.gain.exponentialRampToValueAtTime(0.0001, t + 1.9);
+    [[1, 1], [2.37, 0.2], [3.91, 0.09], [5.6, 0.04], [0.5, 0.1]].forEach(([r, g]) => {
+      const o = c.createOscillator(); o.type = 'sine';
+      o.frequency.setValueAtTime(1480 * r, t);
+      o.frequency.exponentialRampToValueAtTime(1452 * r, t + 1.8);
+      const og = c.createGain(); og.gain.value = g;
+      o.connect(og); og.connect(env); o.start(t); o.stop(t + 1.95);
+    });
+    // Slight shimmer as the wave passes the hull
+    const trem = c.createOscillator(), tg = c.createGain();
+    trem.frequency.value = 7; tg.gain.value = 0.08;
+    trem.connect(tg); tg.connect(env.gain); trem.start(t); trem.stop(t + 1.9);
+    env.connect(muff);
+    // Metallic clang of the hull being hit by the sound wave
+    const clang = c.createBufferSource(); clang.buffer = noiseBuffer(c, 0.04);
+    const cg = c.createGain(); cg.gain.setValueAtTime(1, t); cg.gain.exponentialRampToValueAtTime(0.001, t + 0.04);
+    clang.connect(cg);
+    [[640, 0.5], [1480, 1], [2390, 0.5], [3620, 0.3]].forEach(([f, g]) => {
+      const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f; bp.Q.value = 35;
+      const bg = c.createGain(); bg.gain.value = g * 7;
+      cg.connect(bp); bp.connect(bg); bg.connect(muff);
+    });
+    clang.start(t);
+    // Hull creak after the ping
+    const cr = c.createBufferSource(); cr.buffer = noiseBuffer(c, 2.8, true);
+    const crf = c.createBiquadFilter(); crf.type = 'bandpass'; crf.Q.value = 9;
+    crf.frequency.setValueAtTime(170, 0.9); crf.frequency.linearRampToValueAtTime(290, 1.6); crf.frequency.linearRampToValueAtTime(210, 2.4);
+    const crg = c.createGain(); crg.gain.setValueAtTime(0, 0); crg.gain.setValueAtTime(0, 0.9);
+    crg.gain.linearRampToValueAtTime(0.9, 1.3); crg.gain.linearRampToValueAtTime(0.5, 1.9); crg.gain.linearRampToValueAtTime(0, 2.6);
+    cr.connect(crf); crf.connect(crg); crg.connect(out); cr.start(0);
+    // Low engine drone inside the boat
+    const dr = c.createBufferSource(); dr.buffer = noiseBuffer(c, 2.8, true);
+    const drl = c.createBiquadFilter(); drl.type = 'lowpass'; drl.frequency.value = 120;
+    const drg = c.createGain(); drg.gain.setValueAtTime(0, 0); drg.gain.linearRampToValueAtTime(0.25, 0.3); drg.gain.setValueAtTime(0.25, 2.3); drg.gain.linearRampToValueAtTime(0, 2.8);
+    const hum = c.createOscillator(), hg = c.createGain(); hum.frequency.value = 50; hg.gain.value = 0.03;
+    dr.connect(drl); drl.connect(drg); hum.connect(hg); hg.connect(drg); drg.connect(out);
+    dr.start(0); hum.start(0); hum.stop(2.8);
+  });
+
+  // Cartoon boing
+  soundBuffers.boing = await render(1.3, (c, out) => {
+    const amp = c.createGain();
+    amp.gain.setValueAtTime(0, 0); amp.gain.linearRampToValueAtTime(0.8, 0.01); amp.gain.exponentialRampToValueAtTime(0.001, 1.2);
+    const lp = c.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 2200;
+    const wob = c.createOscillator(), wg = c.createGain();
+    wob.frequency.setValueAtTime(18, 0); wob.frequency.linearRampToValueAtTime(9, 1.2);
+    wg.gain.setValueAtTime(140, 0); wg.gain.exponentialRampToValueAtTime(4, 1.2);
+    wob.connect(wg);
+    ['triangle', 'sawtooth'].forEach((type, i) => {
+      const o = c.createOscillator(); o.type = type;
+      const det = i ? 1.005 : 1;
+      o.frequency.setValueAtTime(140 * det, 0);
+      o.frequency.exponentialRampToValueAtTime(420 * det, 0.35);
+      o.frequency.setValueAtTime(420 * det, 0.35);
+      wg.connect(o.frequency);
+      const g = c.createGain(); g.gain.value = i ? 0.18 : 0.8;
+      o.connect(g); g.connect(lp); o.start(0); o.stop(1.25);
+    });
+    wob.start(0); wob.stop(1.25);
+    lp.connect(amp); amp.connect(out);
+  });
+
+  // Sad trombone
+  soundBuffers.trombone = await render(3.0, (c, out) => {
+    const rev = reverbBus(c, out, 1.4, 3, 0.18);
+    const bus = c.createGain(); bus.connect(out); bus.connect(rev);
+    [[0.00, 0.36, 293.66], [0.42, 0.36, 277.18], [0.84, 0.36, 261.63], [1.26, 1.45, 246.94]].forEach(([t, len, f], k) => {
+      const last = k === 3;
+      const filt = c.createBiquadFilter(); filt.type = 'lowpass'; filt.Q.value = 6;
+      filt.frequency.setValueAtTime(350, t);
+      filt.frequency.exponentialRampToValueAtTime(last ? 1600 : 1900, t + 0.12);
+      filt.frequency.exponentialRampToValueAtTime(500, t + len);
+      const amp = c.createGain();
+      amp.gain.setValueAtTime(0, t); amp.gain.linearRampToValueAtTime(0.5, t + 0.05);
+      amp.gain.setValueAtTime(0.45, t + len - 0.08); amp.gain.linearRampToValueAtTime(0, t + len);
+      [1, 1.004].forEach(det => {
+        const o = c.createOscillator(); o.type = 'sawtooth';
+        o.frequency.setValueAtTime(f * det, t);
+        if (last) {
+          o.frequency.setValueAtTime(f * det, t + 0.25);
+          o.frequency.linearRampToValueAtTime(f * 0.88 * det, t + len);
+          const vib = c.createOscillator(), vg = c.createGain();
+          vib.frequency.value = 5.5; vg.gain.setValueAtTime(0, t); vg.gain.linearRampToValueAtTime(9, t + 0.5);
+          vib.connect(vg); vg.connect(o.frequency); vib.start(t); vib.stop(t + len);
+        } else o.frequency.linearRampToValueAtTime(f * 0.975 * det, t + len);
+        o.connect(filt); o.start(t); o.stop(t + len + 0.02);
+      });
+      filt.connect(amp); amp.connect(bus);
+    });
+  });
+
+  // Cuckoo clock – wooden click, then "cu-ckoo, cu-ckoo"
+  soundBuffers.cuckoo = await render(2.0, (c, out) => {
+    const rev = reverbBus(c, out, 1.2, 3, 0.25);
+    const bus = c.createGain(); bus.connect(out); bus.connect(rev);
+    const click = c.createBufferSource(); click.buffer = noiseBuffer(c, 0.015);
+    const hp = c.createBiquadFilter(); hp.type = 'bandpass'; hp.frequency.value = 2200; hp.Q.value = 4;
+    const cg = c.createGain(); cg.gain.value = 0.6;
+    click.connect(hp); hp.connect(cg); cg.connect(bus); click.start(0.02);
+    [[0.12, 784], [0.36, 659.25], [0.9, 784], [1.14, 659.25]].forEach(([t, f], i) => {
+      const len = i % 2 ? 0.42 : 0.2;
+      const env = c.createGain();
+      env.gain.setValueAtTime(0, t); env.gain.linearRampToValueAtTime(0.6, t + 0.02);
+      env.gain.setValueAtTime(0.55, t + len * 0.6); env.gain.exponentialRampToValueAtTime(0.001, t + len);
+      [[1, 1], [2, 0.12], [3, 0.05]].forEach(([r, g]) => {
+        const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f * r;
+        const og = c.createGain(); og.gain.value = g;
+        o.connect(og); og.connect(env); o.start(t); o.stop(t + len + 0.02);
+      });
+      env.connect(bus);
+    });
+  });
+
+  // Slide whistle – up and down
+  soundBuffers.slide = await render(1.3, (c, out) => {
+    const env = c.createGain();
+    env.gain.setValueAtTime(0, 0); env.gain.linearRampToValueAtTime(0.7, 0.05);
+    env.gain.setValueAtTime(0.7, 1.0); env.gain.linearRampToValueAtTime(0, 1.15);
+    const o = c.createOscillator(); o.type = 'sine';
+    o.frequency.setValueAtTime(480, 0);
+    o.frequency.exponentialRampToValueAtTime(1750, 0.5);
+    o.frequency.exponentialRampToValueAtTime(400, 1.1);
+    const vib = c.createOscillator(), vg = c.createGain(); vib.frequency.value = 6; vg.gain.value = 14;
+    vib.connect(vg); vg.connect(o.frequency);
+    const h = c.createOscillator(); h.type = 'sine';
+    h.frequency.setValueAtTime(960, 0); h.frequency.exponentialRampToValueAtTime(3500, 0.5); h.frequency.exponentialRampToValueAtTime(800, 1.1);
+    const hg = c.createGain(); hg.gain.value = 0.06;
+    const br = c.createBufferSource(); br.buffer = noiseBuffer(c, 1.2);
+    const bp = c.createBiquadFilter(); bp.type = 'bandpass'; bp.Q.value = 5;
+    bp.frequency.setValueAtTime(480, 0); bp.frequency.exponentialRampToValueAtTime(1750, 0.5); bp.frequency.exponentialRampToValueAtTime(400, 1.1);
+    const bg = c.createGain(); bg.gain.value = 0.08;
+    o.connect(env); h.connect(hg); hg.connect(env); br.connect(bp); bp.connect(bg); bg.connect(env); env.connect(out);
+    o.start(0); o.stop(1.2); h.start(0); h.stop(1.2); vib.start(0); vib.stop(1.2); br.start(0);
+  });
+
+  // Re-arm (you did it): soft, warm, rising major arpeggio – "all good, you're covered"
+  soundBuffers.rearm = await render(1.4, (c, out) => {
+    const dry = c.createGain(); dry.gain.value = 0.8; dry.connect(out);
+    const rev = reverbBus(c, out, 1.3, 3, 0.35);
+    const P = [[1, 1, 1], [2, 0.18, 0.5], [3, 0.05, 0.3]];
+    [[0, 523.25], [0.085, 659.25], [0.17, 783.99], [0.255, 1046.5]].forEach(([t, f], i) => {
+      bell(c, dry, t, f, i === 3 ? 1.0 : 0.55, 0.3, P);
+      bell(c, rev, t, f, i === 3 ? 1.0 : 0.55, 0.3, P);
+    });
+  }, 0.5);
+
+  // Auto re-arm (the app did it): two quick digital "blips" and a soft settled chord – clearly the machine
+  soundBuffers.autorearm = await render(1.3, (c, out) => {
+    const rev = reverbBus(c, out, 1.1, 3, 0.3);
+    const bus = c.createGain(); bus.connect(out); bus.connect(rev);
+    [[0, 1318.5], [0.11, 1760]].forEach(([t, f]) => {
+      const o = c.createOscillator(); o.type = 'sine'; o.frequency.value = f;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0, t); g.gain.linearRampToValueAtTime(0.35, t + 0.005); g.gain.exponentialRampToValueAtTime(0.001, t + 0.09);
+      o.connect(g); g.connect(bus); o.start(t); o.stop(t + 0.1);
+    });
+    [392, 523.25, 659.25].forEach(f => {
+      const o = c.createOscillator(); o.type = 'triangle'; o.frequency.value = f;
+      const g = c.createGain();
+      g.gain.setValueAtTime(0, 0.24); g.gain.linearRampToValueAtTime(0.12, 0.3); g.gain.exponentialRampToValueAtTime(0.001, 1.15);
+      o.connect(g); g.connect(bus); o.start(0.24); o.stop(1.2);
+    });
+  }, 0.45);
+
+  // Short alert tone for extra speakers while a spoken alert plays
+  soundBuffers.attn = await render(0.6, (c, out) => {
+    const P = [[1, 1, 1], [2, 0.3, 0.6]];
+    bell(c, out, 0.01, 880, 0.35, 0.5, P);
+    bell(c, out, 0.16, 1318.5, 0.4, 0.5, P);
+  }, 0.7);
+}
+const soundsReady = buildSounds().catch(e => console.warn('Sound build failed', e));
+
+// Repeated alert burst – driven by the frame ticker so it also works when minimised
+let burstLeft = 0, burstNextAt = 0, burstEndAt = 0, burstFirst = true;
+function startBurst(now) {
+  burstLeft = Math.max(1, Math.min(10, Math.round(num(repeatsInput, 3))));
+  burstNextAt = now;
+  burstFirst = true;
+}
+function speechBusy() { return 'speechSynthesis' in window && (speechSynthesis.speaking || speechSynthesis.pending); }
+function runBurst(now) {
+  if (burstLeft <= 0 || now < burstNextAt) return;
+  if (!S.sound || !S.monitoring) { burstLeft = 0; return; }
+  const key = soundSelect.value;
+  if (isSpoken(key) && speechBusy()) {               // wait until the previous sentence is finished…
+    if (now - speakStartedAt < 9000) return;
+    speechSynthesis.cancel();                         // …but never wait forever on a stuck speech engine
+  }
+  playAlert(false, !burstFirst);
+  burstFirst = false;
+  burstLeft--;
+  const spacing = isSpoken(key) ? 3000 : (SOUND_SPACING[key] || 1.6) * 1000;   // spoken: max one every 3 s
+  burstNextAt = now + spacing;
+  if (burstLeft === 0) burstEndAt = now + spacing;
+}
+
+// ---------------------------------------------------------------
+// VOICE – styles, voice picking, speaking
+// ---------------------------------------------------------------
+// Each style: base pitch/rate, preferred voice, and how a line is performed (segments: [text, pitchX, rateX])
+const STYLES = {
+  natural:  { label: 'Natural – calm and friendly', p: 1, r: 1, wrap: t => [[t]] },
+  military: { label: 'Military – drill sergeant', p: 0.92, r: 1.12, prefer: /(guy|davis|david|mark|christopher|eric|roger|male)/i,
+              wrap: t => [['Attention, soldiers!'], [t + '! I repeat. ' + t + '!', 1, 1.05], ['Move, move, move!', 1.05, 1.2]] },
+  cartoon:  { label: 'Funny – cartoon chipmunk', p: 1.7, r: 1.15,
+              wrap: t => [['Uh oh, uh oh!'], [t + '!'], ['Tee hee hee hee!', 1.05, 1.2]] },
+  rubber:   { label: 'Rubber-face comedian (Jim Carrey-ish energy)', p: 1.3, r: 1.15, prefer: /(guy|andrew|brian|eric|david|mark|male)/i,
+              wrap: t => [['Whoa, whoa, whoa! Hold the phone!', 1.1, 1.15], ['Well, hello there!', 1.15, 0.85], [t + '!'], ['Ooh, this is gonna be good!', 0.85, 1.2]] },
+  gameshow: { label: 'Celebrity quiz show host (SNL Jeopardy vibe)', p: 1.0, r: 1.0, prefer: /(guy|andrew|christopher|david|mark|male)/i,
+              wrap: t => [['Welcome back to Celebrity Office Quiz. The category is: People Behind You.'], ['And the answer is...', 1, 0.85], [t + '!', 1.1, 1], ['Please phrase your response in the form of a question.', 1, 1.1]] },
+  trailer:  { label: 'Movie trailer narrator', p: 0.85, r: 0.8, prefer: /(guy|davis|christopher|david|mark|male)/i,
+              wrap: t => [['In a world, where nobody knocks... one office faces its greatest threat.'], [t + '.', 1, 0.9]] },
+  robot:    { label: 'Robot / office AI', p: 0.95, r: 0.85,
+              wrap: t => [['Beep boop, beep boop.', 1.2, 1], ['Warning. ' + t + '. Please remain calm, human.']] },
+  pirate:   { label: 'Pirate captain', p: 0.95, r: 0.95, prefer: /(guy|eric|david|mark|male)/i,
+              wrap: t => [['Yo ho ho! Ahoy there, matey!', 1.05, 1], [t + ', me hearties!'], ['All hands on deck!', 1.05, 1.1]] },
+  sports:   { label: 'Sports commentator', p: 1.25, r: 1.3, prefer: /(guy|andrew|brian|david|mark|male)/i,
+              wrap: t => [['And here it comes!'], [t + '!', 1.05, 1], ['Unbelievable! What a moment!']] },
+  butler:   { label: 'Posh British butler', p: 0.95, r: 0.85, prefer: /(en-GB|ryan|thomas|george|hazel|sonia|libby)/i,
+              wrap: t => [['Pardon the interruption. ' + t + '.'], ['Shall I put the kettle on?', 1.02, 0.95]] },
+  agent:    { label: 'Secret agent whisper', p: 0.92, r: 0.85,
+              wrap: t => [['Psst. Agent, listen carefully. ' + t.toLowerCase() + '.'], ['Act natural.', 1, 0.9]] },
+  captain:  { label: 'Airline captain', p: 0.92, r: 0.95, prefer: /(guy|christopher|david|mark|male)/i,
+              wrap: t => [['Ladies and gentlemen, this is your captain speaking. ' + t + '.'], ['Please return to your desks and fasten your seatbelts.']] },
+  nature:   { label: 'Nature documentary', p: 0.9, r: 0.82, prefer: /(en-GB|ryan|thomas|george)/i,
+              wrap: t => [['Here, in its natural habitat, we observe something truly rare.'], [t + '.']] }
+};
+Object.entries(STYLES).forEach(([k, s]) => voiceStyle.add(new Option(s.label, k)));
+
+let voices = [];
+function voiceScore(v) {
+  let s = 0;
+  if (/^en/i.test(v.lang)) s += 100;
+  if (/natural|neural|online/i.test(v.name)) s += 60;
+  if (/google/i.test(v.name)) s += 25;
+  if (/en[-_]US/i.test(v.lang)) s += 5;
+  return s;
+}
+// Hand-picked voices. Only those installed on this device are shown. Name patterns match
+// Microsoft Edge (Natural), Windows, Google (Chrome) and Apple (iPhone / iPad / Mac) voices.
+const VOICE_PICKS = [
+  // Recommended – clear, all-round
+  { g: 'Recommended', re: /Microsoft Guy Online/i,          label: 'Guy – authoritative US man ★' },
+  { g: 'Recommended', re: /Microsoft Christopher Online/i,  label: 'Christopher – deep, serious US man ★' },
+  { g: 'Recommended', re: /Microsoft Davis Online/i,        label: 'Davis – calm US man ★' },
+  { g: 'Recommended', re: /Microsoft Ryan Online/i,         label: 'Ryan – British man ★' },
+  { g: 'Recommended', re: /Microsoft Aria Online/i,         label: 'Aria – confident US woman ★' },
+  { g: 'Recommended', re: /Microsoft Sonia Online/i,        label: 'Sonia – British woman ★' },
+  // Classic & famous – voices people recognise
+  { g: 'Classic & famous', re: /Microsoft David/i,          label: 'Microsoft David – the classic Windows voice' },
+  { g: 'Classic & famous', re: /Microsoft Zira/i,           label: 'Microsoft Zira – classic Windows lady' },
+  { g: 'Classic & famous', re: /^Google UK English Female/i,label: 'Google Translate lady (UK)' },
+  { g: 'Classic & famous', re: /^Google UK English Male/i,  label: 'Google UK man' },
+  { g: 'Classic & famous', re: /^Google US English/i,       label: 'Google US voice' },
+  { g: 'Classic & famous', re: /^Samantha/i,                label: 'Samantha – the original Siri' },
+  { g: 'Classic & famous', re: /^Daniel/i,                  label: 'Daniel – British Siri' },
+  { g: 'Classic & famous', re: /^Fred\b/i,                  label: 'Fred – retro Mac robot' },
+  { g: 'Classic & famous', re: /^Zarvox/i,                  label: 'Zarvox – sci-fi robot' },
+  { g: 'Classic & famous', re: /^Trinoids/i,                label: 'Trinoids – alien' },
+  { g: 'Classic & famous', re: /^Bad News/i,                label: 'Bad News – funeral organ' },
+  { g: 'Classic & famous', re: /^Jester/i,                  label: 'Jester – giggling clown' },
+  { g: 'Classic & famous', re: /^Whisper/i,                 label: 'Whisper – creepy' },
+  { g: 'Classic & famous', re: /^Superstar/i,               label: 'Superstar – sings it' },
+  // Fun accents – English read with a twist
+  { g: 'Fun accents', re: /Microsoft William Online.*Australia|Microsoft William Online/i, label: 'Aussie (William) ★' },
+  { g: 'Fun accents', re: /Microsoft Connor Online/i,       label: 'Irish (Connor) ★' },
+  { g: 'Fun accents', re: /Microsoft Luke Online/i,         label: 'South African (Luke) ★' },
+  { g: 'Fun accents', re: /Microsoft Prabhat Online/i,      label: 'Indian (Prabhat) ★' },
+  { g: 'Fun accents', re: /Microsoft Finn Online/i,         label: 'Norwegian accent (Finn) ★' },
+  { g: 'Fun accents', re: /Microsoft Mattias Online/i,      label: 'Swedish accent (Mattias) ★' },
+  { g: 'Fun accents', re: /Microsoft Conrad Online/i,       label: 'German accent (Conrad) ★' },
+  { g: 'Fun accents', re: /Microsoft Henri Online/i,        label: 'French accent (Henri) ★' },
+  { g: 'Fun accents', re: /Microsoft Diego Online/i,        label: 'Italian accent (Diego) ★' },
+  { g: 'Fun accents', re: /^(Nora|Henrik)\b/i,              label: 'Norwegian accent (Apple)' },
+  { g: 'Fun accents', re: /^Karen\b/i,                      label: 'Aussie (Karen)' },
+  { g: 'Fun accents', re: /^Moira\b/i,                      label: 'Irish (Moira)' }
+];
+// Default: an authoritative male voice, best first
+const DEFAULT_MALE = [/Microsoft Guy Online/i, /Microsoft Christopher Online/i, /Microsoft Davis Online/i, /Microsoft Eric Online/i,
+  /Microsoft Ryan Online/i, /^Google UK English Male/i, /Microsoft David/i, /Microsoft Mark/i, /^Daniel/i, /^Aaron/i, /^Alex\b/i];
+function findVoice(re) { return voices.find(v => re.test(v.name) && !/multilingual/i.test(v.name)) || voices.find(v => re.test(v.name)); }
+function defaultMaleVoice() {
+  for (const re of DEFAULT_MALE) { const v = findVoice(re); if (v) return v; }
+  return englishVoices()[0] || voices[0] || null;
+}
+function englishVoices() {
+  const usuk = voices.filter(v => /^en[-_](US|GB)/i.test(v.lang));
+  return usuk.length ? usuk : voices.filter(v => /^en/i.test(v.lang));
+}
+function loadVoices() {
+  if (!('speechSynthesis' in window)) return;
+  voices = speechSynthesis.getVoices().slice().sort((a, b) => voiceScore(b) - voiceScore(a) || a.name.localeCompare(b.name));
+  const cur = voiceSelect.value || saved.voiceName || '';
+  voiceSelect.innerHTML = '';
+  const def = defaultMaleVoice();
+  voiceSelect.add(new Option('Default – authoritative man' + (def ? ' (' + def.name.replace(/^Microsoft |\s*Online.*$| - .*$/g, '') + ')' : ''), ''));
+  voiceSelect.add(new Option('Automatic – changes with the voice style', '__auto__'));
+  const groups = {};
+  const used = new Set();
+  if ($('allVoicesChk').checked) {
+    groups['All installed voices'] = voices.map(v => [(/natural|neural|online/i.test(v.name) ? '★ ' : '') + v.name + ' (' + v.lang + ')', v.name]);
+  } else {
+    VOICE_PICKS.forEach(p => {
+      const v = findVoice(p.re);
+      if (!v || used.has(v.name)) return;
+      used.add(v.name);
+      (groups[p.g] = groups[p.g] || []).push([p.label, v.name]);
+    });
+    // Nothing recognised on this device? Show the US / UK English voices instead
+    if (!Object.keys(groups).length) groups['English voices'] = englishVoices().map(v => [v.name, v.name]);
+  }
+  Object.entries(groups).forEach(([label, list]) => {
+    const g = document.createElement('optgroup'); g.label = label;
+    list.forEach(([t, val]) => g.appendChild(new Option(t, val)));
+    voiceSelect.appendChild(g);
+  });
+  if (cur && ![...voiceSelect.options].some(o => o.value === cur)) {
+    const v = voices.find(v => v.name === cur);
+    if (v) { const g = document.createElement('optgroup'); g.label = 'Your choice'; g.appendChild(new Option(v.name, v.name)); voiceSelect.appendChild(g); }
+  }
+  if ([...voiceSelect.options].some(o => o.value === cur)) voiceSelect.value = cur;
+}
+function pickVoice() {
+  const val = voiceSelect.value;
+  if (val && val !== '__auto__') { const v = voices.find(v => v.name === val); if (v) return v; }
+  if (val !== '__auto__') return defaultMaleVoice();
+  const st = STYLES[voiceStyle.value] || STYLES.natural;
+  if (st.prefer) {
+    const m = englishVoices().find(v => st.prefer.test(v.name + ' ' + v.lang));
+    if (m) return m;
+  }
+  return defaultMaleVoice();
+}
+// Returns segments [text, pitch, rate]; full = the whole performance, otherwise just the line in the style's voice
+function styled(text, full = true) {
+  const st = STYLES[voiceStyle.value] || STYLES.natural;
+  const segs = full ? (st === STYLES.natural ? [[text]] : st.wrap(text.replace(/[.!?]+$/, ''))) : [[text + (/[.!?]$/.test(text) ? '' : '!')]];
+  return segs.map(([t, p = 1, r = 1]) => [t, st.p * p, st.r * r]);
+}
+let speakStartedAt = 0;
+function speak(segs, { cancel = true, volume = 1 } = {}) {
+  if (!('speechSynthesis' in window)) { playBuffer('attn'); return; }
+  const go = () => {
+    try {
+      const v = pickVoice();
+      speechSynthesis.resume();                     // Chrome/Edge can leave the speech engine paused
+      speakStartedAt = performance.now();
+      segs.forEach(([t, p, r], i) => {
+        const u = new SpeechSynthesisUtterance(t);
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+        // Very low pitch makes most Windows voices grunt – keep it in a clear range
+        u.pitch = Math.max(0.8, Math.min(1.9, p)); u.rate = Math.max(0.5, Math.min(2.2, r)); u.volume = volume;
+        // If the voice fails (e.g. an online voice without internet), play a tone so you still get warned
+        if (i === 0) u.onerror = e => { if (e.error !== 'interrupted' && e.error !== 'canceled') playBuffer('attn'); };
+        speechSynthesis.speak(u);
+      });
+    } catch (e) { playBuffer('attn'); }
+  };
+  ensureAudio();                                   // wakes the headset before the voice starts
+  if (cancel && speechBusy()) { speechSynthesis.cancel(); setTimeout(go, 120); }   // speaking right after cancel clips the first word
+  else go();
+}
+// (The old silent warm-up utterance could block the speech queue – removed)
+function warmSpeech() {}
+function sayWelcome(force = false) { if (S.voice || force) speak(styled(welcomeText.value.trim() || 'Welcome to Jordal E D B apps.')); }
+function sayGreeting(force = false) { if (S.voice || force) speak(styled(greetText.value.trim() || 'Hello there, stranger.')); }
+function triggerWelcome() {
+  if (welcomeSpoken || envProblem) return;
+  welcomeSpoken = true;
+  sayWelcome();
+}
+if ('speechSynthesis' in window) {
+  speechSynthesis.onvoiceschanged = loadVoices;
+  loadVoices();
+  window.addEventListener('pointerdown', triggerWelcome, { once: true });
+}
+
+// ---------------------------------------------------------------
+// Settings
+// ---------------------------------------------------------------
+function applySettings(o) {
+  if (!o || typeof o !== 'object') return;
+  if (typeof o.advancedMode === 'boolean') setAdvanced(o.advancedMode, false);
+  else if (o.soundKey && !BASIC_SOUNDS.includes(o.soundKey)) setAdvanced(true, false);   // older versions: keep your advanced sound
+  if (o.sens) sensInput.value = o.sens;
+  if (o.zoom) zoomInput.value = o.zoom;
+  if (o.volume) volInput.value = o.volume;
+  if (o.repeats) repeatsInput.value = o.repeats;
+  if (o.visitAfter !== undefined) visitAfterInput.value = o.visitAfter;
+  if (o.autoRearm !== undefined) autoRearmInput.value = o.autoRearm;
+  if (o.soundKey && (SOUND_SPACING[o.soundKey] || isSpoken(o.soundKey))) soundSelect.value = o.soundKey;
+  if (o.voiceStyle) { const vs = o.voiceStyle === 'goofy' ? 'rubber' : o.voiceStyle; if (STYLES[vs]) voiceStyle.value = vs; }
+  if (o.voiceName) selectIfPresent(voiceSelect, o.voiceName);
+  if (typeof o.welcomeText === 'string' && o.welcomeText.trim()) welcomeText.value = o.welcomeText;
+  if (typeof o.greetText === 'string' && o.greetText.trim()) greetText.value = o.greetText;
+  if (typeof o.customAlertText === 'string' && o.customAlertText.trim()) customAlertText.value = o.customAlertText;
+  if (o.zone && o.zone.w > 0.02 && o.zone.h > 0.02) zone = o.zone;
+  if (typeof o.monitoringEnabled === 'boolean') S.monitoring = o.monitoringEnabled;
+  if (typeof o.soundEnabled === 'boolean') S.sound = o.soundEnabled;
+  if (typeof o.shakeEnabled === 'boolean') S.shake = o.shakeEnabled;
+  if (typeof o.voiceEnabled === 'boolean') S.voice = o.voiceEnabled;
+  if (typeof o.rearmSound === 'boolean') S.rearmSound = o.rearmSound;
+  if (typeof o.webUrl === 'string') $('webUrl').value = o.webUrl;
+  if (typeof o.autoRearmSound === 'boolean') S.autoRearmSound = o.autoRearmSound;
+  $('rearmSoundChk').checked = S.rearmSound;
+  $('autoRearmSoundChk').checked = S.autoRearmSound;
+  if (o.pipBounds && o.pipBounds.width >= 150) pipBounds = { width: o.pipBounds.width, height: o.pipBounds.height };
+  if (o.camId) selectIfPresent(camSelect, o.camId);
+  if (o.speakerId) selectIfPresent(speakerSelect, o.speakerId);
+  updateLabels();
+  refreshUI();
+}
+function loadSettings() {
+  try { saved = JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (e) { saved = {}; }
+  applySettings(saved);
+}
+function saveSettings() {
+  saved = {
+    app: APP.name, vendor: APP.vendor, version: APP.version, updated: new Date().toISOString(),
+    camId: camSelect.value || saved.camId || '', speakerId: speakerSelect.value,
+    soundKey: soundSelect.value, volume: volInput.value, repeats: repeatsInput.value,
+    voiceName: voiceSelect.value, voiceStyle: voiceStyle.value,
+    welcomeText: welcomeText.value, greetText: greetText.value, customAlertText: customAlertText.value,
+    sens: sensInput.value, zoom: zoomInput.value,
+    visitAfter: visitAfterInput.value, autoRearm: autoRearmInput.value,
+    zone, pipBounds,
+    monitoringEnabled: S.monitoring, soundEnabled: S.sound, shakeEnabled: S.shake, voiceEnabled: S.voice,
+    advancedMode: advanced,
+    rearmSound: S.rearmSound, autoRearmSound: S.autoRearmSound,
+    webUrl: $('webUrl').value.trim()
+  };
+  try { localStorage.setItem(STATE_KEY, JSON.stringify(saved)); } catch (e) {}
+}
+function updateLabels() {
+  $('zoomVal').textContent = parseFloat(zoomInput.value).toFixed(1);
+  $('sensVal').textContent = sensInput.value;
+  $('volumeVal').textContent = volInput.value;
+  $('meterMark').style.left = Math.min(100, thresholdPct() * 2) + '%';
+  $('customAlertWrap').style.display = soundSelect.value === 'say_custom' ? 'block' : 'none';
+  if ($('customAlertText2').value !== customAlertText.value) $('customAlertText2').value = customAlertText.value;
+}
+function selectIfPresent(sel, value) {
+  if ([...sel.options].some(o => o.value === value)) sel.value = value;
+}
+
+// ---------------------------------------------------------------
+// UI state (main window + pop-up)
+// ---------------------------------------------------------------
+function refreshUI() {
+  if (!S.monitoring) { monitoringToggleBtn.textContent = 'Monitoring: PAUSED'; monitoringToggleBtn.className = 'btn sec'; }
+  else if (visitorActive) { monitoringToggleBtn.textContent = 'Visitor (click to re-arm)'; monitoringToggleBtn.className = 'btn visit-mode'; }
+  else { monitoringToggleBtn.textContent = 'Monitoring: ACTIVE'; monitoringToggleBtn.className = 'btn toggle-on'; }
+  soundToggleBtn.textContent = S.sound ? 'Sound alert: ON' : 'Sound alert: OFF';
+  soundToggleBtn.className = S.sound ? 'btn toggle-on' : 'btn sec';
+  shakeToggleBtn.textContent = S.shake ? 'Shake: ON' : 'Shake: OFF';
+  shakeToggleBtn.className = (S.shake ? 'btn toggle-on' : 'btn sec') + ' adv';
+  voiceToggleBtn.textContent = S.voice ? 'Voice greetings: ON' : 'Voice greetings: OFF';
+  voiceToggleBtn.className = S.voice ? 'btn toggle-on' : 'btn sec';
+  updateSoundWarn();
+  syncPipUI();
+}
+function syncFsUI() {
+  const mon = $('fsMonBtn'), snd = $('fsSndBtn');
+  mon.textContent = !S.monitoring ? 'Guard: PAUSED' : (visitorActive ? 'Re-arm guard' : 'Guard: ON');
+  mon.className = !S.monitoring ? 'paused' : (visitorActive ? 'visit' : 'active');
+  snd.textContent = S.sound ? 'Sound: ON' : 'Sound: OFF';
+  snd.className = S.sound ? 'active' : '';
+  $('fsDot').style.background = !S.monitoring ? '#e74c3c' : (visitorActive ? '#f59e0b' : '#2ecc71');
+  const show = visitorActive && S.monitoring;
+  $('fsVisit').style.display = show ? 'block' : 'none';
+  if (show) $('fsVisitBtn').textContent = visitorHasLeftOnce ? 'Visitor gone? Re-arm' : 'Visitor – Re-arm guard';
+}
+function syncPipUI() {
+  syncFsUI();
+  if (!pipWindowRef || pipWindowRef.closed) return;
+  const d = pipWindowRef.document;
+  const banner = d.getElementById('pipVisitBanner'), title = d.getElementById('pipVisitTitle');
+  const mon = d.getElementById('pipMonBtn'), snd = d.getElementById('pipSndBtn'), dot = d.getElementById('pipStatusDot');
+  if (banner) {
+    const show = visitorActive && S.monitoring;
+    banner.style.display = show ? 'flex' : 'none';
+    if (show && title) title.textContent = visitorHasLeftOnce ? 'Visitor gone? Re-arm' : 'Visitor – Re-arm guard';
+  }
+  if (mon) {
+    mon.textContent = !S.monitoring ? 'Guard: PAUSED' : (visitorActive ? 'Re-arm guard' : 'Guard: ON');
+    mon.className = 'ctrl-btn ' + (!S.monitoring ? 'paused' : (visitorActive ? 'visit' : 'active'));
+  }
+  if (snd) { snd.textContent = S.sound ? 'Sound: ON' : 'Sound: OFF'; snd.className = 'ctrl-btn ' + (S.sound ? 'active' : ''); }
+  if (dot) dot.style.background = !S.monitoring ? '#e74c3c' : (visitorActive ? '#f59e0b' : '#2ecc71');
+}
+// Small confirmation sound (only on your own headset / default output, a bit quieter than alerts)
+function playConfirm(key) {
+  const b = soundBuffers[key], c = ensureAudio();
+  if (!b || !c) return;
+  const src = c.createBufferSource(), g = c.createGain();
+  src.buffer = b; g.gain.value = Math.min(1, alertVolume() * 0.8);
+  src.connect(g); g.connect(c.destination); src.start();
+}
+function confirmRearm(auto) {
+  if (auto ? S.autoRearmSound : S.rearmSound) playConfirm(auto ? 'autorearm' : 'rearm');
+}
+function reactivateGuard(auto = false) {
+  confirmRearm(auto);
+  visitorActive = false; visitorQuietSince = 0; visitorHasLeftOnce = false; greetPending = false;
+  motionStart = 0; alertUntil = 0; S.monitoring = true; prevFrame = null; burstEndAt = 0;
+  refreshUI(); saveSettings();
+  setStatus(auto ? 'Guard re-armed automatically (doorway quiet)' : 'Guard re-armed');
+}
+function toggleMonitoring() {
+  if (visitorActive) { reactivateGuard(); return; }
+  S.monitoring = !S.monitoring;
+  if (S.monitoring) confirmRearm(false);
+  alertUntil = 0; motionStart = 0; burstLeft = 0; greetPending = false;
+  refreshUI(); saveSettings();
+}
+function toggleSound() {
+  S.sound = !S.sound;
+  if (S.sound) playAlert(true); else { burstLeft = 0; if ('speechSynthesis' in window) speechSynthesis.cancel(); }
+  refreshUI(); saveSettings();
+}
+
+// ---------------------------------------------------------------
+// Devices + camera
+// ---------------------------------------------------------------
+async function enumerateDevices(requestPerms = false) {
+  if (requestPerms) {
+    try { const t = await navigator.mediaDevices.getUserMedia({ video: true, audio: CAN_PICK_SPEAKER }); t.getTracks().forEach(x => x.stop()); }
+    catch (e) { try { const t = await navigator.mediaDevices.getUserMedia({ video: true }); t.getTracks().forEach(x => x.stop()); } catch (e2) {} }
+  }
+  let devices = [];
+  try { devices = await navigator.mediaDevices.enumerateDevices(); } catch (e) {}
+  const cams = devices.filter(d => d.kind === 'videoinput');
+  audioOutputs = devices.filter(d => d.kind === 'audiooutput' && d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications');
+
+  const curCam = camSelect.value || saved.camId;
+  camSelect.innerHTML = '';
+  if (!cams.length) camSelect.add(new Option('No cameras found', ''));
+  cams.forEach((d, i) => camSelect.add(new Option(d.label || `Camera ${i + 1}`, d.deviceId)));
+  if (curCam) selectIfPresent(camSelect, curCam);
+
+  const curSpk = speakerSelect.value || saved.speakerId;
+  speakerSelect.innerHTML = '';
+  speakerSelect.add(new Option('No extra speaker (default output / headset only)', ''));
+  speakerSelect.add(new Option(audioOutputs.length
+    ? `★ All audio outputs at once – laptop speaker, jack, USB, Bluetooth… (${audioOutputs.length})`
+    : '★ All audio outputs at once – laptop speaker, jack, USB, Bluetooth…', ALL_OUTPUTS));
+  if (audioOutputs.length) {
+    const g = document.createElement('optgroup'); g.label = 'One extra speaker';
+    audioOutputs.forEach((d, i) => g.appendChild(new Option(d.label || `Audio device ${i + 1}`, d.deviceId)));
+    speakerSelect.appendChild(g);
+  } else {
+    const o = new Option('(No speakers listed yet – click "Find speakers")', '__none__'); o.disabled = true;
+    speakerSelect.add(o);
+  }
+  if (curSpk) selectIfPresent(speakerSelect, curSpk);
+  updateSpeakerHint();
+}
+function stopStream() {
+  stopTicker();
+  if (stream) { stream.getTracks().forEach(t => t.stop()); stream = null; }
+  vid.srcObject = null;
+  prevFrame = null;
+}
+function showCamWarn(html) {
+  const w = $('camWarn');
+  w.innerHTML = html || '';
+  w.style.display = html ? 'block' : 'none';
+}
+async function startPreview() {
+  stopStream();
+  const size = { width: { ideal: 1280 }, height: { ideal: 720 } };
+  const video = camSelect.value ? { deviceId: { exact: camSelect.value }, ...size } : size;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
+    vid.srcObject = stream;
+    await vid.play().catch(() => {});
+    buf.width = 0;
+    startTicker();
+    showCamWarn('');
+    await enumerateDevices(false);
+    setStatus('Camera active and ready');
+    return true;
+  } catch (e) {
+    drawPlaceholder('Could not open the camera');
+    if (e && e.name === 'NotAllowedError') {
+      showCamWarn('<b>Camera blocked.</b> Click the camera / lock icon at the left of the address bar, choose <b>Allow</b> for the camera, then click <b>Refresh devices</b>.');
+    } else if (e && e.name === 'NotReadableError') {
+      showCamWarn('<b>The camera is busy.</b> Close Teams video, Windows Hello or another app using the camera, then click <b>Refresh devices</b>.');
+    } else {
+      showCamWarn('<b>No camera could be opened.</b> Check that a camera is connected, then click <b>Refresh devices</b>.');
+    }
+    setStatus('Could not open the selected camera (' + (e.name || 'error') + ')');
+    return false;
+  }
+}
+function fitCanvases() {
+  const vw = vid.videoWidth || 640, vh = vid.videoHeight || 360, ar = vh / vw;
+  buf.width = vw; buf.height = vh;
+  setupCvs.width = 480; setupCvs.height = Math.round(480 * ar);
+  cvs.width = 640; cvs.height = Math.round(640 * ar);
+  MW = 64; MH = Math.max(16, Math.round(64 * ar));
+  mCvs.width = MW; mCvs.height = MH;
+  prevFrame = null;
+}
+function drawPlaceholder(text) {
+  sCtx.fillStyle = '#000';
+  sCtx.fillRect(0, 0, setupCvs.width, setupCvs.height);
+  sCtx.fillStyle = '#888';
+  sCtx.font = '15px system-ui, sans-serif';
+  sCtx.textAlign = 'center';
+  sCtx.fillText(text, setupCvs.width / 2, setupCvs.height / 2);
+  sCtx.textAlign = 'start';
+}
+
+// ---------------------------------------------------------------
+// Frame ticker – runs in a Worker so it keeps going when minimised
+// ---------------------------------------------------------------
+function startTicker() {
+  if (ticker) return;
+  try {
+    const src = 'let t=null;onmessage=e=>{clearInterval(t);t=null;if(e.data>0)t=setInterval(()=>postMessage(1),e.data);};';
+    const url = URL.createObjectURL(new Blob([src], { type: 'text/javascript' }));
+    const w = new Worker(url);
+    w.onmessage = () => tick(performance.now());
+    w.postMessage(33);
+    ticker = { stop: () => { try { w.terminate(); } catch (e) {} URL.revokeObjectURL(url); } };
+  } catch (e) {
+    const id = setInterval(() => tick(performance.now()), 33);
+    ticker = { stop: () => clearInterval(id) };
+  }
+}
+function stopTicker() { if (ticker) { ticker.stop(); ticker = null; } }
+
+function tick(now) {
+  runBurst(now);
+  if (greetPending && burstLeft === 0 && now >= burstNextAt && (!speechBusy() || now - speakStartedAt > 9000)) { greetPending = false; sayGreeting(); }
+  if (!stream || vid.readyState < 2 || !vid.videoWidth) return;
+  if (buf.width !== vid.videoWidth || buf.height !== vid.videoHeight) fitCanvases();
+  bCtx.save();
+  bCtx.translate(buf.width, 0);
+  bCtx.scale(-1, 1);
+  bCtx.drawImage(vid, 0, 0, buf.width, buf.height);
+  bCtx.restore();
+  checkMotion(now);
+  if (!document.hidden) drawSetup();
+  drawMirror(now);
+  updatePipShake(now);
+}
+function isAlerting(now) { return S.monitoring && !visitorActive && now < alertUntil; }
+
+// ---------------------------------------------------------------
+// Motion detection
+// ---------------------------------------------------------------
+function checkMotion(now) {
+  if (now - lastCheck < 200) return;
+  lastCheck = now;
+  mCtx.drawImage(buf, 0, 0, MW, MH);
+  const frame = mCtx.getImageData(0, 0, MW, MH).data;
+  const prev = prevFrame;
+  prevFrame = new Uint8ClampedArray(frame);
+  if (!prev || prev.length !== frame.length) return;
+
+  const x0 = Math.max(0, Math.floor(zone.x * MW)), x1 = Math.min(MW, Math.ceil((zone.x + zone.w) * MW));
+  const y0 = Math.max(0, Math.floor(zone.y * MH)), y1 = Math.min(MH, Math.ceil((zone.y + zone.h) * MH));
+  let changed = 0, total = 0;
+  for (let y = y0; y < y1; y++) {
+    for (let x = x0; x < x1; x++) {
+      const i = (y * MW + x) * 4;
+      const d = Math.abs(frame[i] - prev[i]) + Math.abs(frame[i + 1] - prev[i + 1]) + Math.abs(frame[i + 2] - prev[i + 2]);
+      if (d > 45) changed++;
+      total++;
+    }
+  }
+  if (!total) return;
+  const level = changed / total * 100;
+  const threshold = thresholdPct();
+  const hasMovement = level > threshold;
+  updateMeter(level, threshold);
+
+  if (!S.monitoring) { motionStart = 0; alertUntil = 0; return; }
+
+  if (visitorActive) {
+    alertUntil = 0;
+    if (hasMovement) { visitorQuietSince = 0; return; }
+    if (!visitorQuietSince) visitorQuietSince = now;
+    const quiet = now - visitorQuietSince;
+    if (quiet > 6000 && !visitorHasLeftOnce) { visitorHasLeftOnce = true; syncPipUI(); }
+    const rearm = num(autoRearmInput, 0) * 1000;
+    if (rearm > 0 && quiet >= rearm) reactivateGuard(true);
+    return;
+  }
+
+  if (hasMovement) {
+    // New detection: sound right away, repeated N times (the burst finishes even if visitor mode starts)
+    if (!motionStart) {
+      motionStart = now;
+      if (burstLeft === 0 && now > burstEndAt) startBurst(now);
+    }
+    alertUntil = now + 2200;
+    const visitAfter = num(visitAfterInput, 3) * 1000;
+    if (visitAfter > 0 && now - motionStart >= visitAfter) {
+      visitorActive = true; visitorQuietSince = 0; visitorHasLeftOnce = false;
+      alertUntil = 0; motionStart = 0;
+      greetPending = true;                       // spoken after the alert burst has finished
+      refreshUI();
+      setStatus('Visitor detected – alerts paused until re-armed');
+    }
+  } else if (now > alertUntil) {
+    motionStart = 0;
+  }
+}
+function updateMeter(level, threshold) {
+  if (document.hidden) return;
+  const fill = $('meterFill');
+  fill.style.width = Math.min(100, level * 2) + '%';
+  fill.classList.toggle('hot', level > threshold);
+  $('meterVal').textContent = Math.round(level) + '%';
+}
+
+// ---------------------------------------------------------------
+// Drawing
+// ---------------------------------------------------------------
+function drawSetup() {
+  const w = setupCvs.width, h = setupCvs.height;
+  sCtx.drawImage(buf, 0, 0, w, h);
+  if (zone.w < 0.99 || zone.h < 0.99) {
+    sCtx.fillStyle = 'rgba(0,0,0,0.5)';
+    sCtx.fillRect(0, 0, w, h);
+    const zx = zone.x * w, zy = zone.y * h, zw = zone.w * w, zh = zone.h * h;
+    if (zw >= 1 && zh >= 1) sCtx.drawImage(buf, zone.x * buf.width, zone.y * buf.height, zone.w * buf.width, zone.h * buf.height, zx, zy, zw, zh);
+    sCtx.strokeStyle = '#ffcc00';
+    sCtx.lineWidth = 2;
+    sCtx.strokeRect(zx, zy, zw, zh);
+  }
+}
+function getCropRect(vw, vh) {
+  const extra = num(zoomInput, 1) || 1, ar = vw / vh;
+  let zw = zone.w * vw, zh = zone.h * vh;
+  const cx = (zone.x + zone.w / 2) * vw, cy = (zone.y + zone.h / 2) * vh;
+  if (zw / zh > ar) zh = zw / ar; else zw = zh * ar;
+  zw = Math.min(vw, zw / extra);
+  zh = Math.min(vh, zh / extra);
+  return { sx: Math.max(0, Math.min(vw - zw, cx - zw / 2)), sy: Math.max(0, Math.min(vh - zh, cy - zh / 2)), sw: zw, sh: zh };
+}
+function drawMirror(now) {
+  const W = cvs.width, H = cvs.height, k = W / 480;
+  const r = getCropRect(buf.width, buf.height);
+  const alerting = isAlerting(now), shaking = alerting && S.shake;
+  ctx.save();
+  ctx.fillStyle = shaking ? '#cc1111' : '#000';
+  ctx.fillRect(0, 0, W, H);
+  if (shaking) ctx.translate(Math.sin(now * 0.12) * 18 * k, Math.cos(now * 0.16) * 14 * k);
+  ctx.drawImage(buf, r.sx, r.sy, r.sw, r.sh, 0, 0, W, H);
+  ctx.restore();
+  if (!pipWindowRef && logoImg.complete && logoImg.naturalWidth > 0) {
+    ctx.save();
+    ctx.globalAlpha = 0.85;
+    const s = 40 * k;
+    ctx.drawImage(logoImg, W - s - 10 * k, H - s - 10 * k, s, s);
+    ctx.restore();
+  }
+  if (alerting) {
+    const pulse = 0.6 + 0.4 * Math.sin(now / 100);
+    ctx.strokeStyle = `rgba(255,40,40,${pulse})`;
+    ctx.lineWidth = 22 * k;
+    ctx.strokeRect(11 * k, 11 * k, W - 22 * k, H - 22 * k);
+  }
+}
+let fsShaking = false;
+function updatePipShake(now) {
+  if (fsActive) {
+    const w = isAlerting(now) && S.shake;
+    if (w !== fsShaking) { fsShaking = w; $('fsView').classList.toggle('shaking', w); }
+  }
+  if (!pipWindowRef || pipWindowRef.closed) return;
+  const want = isAlerting(now) && S.shake;
+  if (want !== pipShaking) { pipShaking = want; pipWindowRef.document.body.classList.toggle('pip-shaking', want); }
+}
+
+// ---------------------------------------------------------------
+// Door zone drawing (mouse, touch and pen)
+// ---------------------------------------------------------------
+function relPoint(e) {
+  const r = setupCvs.getBoundingClientRect();
+  return { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) };
+}
+setupCvs.addEventListener('pointerdown', e => {
+  const p = relPoint(e);
+  startX = p.x; startY = p.y; isDrawing = true;
+  try { setupCvs.setPointerCapture(e.pointerId); } catch (err) {}
+});
+setupCvs.addEventListener('pointermove', e => {
+  if (!isDrawing) return;
+  const p = relPoint(e);
+  zone = { x: Math.min(startX, p.x), y: Math.min(startY, p.y), w: Math.abs(p.x - startX), h: Math.abs(p.y - startY) };
+});
+function endDraw() {
+  if (!isDrawing) return;
+  isDrawing = false;
+  if (zone.w < 0.04 || zone.h < 0.04) zone = { x: 0, y: 0, w: 1, h: 1 };
+  prevFrame = null;
+  saveSettings();
+}
+setupCvs.addEventListener('pointerup', endDraw);
+setupCvs.addEventListener('pointercancel', endDraw);
+
+// ---------------------------------------------------------------
+// Pop-up mirror
+// ---------------------------------------------------------------
+const PIP_CSS = `
+  * { margin: 0; padding: 0; box-sizing: border-box; font-family: system-ui, sans-serif; }
+  body { background: #000; overflow: hidden; position: relative; width: 100vw; height: 100vh; user-select: none; }
+  video { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .wm-badge { position: fixed; bottom: 5px; right: 5px; display: flex; align-items: center; gap: 4px; background: rgba(18,18,18,.72);
+    padding: 2px 5px; border-radius: 5px; border: 1px solid rgba(255,255,255,.18); pointer-events: none; z-index: 20; }
+  .wm-badge img { width: 16px; height: 16px; display: block; }
+  .wm-badge span { color: #eee; font-size: 9px; font-weight: 700; white-space: nowrap; }
+  .status-dot { position: fixed; top: 6px; left: 6px; width: 9px; height: 9px; border-radius: 50%; background: #2ecc71; box-shadow: 0 0 4px #000; z-index: 20; pointer-events: none; }
+  .visit-banner { position: fixed; top: 5px; left: 50%; transform: translateX(-50%); display: none; z-index: 40; }
+  .visit-banner button { background: #f59e0b; color: #111; border: 1px solid #fff; border-radius: 4px; padding: 2px 8px; font-size: 10px; font-weight: 800; cursor: pointer; white-space: nowrap; box-shadow: 0 2px 8px rgba(0,0,0,.6); }
+  .visit-banner button:hover { background: #fbbf24; }
+  .hover-controls { position: fixed; inset: 0; background: rgba(0,0,0,.52); display: flex; align-items: center; justify-content: center; gap: 6px; padding: 6px; opacity: 0; transition: opacity .15s ease; z-index: 30; }
+  body:hover .hover-controls { opacity: 1; }
+  .ctrl-btn { padding: 5px 8px; font-size: 11px; font-weight: 700; border-radius: 5px; border: 1px solid rgba(255,255,255,.3); background: #222; color: #fff; cursor: pointer; white-space: nowrap; }
+  .ctrl-btn:hover { background: #333; }
+  .ctrl-btn.active { background: #183556; border-color: #f59e0b; color: #f59e0b; }
+  .ctrl-btn.visit { background: #f59e0b; border-color: #fff; color: #111; }
+  .ctrl-btn.paused { background: #7f1d1d; border-color: #f87171; color: #fecaca; }
+  @keyframes pipShake { 0%,100% { transform: translate(0,0); } 20% { transform: translate(-7px,5px); } 40% { transform: translate(7px,-5px); } 60% { transform: translate(-6px,-4px); } 80% { transform: translate(6px,4px); } }
+  body.pip-shaking { background: #cc1111; animation: pipShake .2s infinite; }
+`;
+function buildPipDocument(win, canvasStream) {
+  const d = win.document;
+  d.title = 'OfficeMirror ' + APP.version;
+  const style = d.createElement('style'); style.textContent = PIP_CSS; d.head.appendChild(style);
+  const v = d.createElement('video'); v.srcObject = canvasStream; v.autoplay = true; v.muted = true; v.playsInline = true;
+  const dot = d.createElement('div'); dot.id = 'pipStatusDot'; dot.className = 'status-dot';
+  const banner = d.createElement('div'); banner.id = 'pipVisitBanner'; banner.className = 'visit-banner';
+  const bBtn = d.createElement('button'); bBtn.id = 'pipVisitTitle'; bBtn.textContent = 'Visitor – Re-arm guard';
+  bBtn.onclick = () => reactivateGuard();
+  banner.appendChild(bBtn);
+  const wm = d.createElement('div'); wm.className = 'wm-badge';
+  const wmImg = d.createElement('img'); wmImg.src = LOGO_ICON_URI; wmImg.alt = 'Jordal EDB';
+  const wmTxt = d.createElement('span'); wmTxt.textContent = 'Jordal EDB';
+  wm.append(wmImg, wmTxt);
+  const controls = d.createElement('div'); controls.className = 'hover-controls';
+  const mon = d.createElement('button'); mon.id = 'pipMonBtn'; mon.className = 'ctrl-btn active'; mon.onclick = toggleMonitoring;
+  const snd = d.createElement('button'); snd.id = 'pipSndBtn'; snd.className = 'ctrl-btn active'; snd.onclick = toggleSound;
+  controls.append(mon, snd);
+  d.body.append(v, dot, controls, banner, wm);
+  pipShaking = false;
+  syncPipUI();
+  win.addEventListener('resize', () => {
+    if (win.innerWidth >= 150 && win.innerHeight >= 80) { pipBounds = { width: win.innerWidth, height: win.innerHeight }; saveSettings(); }
+  });
+  win.addEventListener('pagehide', () => { if (pipWindowRef === win) { pipWindowRef = null; stopAll(); } });
+}
+async function openPiP() {
+  if (envProblem) { setStatus('Download the file and open it from your PC first'); return; }
+  ensureAudio();
+  configureOutputs();
+  if (isSpoken(soundSelect.value)) warmSpeech();
+  if (!stream) { const ok = await startPreview(); if (!ok) return; }
+  if (USE_FULLSCREEN_MIRROR) { openFullscreenMirror(); return; }
+  const canvasStream = cvs.captureStream(30);
+  if ('documentPictureInPicture' in window) {
+    try {
+      pipWindowRef = await documentPictureInPicture.requestWindow({ width: pipBounds.width || 240, height: pipBounds.height || 140 });
+      buildPipDocument(pipWindowRef, canvasStream);
+    } catch (e) { pipWindowRef = null; }
+  }
+  if (!pipWindowRef) {
+    pipVid.srcObject = canvasStream;
+    await pipVid.play().catch(() => {});
+    try { await pipVid.requestPictureInPicture(); videoPipActive = true; }
+    catch (e) { setStatus('The browser blocked the pop-up – click "Open mirror" again'); return; }
+  }
+  toggleBtn.textContent = 'Close mirror (release camera)';
+  toggleBtn.className = 'btn stop';
+  setStatus('Mirror active (you can minimise this window)');
+}
+// ---- Full-screen mirror (iPhone / iPad / touch screens) ----
+let fsActive = false, wakeLock = null, fsBarTimer = null;
+const mirrorHome = cvs.parentNode, mirrorNext = cvs.nextSibling;
+async function requestWakeLock() {
+  try { if ('wakeLock' in navigator && fsActive && document.visibilityState === 'visible') wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+}
+function showFsBar() {
+  $('fsBar').classList.remove('hide');
+  clearTimeout(fsBarTimer);
+  fsBarTimer = setTimeout(() => $('fsBar').classList.add('hide'), 4000);
+}
+function openFullscreenMirror() {
+  fsActive = true;
+  const v = $('fsView');
+  v.insertBefore(cvs, v.firstChild);
+  cvs.classList.remove('offscreen');
+  v.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  $('fsPipBtn').style.display = (document.pictureInPictureEnabled && !IS_IOS) ? '' : 'none';
+  syncFsUI();
+  showFsBar();
+  requestWakeLock();
+  try { if (!IS_IOS || navigator.maxTouchPoints > 1 && /iPad|Macintosh/.test(navigator.userAgent)) v.requestFullscreen && v.requestFullscreen().catch(() => {}); } catch (e) {}
+  toggleBtn.textContent = 'Close mirror (release camera)';
+  toggleBtn.className = 'btn stop';
+  setStatus('Mirror active – keep this app open on screen');
+}
+function closeFullscreenMirror() {
+  if (!fsActive) return;
+  fsActive = false; fsShaking = false;
+  const v = $('fsView');
+  v.classList.remove('open', 'shaking');
+  cvs.classList.add('offscreen');
+  mirrorHome.insertBefore(cvs, mirrorNext);
+  document.body.style.overflow = '';
+  try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+  try { if (wakeLock) wakeLock.release(); } catch (e) {}
+  wakeLock = null;
+}
+$('fsView').addEventListener('pointerdown', showFsBar);
+$('fsMonBtn').onclick = () => { toggleMonitoring(); showFsBar(); };
+$('fsSndBtn').onclick = () => { toggleSound(); showFsBar(); };
+$('fsVisitBtn').onclick = () => reactivateGuard();
+$('fsCloseBtn').onclick = () => stopAll();
+$('fsPipBtn').onclick = async () => {
+  try { pipVid.srcObject = cvs.captureStream(30); await pipVid.play(); await pipVid.requestPictureInPicture(); videoPipActive = true; } catch (e) {}
+};
+// iPhone/iPad pause the camera when the app is in the background – restart it when you come back
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState !== 'visible') return;
+  if (fsActive) requestWakeLock();
+  if (stream && stream.getVideoTracks().some(t => t.readyState === 'ended' || t.muted)) startPreview();
+  if (audioCtx && audioCtx.state !== 'running') audioCtx.resume().catch(() => {});
+});
+
+function stopAll() {
+  closeFullscreenMirror();
+  const w = pipWindowRef;
+  pipWindowRef = null;
+  if (w && !w.closed) { try { w.close(); } catch (e) {} }
+  if (document.pictureInPictureElement) document.exitPictureInPicture().catch(() => {});
+  videoPipActive = false;
+  pipVid.srcObject = null;
+  burstLeft = 0; greetPending = false;
+  stopStream();
+  toggleBtn.textContent = USE_FULLSCREEN_MIRROR ? 'Open mirror (full screen)' : 'Open mirror (top right)';
+  toggleBtn.className = 'btn';
+  drawPlaceholder('Camera released – click "Refresh devices" or "Open mirror"');
+  $('meterFill').style.width = '0';
+  $('meterVal').textContent = '–';
+  setStatus(IS_TOUCH ? 'Paused (camera off)' : 'Paused (camera released for Windows Hello)');
+}
+pipVid.addEventListener('leavepictureinpicture', () => { if (videoPipActive) stopAll(); });
+
+// ---------------------------------------------------------------
+// Share + backup (always shares a clean copy of the original file)
+// ---------------------------------------------------------------
+function downloadBlob(blob, name) {
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = name;
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 10000);
+}
+const appFileName = () => `OfficeMirror ${APP.version}.html`;
+const appBlob = () => new Blob([ORIGINAL_HTML], { type: 'text/html' });
+
+$('envDownloadBtn').onclick = () => {
+  try { downloadBlob(appBlob(), appFileName()); }
+  catch (e) { alert('Use the download button in SharePoint / OneDrive instead.'); }
+};
+// ---- Netlify Drop package: a zip with index.html (stored, no compression) ----
+const CRC_TABLE = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++) { let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return t; })();
+function crc32(bytes) { let c = 0xFFFFFFFF; for (let i = 0; i < bytes.length; i++) c = CRC_TABLE[(c ^ bytes[i]) & 0xFF] ^ (c >>> 8); return (c ^ 0xFFFFFFFF) >>> 0; }
+function makeZip(files) {
+  const enc = new TextEncoder(), parts = [], central = [];
+  let offset = 0;
+  const d = new Date(), dosTime = (d.getHours() << 11) | (d.getMinutes() << 5) | (d.getSeconds() >> 1);
+  const dosDate = ((d.getFullYear() - 1980) << 9) | ((d.getMonth() + 1) << 5) | d.getDate();
+  files.forEach(({ name, data }) => {
+    const nameB = enc.encode(name), crc = crc32(data);
+    const lh = new DataView(new ArrayBuffer(30));
+    lh.setUint32(0, 0x04034b50, true); lh.setUint16(4, 20, true); lh.setUint16(6, 0x0800, true); lh.setUint16(8, 0, true);
+    lh.setUint16(10, dosTime, true); lh.setUint16(12, dosDate, true); lh.setUint32(14, crc, true);
+    lh.setUint32(18, data.length, true); lh.setUint32(22, data.length, true); lh.setUint16(26, nameB.length, true); lh.setUint16(28, 0, true);
+    parts.push(new Uint8Array(lh.buffer), nameB, data);
+    const ch = new DataView(new ArrayBuffer(46));
+    ch.setUint32(0, 0x02014b50, true); ch.setUint16(4, 20, true); ch.setUint16(6, 20, true); ch.setUint16(8, 0x0800, true); ch.setUint16(10, 0, true);
+    ch.setUint16(12, dosTime, true); ch.setUint16(14, dosDate, true); ch.setUint32(16, crc, true);
+    ch.setUint32(20, data.length, true); ch.setUint32(24, data.length, true); ch.setUint16(28, nameB.length, true);
+    ch.setUint32(42, offset, true);
+    central.push(new Uint8Array(ch.buffer), nameB);
+    offset += 30 + nameB.length + data.length;
+  });
+  const cSize = central.reduce((a, p) => a + p.length, 0);
+  const end = new DataView(new ArrayBuffer(22));
+  end.setUint32(0, 0x06054b50, true); end.setUint16(8, files.length, true); end.setUint16(10, files.length, true);
+  end.setUint32(12, cSize, true); end.setUint32(16, offset, true);
+  return new Blob([...parts, ...central, new Uint8Array(end.buffer)], { type: 'application/zip' });
+}
+$('publishBtn').onclick = async () => {
+  downloadBlob(await buildWebPackage(), `OfficeMirror ${APP.version} Netlify.zip`);
+  window.open('https://app.netlify.com/drop', '_blank', 'noopener');
+  setStatus('Zip saved – drag it onto the Netlify Drop page');
+};
+$('copyLinkBtn').onclick = async () => {
+  try { await navigator.clipboard.writeText(WEB_URL); setStatus('Web link copied – paste it in Teams or e-mail'); }
+  catch (e) { prompt('Copy the link:', WEB_URL); }
+};
+$('shareBtn').onclick = () => $('shareBox').classList.toggle('open');
+$('shareNativeBtn').onclick = async () => {
+  const file = new File([appBlob()], appFileName(), { type: 'text/html' });
+  if (navigator.canShare && navigator.canShare({ files: [file] })) {
+    try {
+      await navigator.share({ title: `OfficeMirror ${APP.version} – Jordal EDB`, text: 'Here is the OfficeMirror rear-view mirror app from Jordal EDB. Web version: ' + WEB_URL + ' – or download the file and open it from your PC in Edge or Chrome (it does not work inside the Teams/SharePoint preview).', files: [file] });
+      setStatus('File shared'); return;
+    } catch (e) { if (e && e.name === 'AbortError') return; }
+  }
+  downloadBlob(file, appFileName());
+  setStatus('HTML file downloaded – drag it into Teams or Outlook');
+};
+$('shareOutlookBtn').onclick = () => {
+  downloadBlob(appBlob(), appFileName());
+  const subject = encodeURIComponent(`OfficeMirror ${APP.version} (Jordal EDB Apps)`);
+  const body = encodeURIComponent(`Hi,\n\nOfficeMirror is on the web: ${WEB_URL}\nOpen it in Edge or Chrome and click "Install app".\n\nThe file version (${APP.version}) is also attached.\n\nHow to use it:\n1. Save the attachment to your PC.\n2. Double-click it so it opens in Edge or Chrome.\n(It does not work inside the Outlook, Teams or SharePoint preview.)\n\nRegards`);
+  window.location.href = `mailto:?subject=${subject}&body=${body}`;
+  setStatus('File downloaded – attach it to the new e-mail');
+};
+$('saveCopyBtn').onclick = () => {
+  const stamp = new Date().toISOString().slice(0, 10);
+  downloadBlob(appBlob(), `OfficeMirror ${APP.version} (${stamp}).html`);
+};
+$('exportBtn').onclick = () => {
+  saveSettings();
+  downloadBlob(new Blob([JSON.stringify(saved, null, 2)], { type: 'application/json' }), `OfficeMirror ${APP.version} settings.json`);
+};
+$('importBtn').onclick = () => $('importFile').click();
+$('importFile').onchange = async e => {
+  const f = e.target.files && e.target.files[0];
+  e.target.value = '';
+  if (!f) return;
+  try {
+    const o = JSON.parse(await f.text());
+    if (!o || typeof o !== 'object' || (o.app && o.app !== APP.name)) throw new Error('not an OfficeMirror file');
+    applySettings(o); prevFrame = null; saveSettings(); configureOutputs();
+    setStatus('Settings imported');
+  } catch (err) { setStatus('Could not import settings (' + err.message + ')'); }
+};
+
+// ---------------------------------------------------------------
+// Install as an app (PWA): own window, own icon, pin to taskbar works
+// ---------------------------------------------------------------
+const IS_WEB = /^https?:$/.test(location.protocol);
+const IS_INSTALLED = matchMedia('(display-mode: standalone)').matches || matchMedia('(display-mode: window-controls-overlay)').matches || navigator.standalone === true;
+let installPrompt = null;
+async function logoPng(size, bg) {
+  const img = new Image(); img.src = LOGO_ICON_URI; await img.decode();
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  const g = c.getContext('2d');
+  if (bg) { g.fillStyle = bg; g.fillRect(0, 0, size, size); const p = size * 0.14; g.drawImage(img, p, p, size - 2 * p, size - 2 * p); }
+  else g.drawImage(img, 0, 0, size, size);
+  return new Uint8Array(await (await new Promise(r => c.toBlob(r, 'image/png'))).arrayBuffer());
+}
+const PWA_MANIFEST = () => JSON.stringify({
+  id: './', name: 'OfficeMirror – Jordal EDB', short_name: 'OfficeMirror',
+  description: "Rear-view mirror & door guard. Noise-cancelling headphones don't cancel colleagues.",
+  start_url: './', scope: './', display: 'standalone',
+  background_color: '#121212', theme_color: '#121212',
+  icons: [
+    { src: 'icon-192.png', sizes: '192x192', type: 'image/png' },
+    { src: 'icon-512.png', sizes: '512x512', type: 'image/png' },
+    { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+  ]
+}, null, 2);
+const PWA_SW = () => `// OfficeMirror ${APP.version} – offline support (network first, cache as fallback)
+const CACHE = 'officemirror-${APP.version}';
+self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png']))); self.skipWaiting(); });
+self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== CACHE).map(x => caches.delete(x))))); self.clients.claim(); });
+self.addEventListener('fetch', e => {
+  if (e.request.method !== 'GET') return;
+  e.respondWith(fetch(e.request).then(r => { const cp = r.clone(); caches.open(CACHE).then(c => c.put(e.request, cp)); return r; })
+    .catch(() => caches.match(e.request).then(r => r || caches.match('./index.html'))));
+});
+`;
+// Everything Netlify needs: the app + what makes it installable
+async function buildWebPackage() {
+  const enc = new TextEncoder();
+  return makeZip([
+    { name: 'index.html', data: enc.encode(ORIGINAL_HTML) },
+    { name: 'manifest.webmanifest', data: enc.encode(PWA_MANIFEST()) },
+    { name: 'sw.js', data: enc.encode(PWA_SW()) },
+    { name: 'icon-192.png', data: await logoPng(192) },
+    { name: 'icon-512.png', data: await logoPng(512) },
+    { name: 'icon-maskable-512.png', data: await logoPng(512, '#12355b') }
+  ]);
+}
+if (IS_WEB) {
+  const l = document.createElement('link'); l.rel = 'manifest'; l.href = 'manifest.webmanifest'; document.head.appendChild(l);
+  if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+}
+// Installed app: start with a sensible window size the first time
+if (IS_INSTALLED && !IS_TOUCH) {
+  try { if (!localStorage.getItem('officemirror-sized')) { window.resizeTo(620, 1000); localStorage.setItem('officemirror-sized', '1'); } } catch (e) {}
+}
+window.addEventListener('beforeinstallprompt', e => { e.preventDefault(); installPrompt = e; updateInstallUI(); });
+window.addEventListener('appinstalled', () => { installPrompt = null; updateInstallUI(); setStatus('Installed! Right-click the OfficeMirror icon in the taskbar → Pin to taskbar'); });
+async function installApp() {
+  if (installPrompt) {
+    installPrompt.prompt();
+    const r = await installPrompt.userChoice.catch(() => ({}));
+    installPrompt = null; updateInstallUI();
+    if (r.outcome === 'accepted') setStatus('Installing OfficeMirror…');
+    return;
+  }
+  if (!IS_WEB) {
+    const u = $('webUrl').value.trim();
+    if (/^https:\/\//i.test(u)) { window.open(u, '_blank', 'noopener'); setStatus('Web version opened – click "⬇ Install app" there'); }
+    else { $('pinDetails').open = true; $('webUrl').focus(); setStatus('Paste your OfficeMirror web link first'); }
+    return;
+  }
+  setStatus('Use the browser menu: ⋯ → Apps → Install OfficeMirror');
+}
+function updateInstallUI() {
+  const hasUrl = /^https:\/\//i.test($('webUrl').value.trim());
+  $('installBtn').style.display = !IS_INSTALLED && (installPrompt || (!IS_WEB && hasUrl)) ? '' : 'none';
+  $('pinWeb').style.display = IS_WEB && !IS_INSTALLED ? '' : 'none';
+  $('pinFile').style.display = !IS_WEB ? '' : 'none';
+  $('pinInstalled').style.display = IS_INSTALLED ? '' : 'none';
+}
+$('installBtn').onclick = installApp;
+$('installBtn2').onclick = installApp;
+$('openWebBtn').onclick = installApp;
+$('webUrl').addEventListener('change', () => { saveSettings(); updateInstallUI(); });
+
+// ---------------------------------------------------------------
+// Basic / Advanced mode
+// ---------------------------------------------------------------
+const ALL_SOUND_GROUPS = [...soundSelect.querySelectorAll('optgroup')].map(g => ({
+  label: g.label, opts: [...g.children].map(o => ({ v: o.value, t: o.textContent }))
+}));
+function buildSoundOptions() {
+  const cur = soundSelect.value;
+  soundSelect.innerHTML = '';
+  ALL_SOUND_GROUPS.forEach(g => {
+    const list = advanced ? g.opts : g.opts.filter(o => BASIC_SOUNDS.includes(o.v));
+    if (!list.length) return;
+    const og = document.createElement('optgroup');
+    og.label = advanced ? g.label : g.label.replace(/ \(.*\)$/, '');
+    list.forEach(o => og.appendChild(new Option(o.t, o.v)));
+    soundSelect.appendChild(og);
+  });
+  soundSelect.value = [...soundSelect.options].some(o => o.value === cur) ? cur : 'default';
+  $('customAlertWrap').style.display = soundSelect.value === 'say_custom' ? 'block' : 'none';
+}
+function setAdvanced(on, fromUser = true) {
+  advanced = !!on;
+  document.body.classList.toggle('basic', !advanced);
+  buildSoundOptions();
+  if (!advanced && fromUser) {
+    // Back to basics: switch off the advanced extras so nothing hidden keeps running
+    speakerSelect.value = '';
+    configureOutputs();
+    voiceStyle.value = 'natural';
+    if (!S.shake) S.shake = true;
+  }
+  const b = $('advToggleBtn');
+  b.textContent = advanced ? '⚙️ Advanced Features: ON' : '⚙️ Advanced Features: OFF';
+  b.className = advanced ? 'btn toggle-on small' : 'btn sec small';
+  $('advHint').textContent = advanced ? 'Advanced Features are enabled. Switch off to return to the basic view.' : 'More settings: voices, additional sounds and extra speakers.';
+  if (fromUser) { refreshUI(); saveSettings(); }
+}
+$('advToggleBtn').onclick = () => {
+  if (advanced) { setAdvanced(false); setStatus('Basic view enabled'); return; }
+  $('advModal').classList.add('open');
+};
+$('advAcceptBtn').onclick = () => {
+  $('advModal').classList.remove('open');
+  setAdvanced(true);
+  setStatus('Advanced Features enabled');
+};
+$('advCancelBtn').onclick = () => $('advModal').classList.remove('open');
+$('advModal').addEventListener('click', e => { if (e.target.id === 'advModal') $('advModal').classList.remove('open'); });
+
+// Loading screen: hides by itself after a few seconds (CSS), or right away on click / tap / key
+(() => {
+  const sp = $('splash');
+  if (IS_TOUCH) $('splashSkip').textContent = 'Tap anywhere to skip';
+  const hide = () => { sp.classList.add('hide'); setTimeout(() => { sp.style.display = 'none'; }, 350); };
+  sp.addEventListener('click', hide);
+  window.addEventListener('keydown', e => { if (e.key === 'Escape' || e.key === 'Enter' || e.key === ' ') hide(); }, { once: true });
+  sp.addEventListener('animationend', e => { if (e.animationName === 'splashOut') sp.style.display = 'none'; });
+})();
+
+// ---------------------------------------------------------------
+// Controls
+// ---------------------------------------------------------------
+$('allVoicesChk').onchange = () => loadVoices();
+$('rearmSoundChk').onchange = e => { S.rearmSound = e.target.checked; saveSettings(); if (S.rearmSound) playConfirm('rearm'); };
+$('autoRearmSoundChk').onchange = e => { S.autoRearmSound = e.target.checked; saveSettings(); if (S.autoRearmSound) playConfirm('autorearm'); };
+$('testRearmBtn').onclick = e => { e.preventDefault(); ensureAudio(); playConfirm('rearm'); };
+$('testAutoRearmBtn').onclick = e => { e.preventDefault(); ensureAudio(); playConfirm('autorearm'); };
+$('refreshDevicesBtn').onclick = async () => { await enumerateDevices(true); startPreview(); };
+$('testSoundBtn').onclick = async () => { ensureAudio(); await configureOutputs(); await soundsReady; playAlert(true); };
+soundSelect.addEventListener('input', updateLabels);
+soundSelect.onchange = async () => {
+  updateLabels(); saveSettings();
+  if (soundSelect.value === 'say_custom') { customAlertText.focus(); customAlertText.select(); }
+  ensureAudio(); await soundsReady; playAlert(true);
+};
+// Both custom-text fields (under Alert sound and under Voice) stay in sync
+[customAlertText, $('customAlertText2')].forEach(el => {
+  el.addEventListener('input', () => {
+    customAlertText.value = el.value; $('customAlertText2').value = el.value;
+    saveSettings();
+  });
+  el.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); if (soundSelect.value === 'say_custom') playAlert(true); } });
+});
+$('factoryResetBtn').onclick = () => {
+  if (!confirm('Factory reset OfficeMirror?\n\nAll your settings (door zone, sounds, voices, texts, speakers) will be deleted and the app restarts with default settings.')) return;
+  try { stopAll(); } catch (e) {}
+  try { localStorage.removeItem(STATE_KEY); } catch (e) {}
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  location.reload();
+};
+volInput.oninput = () => { updateLabels(); saveSettings(); };
+volInput.onchange = () => playAlert(true);
+repeatsInput.onchange = saveSettings;
+// The browser only reveals the speaker list after microphone permission (nothing is recorded)
+async function findSpeakers() {
+  const btn = $('findSpeakersBtn');
+  btn.textContent = '🔊 Searching…';
+  try {
+    const t = await navigator.mediaDevices.getUserMedia({ audio: true });
+    t.getTracks().forEach(x => x.stop());
+  } catch (e) {
+    setStatus('Microphone permission was blocked – allow it via the lock icon in the address bar to list speakers');
+  }
+  const keep = speakerSelect.value;
+  await enumerateDevices(false);
+  if (keep) selectIfPresent(speakerSelect, keep);
+  btn.textContent = '🔊 Find speakers';
+  ensureAudio();
+  await configureOutputs();
+  saveSettings();
+  if (audioOutputs.length) setStatus(`Found ${audioOutputs.length} audio output(s)`);
+}
+$('findSpeakersBtn').onclick = findSpeakers;
+speakerSelect.onchange = async () => {
+  saveSettings(); ensureAudio();
+  if (speakerSelect.value === ALL_OUTPUTS && !audioOutputs.length) await findSpeakers();
+  await configureOutputs(); playAlert(true);
+};
+camSelect.onchange = () => { saveSettings(); startPreview(); };
+zoomInput.oninput = () => { updateLabels(); saveSettings(); };
+sensInput.oninput = () => { updateLabels(); saveSettings(); };
+visitAfterInput.onchange = saveSettings;
+autoRearmInput.onchange = saveSettings;
+welcomeText.onchange = saveSettings;
+greetText.onchange = saveSettings;
+voiceSelect.onchange = () => { saveSettings(); sayGreeting(true); };
+voiceStyle.onchange = () => { saveSettings(); sayGreeting(true); };
+$('testVoiceBtn').onclick = () => sayGreeting(true);
+$('testVoiceSelBtn').onclick = () => sayGreeting(true);
+$('testWelcomeBtn').onclick = () => sayWelcome(true);
+$('testGreetBtn').onclick = () => sayGreeting(true);
+const testCustom = () => speak(styled(SPOKEN.say_custom(), false), { volume: alertVolume() });
+$('testCustomBtn').onclick = testCustom;
+$('testCustom2Btn').onclick = testCustom;
+$('resetZoneBtn').onclick = () => {
+  zone = { x: 0, y: 0, w: 1, h: 1 };
+  zoomInput.value = 1;
+  updateLabels(); prevFrame = null; saveSettings();
+};
+$('resetPipPosBtn').onclick = () => {
+  pipBounds = { width: 240, height: 140 };
+  saveSettings();
+  if (pipWindowRef && !pipWindowRef.closed) { try { pipWindowRef.resizeTo(240, 140); } catch (e) {} }
+  setStatus('Pop-up size reset');
+};
+monitoringToggleBtn.onclick = toggleMonitoring;
+soundToggleBtn.onclick = toggleSound;
+shakeToggleBtn.onclick = () => { S.shake = !S.shake; refreshUI(); saveSettings(); };
+voiceToggleBtn.onclick = () => { S.voice = !S.voice; refreshUI(); saveSettings(); if (S.voice) sayGreeting(true); };
+toggleBtn.onclick = () => (pipWindowRef || fsActive || document.pictureInPictureElement) ? stopAll() : openPiP();
+// Tap the title to show the story on touch screens
+document.querySelector('.header-title h3').addEventListener('click', e => e.currentTarget.classList.toggle('show'));
+
+// ---------------------------------------------------------------
+// Start
+// ---------------------------------------------------------------
+function adaptToDevice() {
+  if (!CAN_PICK_SPEAKER) $('speakerWrap').style.display = 'none';
+  if (USE_FULLSCREEN_MIRROR) {
+    toggleBtn.textContent = 'Open mirror (full screen)';
+    $('resetPipPosBtn').style.display = 'none';
+  }
+  if (IS_TOUCH) {
+    $('camLabel').textContent = 'Camera (front or back – tip: point the back camera at the door):';
+    $('pinSummary').textContent = '📱 Add OfficeMirror to the Home Screen';
+    $('pinMobile').style.display = 'block';
+    $('pinDesktop').style.display = 'none';
+    document.querySelector('#soundWarn').textContent = '🔇 Tap here once to enable sound.';
+    document.querySelector('.preview-wrap + .hint').innerHTML = 'Drag a yellow box with your finger around the <strong>door</strong> – the mirror zooms in on that area automatically.';
+  }
+  document.querySelectorAll('img.logo-icon').forEach(i => { i.src = LOGO_ICON_URI; });
+  // Home Screen icon for iPhone / iPad
+  const img = new Image();
+  img.onload = () => {
+    try {
+      const c = document.createElement('canvas'); c.width = c.height = 180;
+      const g = c.getContext('2d'); g.fillStyle = '#12355b'; g.fillRect(0, 0, 180, 180);
+      g.drawImage(img, 0, 0, 180, 180);
+      $('touchIcon').href = c.toDataURL('image/png');
+    } catch (e) {}
+  };
+  img.src = LOGO_ICON_URI;
+}
+async function init() {
+  adaptToDevice();
+  setTimeout(updateInstallUI, 0);
+  setAdvanced(false, false);
+  envProblem = detectEnvironmentProblem();
+  if (envProblem) {
+    $('envReason').textContent = envProblem;
+    drawPlaceholder('Download the file and open it from your PC');
+    setStatus('Not available here – see the red box at the top');
+    loadSettings();
+    return;
+  }
+  $('envWarn').style.display = 'none';
+  loadSettings();
+  if (IS_WEB && !$('webUrl').value) $('webUrl').value = location.origin + location.pathname.replace(/index\.html$/, '');
+  if (!$('webUrl').value) $('webUrl').value = WEB_URL;
+  updateInstallUI();
+  drawPlaceholder('Starting camera…');
+  await enumerateDevices(true);
+  applySettings(saved);
+  loadVoices();
+  if (saved.voiceName) selectIfPresent(voiceSelect, saved.voiceName);
+  navigator.mediaDevices.addEventListener('devicechange', () => enumerateDevices(false));
+  await startPreview();
+}
+init();
+</script></body></html>
