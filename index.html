@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.27" data-build="2026-12-14 17:15"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.28" data-build="2026-12-14 17:17"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.27">
-<title>OfficeMirror v1.10.27 – Jordal EDB</title>
+<meta name="version" content="v1.10.28">
+<title>OfficeMirror v1.10.28 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -196,7 +196,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.27 • Build 2026-12-14 17:15<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.28 • Build 2026-12-14 17:17<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -246,7 +246,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.27.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.28.html</button>
   </div>
 
   <div class="header">
@@ -264,7 +264,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
         Share app
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.27</b><br><span>2026-12-14 17:15</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.28</b><br><span>2026-12-14 17:17</span></div>
     </div>
   </div>
 
@@ -444,6 +444,7 @@
           <input type="number" id="autoRearm" min="0" max="600" step="5" value="20">
         </div>
       </div>
+      <label class="check"><input type="checkbox" id="followZoneChk" checked=""><span><b>Follow the door</b> – the door zone moves with the picture when you tilt or turn the screen</span></label>
       <label class="check"><input type="checkbox" id="pipLockChk" checked=""><span><b>Lock pop-up size</b> – window tools and snapping cannot change it</span></label>
       <label>Pop-up size:</label>
       <select id="pipSizeSelect">
@@ -463,6 +464,7 @@
     <details>
       <summary>Version history and backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.28 (2026-12-14):</strong> The door zone follows the door when you tilt or turn the screen. Moving the camera no longer sets off the alarm.</li>
         <li><strong>v1.10.27 (2026-12-14):</strong> New app icon (a rear-view mirror with someone behind you, plus the Jordal EDB mark) and a separate icon for the pop-up window (an open door with a visitor).</li>
         <li><strong>v1.10.26 (2026-12-14):</strong> Spoken language in the basic view: English (default), Norwegian, Swedish, Spanish and Gibberish. Pirate English in Advanced Features. New voice style: Dry British gentleman.</li>
         <li><strong>v1.10.25 (2026-12-14):</strong> Visitor mode now starts after 1 second of movement by default.</li>
@@ -520,8 +522,8 @@
   </div>
 
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.27.html</span>
-    <span>Build 2026-12-14 17:15</span>
+    <span>Jordal EDB • OfficeMirror v1.10.28.html</span>
+    <span>Build 2026-12-14 17:17</span>
   </div>
 </div>
 
@@ -546,7 +548,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.27', build: '2026-12-14 17:15' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.28', build: '2026-12-14 17:17' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
@@ -1433,6 +1435,7 @@ function applySettings(o) {
   if (typeof o.greetText === 'string' && o.greetText.trim()) greetText.value = o.greetText;
   if (typeof o.customAlertText === 'string' && o.customAlertText.trim()) customAlertText.value = o.customAlertText;
   if (o.zone && o.zone.w > 0.02 && o.zone.h > 0.02) zone = o.zone;
+  if (typeof o.followZone === 'boolean') $('followZoneChk').checked = o.followZone;
   if (typeof o.monitoringEnabled === 'boolean') S.monitoring = o.monitoringEnabled;
   if (typeof o.soundEnabled === 'boolean') S.sound = o.soundEnabled;
   if (typeof o.shakeEnabled === 'boolean') S.shake = o.shakeEnabled;
@@ -1456,6 +1459,7 @@ function applySettings(o) {
 function loadSettings() {
   try { saved = JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (e) { saved = {}; }
   applySettings(saved);
+  loadAnchor(); anchorDueAt = performance.now() + 2500;   // no fingerprint yet: take one when the camera has settled
   if (!langSelect.options.length) buildLangOptions();
   loadVoices();
 }
@@ -1468,7 +1472,7 @@ function saveSettings() {
     welcomeText: welcomeText.value, greetText: greetText.value, customAlertText: customAlertText.value,
     sens: sensInput.value, zoom: zoomInput.value,
     visitAfter: visitAfterInput.value, autoRearm: autoRearmInput.value,
-    zone, pipBounds,
+    zone, pipBounds, followZone: $('followZoneChk').checked,
     monitoringEnabled: S.monitoring, soundEnabled: S.sound, shakeEnabled: S.shake, voiceEnabled: S.voice,
     advancedMode: advanced,
     rearmSound: S.rearmSound, autoRearmSound: S.autoRearmSound,
@@ -1709,6 +1713,116 @@ function isAlerting(now) { return S.monitoring && !visitorActive && now < alertU
 // ---------------------------------------------------------------
 // Motion detection
 // ---------------------------------------------------------------
+// ---------------------------------------------------------------
+// Follow the door – when the screen (and camera) is tilted or turned, the door moves in the
+// picture. A fingerprint of the area around the door zone is kept, and the zone is moved to
+// where that area is found again.
+// ---------------------------------------------------------------
+const ANCHOR_KEY = 'officemirror-anchor-v1';
+const tCvs = document.createElement('canvas'), tCtx = tCvs.getContext('2d', { willReadFrequently: true });
+let anchor = null;               // { w, h, gray, zone }
+let anchorPending = true, anchorDueAt = 0, lastTrack = 0, camMoving = false, camStillSince = 0, trackVotes = null;
+const followOn = () => $('followZoneChk').checked;
+const isFullZone = () => zone.w > 0.97 && zone.h > 0.97;
+function trackGray() {
+  const TW = 160, TH = Math.max(40, Math.round(160 * buf.height / buf.width));
+  if (tCvs.width !== TW || tCvs.height !== TH) { tCvs.width = TW; tCvs.height = TH; }
+  tCtx.drawImage(buf, 0, 0, TW, TH);
+  const d = tCtx.getImageData(0, 0, TW, TH).data, g = new Uint8Array(TW * TH);
+  for (let i = 0, j = 0; j < g.length; i += 4, j++) g[j] = (d[i] * 77 + d[i + 1] * 150 + d[i + 2] * 29) >> 8;
+  return { w: TW, h: TH, gray: g };
+}
+function saveAnchor() {
+  try {
+    if (!anchor) { localStorage.removeItem(ANCHOR_KEY); return; }
+    let bin = ''; for (let i = 0; i < anchor.gray.length; i += 8192) bin += String.fromCharCode.apply(null, anchor.gray.subarray(i, i + 8192));
+    localStorage.setItem(ANCHOR_KEY, JSON.stringify({ w: anchor.w, h: anchor.h, zone: anchor.zone, gray: btoa(bin) }));
+  } catch (e) {}
+}
+function loadAnchor() {
+  try {
+    const o = JSON.parse(localStorage.getItem(ANCHOR_KEY) || 'null');
+    if (!o || !o.gray) return;
+    const bin = atob(o.gray), g = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) g[i] = bin.charCodeAt(i);
+    anchor = { w: o.w, h: o.h, zone: o.zone, gray: g }; anchorPending = false;
+  } catch (e) { anchor = null; }
+}
+function setAnchorSoon(delay = 800) { anchor = null; anchorPending = true; anchorDueAt = performance.now() + delay; trackVotes = null; saveAnchor(); }
+// The fingerprint: the door zone plus a margin around it (the door frame and the wall are what stay still)
+function anchorPatch(a) {
+  const mx = Math.max(0.06, a.zone.w * 0.35), my = Math.max(0.06, a.zone.h * 0.35);
+  const x0 = Math.max(0, Math.floor((a.zone.x - mx) * a.w)), x1 = Math.min(a.w, Math.ceil((a.zone.x + a.zone.w + mx) * a.w));
+  const y0 = Math.max(0, Math.floor((a.zone.y - my) * a.h)), y1 = Math.min(a.h, Math.ceil((a.zone.y + a.zone.h + my) * a.h));
+  return { x0, x1, y0, y1 };
+}
+// Mean-free difference (handles lights going up or down), step = sampling step for speed
+function matchCost(a, cur, p, dx, dy, step) {
+  let sa = 0, sc = 0, n = 0;
+  for (let y = p.y0; y < p.y1; y += step) { const cy = y + dy; if (cy < 0 || cy >= cur.h) continue;
+    for (let x = p.x0; x < p.x1; x += step) { const cx = x + dx; if (cx < 0 || cx >= cur.w) continue;
+      sa += a.gray[y * a.w + x]; sc += cur.gray[cy * cur.w + cx]; n++; } }
+  const full = Math.ceil((p.x1 - p.x0) / step) * Math.ceil((p.y1 - p.y0) / step);
+  if (!n || n < full * 0.55) return Infinity;           // too little of the area is still in the picture
+  const off = (sc - sa) / n; let e = 0;
+  for (let y = p.y0; y < p.y1; y += step) { const cy = y + dy; if (cy < 0 || cy >= cur.h) continue;
+    for (let x = p.x0; x < p.x1; x += step) { const cx = x + dx; if (cx < 0 || cx >= cur.w) continue;
+      e += Math.abs(cur.gray[cy * cur.w + cx] - a.gray[y * a.w + x] - off); } }
+  return e / n;
+}
+function findShift(a, cur) {
+  const p = anchorPatch(a), RX = Math.round(a.w * 0.4), RY = Math.round(a.h * 0.4);
+  let best = { dx: 0, dy: 0, c: Infinity };
+  for (let dy = -RY; dy <= RY; dy += 2) for (let dx = -RX; dx <= RX; dx += 2) {
+    const c = matchCost(a, cur, p, dx, dy, 2); if (c < best.c) best = { dx, dy, c };
+  }
+  const coarse = best;
+  for (let dy = coarse.dy - 2; dy <= coarse.dy + 2; dy++) for (let dx = coarse.dx - 2; dx <= coarse.dx + 2; dx++) {
+    const c = matchCost(a, cur, p, dx, dy, 1); if (c < best.c || best === coarse) best = { dx, dy, c };
+  }
+  best.here = matchCost(a, cur, p, Math.round((zone.x - a.zone.x) * a.w), Math.round((zone.y - a.zone.y) * a.h), 1);
+  return best;
+}
+// Has the whole picture slid sideways or up/down since the last check? That is the camera moving, not a person.
+let lastG = null;
+function pictureSlid(a, b) {
+  const R = 10, p = { x0: R, x1: a.w - R, y0: R, y1: a.h - R };
+  const still = matchCost(a, b, p, 0, 0, 3);
+  let best = { dx: 0, dy: 0, c: still };
+  for (let dy = -R; dy <= R; dy++) for (let dx = -R; dx <= R; dx++) {
+    if (!dx && !dy) continue;
+    const c = matchCost(a, b, p, dx, dy, 3); if (c < best.c) best = { dx, dy, c };
+  }
+  return (best.dx || best.dy) && best.c < 18 && best.c < still * 0.6;
+}
+function trackDoor(now, force) {
+  if (!followOn() || isFullZone() || isDrawing || !buf.width) return;
+  if (anchorPending) {
+    if (now < anchorDueAt) return;
+    const g = trackGray(); anchor = { ...g, zone: { ...zone } }; anchorPending = false; saveAnchor(); return;
+  }
+  if (!anchor) return;
+  if (!force && now - lastTrack < 1500) return;
+  lastTrack = now;
+  const cur = trackGray();
+  if (cur.w !== anchor.w || cur.h !== anchor.h) { setAnchorSoon(0); return; }   // other camera or resolution: start over
+  const b = findShift(anchor, cur);
+  const nx = Math.min(1 - zone.w, Math.max(0, anchor.zone.x + b.dx / anchor.w));
+  const ny = Math.min(1 - zone.h, Math.max(0, anchor.zone.y + b.dy / anchor.h));
+  const moved = Math.abs(nx - zone.x) * anchor.w + Math.abs(ny - zone.y) * anchor.h;
+  // Only move when the match is good and clearly better than where the zone is now
+  const good = b.c < 22 && b.c < b.here * 0.7;
+  if (moved < 2 || !good) { trackVotes = null; return; }
+  // A slow drift needs the same answer twice; a settled camera move is trusted at once
+  const key = b.dx + ',' + b.dy;
+  if (!force && (!trackVotes || trackVotes !== key)) { trackVotes = key; return; }
+  trackVotes = null;
+  zone = { x: nx, y: ny, w: zone.w, h: zone.h };
+  prevFrame = null; motionStart = 0; alertUntil = 0;
+  saveSettings();
+  setStatus('Screen moved – the door zone followed the door');
+}
+
 function checkMotion(now) {
   if (now - lastCheck < 200) return;
   lastCheck = now;
@@ -1730,6 +1844,29 @@ function checkMotion(now) {
     }
   }
   if (!total) return;
+  // Camera moved? Then nearly the whole picture changes at once, in all four quarters
+  const q = [0, 0, 0, 0], qn = [0, 0, 0, 0];
+  for (let y = 0; y < MH; y++) for (let x = 0; x < MW; x++) {
+    const i = (y * MW + x) * 4, k = (y < MH / 2 ? 0 : 2) + (x < MW / 2 ? 0 : 1);
+    qn[k]++; if (Math.abs(frame[i] - prev[i]) + Math.abs(frame[i + 1] - prev[i + 1]) + Math.abs(frame[i + 2] - prev[i + 2]) > 45) q[k]++;
+  }
+  const quarters = q.map((c, k) => c / qn[k]), avgQ = quarters.reduce((a, b) => a + b) / 4;
+  let slid = false;
+  if (followOn() && !isFullZone()) {
+    const g = trackGray(), pg = lastG; lastG = g;
+    if (pg && pg.w === g.w && pg.h === g.h && (avgQ > 0.08 || changed / total * 100 > thresholdPct() * 0.5)) slid = pictureSlid(pg, g);
+  } else lastG = null;
+  if (followOn() && !isFullZone() && (slid || (Math.min(...quarters) > 0.35 && avgQ > 0.55))) {
+    camMoving = true; camStillSince = 0; motionStart = 0; alertUntil = 0;
+    updateMeter(0, thresholdPct());
+    return;
+  }
+  if (camMoving) {
+    if (!camStillSince) camStillSince = now;
+    if (now - camStillSince < 600) { updateMeter(0, thresholdPct()); return; }
+    camMoving = false; trackDoor(now, true); return;
+  }
+  if (!motionStart && !visitorActive) trackDoor(now, false);
   const level = changed / total * 100;
   const threshold = thresholdPct();
   const hasMovement = level > threshold;
@@ -1860,6 +1997,7 @@ function endDraw() {
   if (zone.w < 0.04 || zone.h < 0.04) zone = { x: 0, y: 0, w: 1, h: 1 };
   else { zoomInput.value = 1; updateLabels(); }   // new door zone: the mirror fits it automatically
   prevFrame = null;
+  setAnchorSoon(300);
   saveSettings();
 }
 setupCvs.addEventListener('pointerup', endDraw);
@@ -2429,7 +2567,7 @@ soundSelect.onchange = async () => {
 $('factoryResetBtn').onclick = () => {
   if (!confirm('Factory reset OfficeMirror?\n\nAll your settings (door zone, sounds, voices, texts, speakers) will be deleted and the app restarts with default settings.')) return;
   try { stopAll(); } catch (e) {}
-  try { localStorage.removeItem(STATE_KEY); } catch (e) {}
+  try { localStorage.removeItem(STATE_KEY); localStorage.removeItem(ANCHOR_KEY); } catch (e) {}
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   location.reload();
 };
@@ -2482,9 +2620,11 @@ $('testCustom2Btn').onclick = testCustom;
 $('resetZoneBtn').onclick = () => {
   zone = { x: 0, y: 0, w: 1, h: 1 };
   zoomInput.value = 1;
+  setAnchorSoon();
   updateLabels(); prevFrame = null; saveSettings();
 };
 $('resetPipPosBtn').onclick = () => applyPipSize(PIP_SIZES.tiny);
+$('followZoneChk').onchange = () => { if ($('followZoneChk').checked) setAnchorSoon(300); saveSettings(); };
 $('pipLockChk').onchange = e => {
   if (e.target.checked) togglePipLock(pipWindowRef); else if (pipLock) togglePipLock(pipWindowRef);
   e.target.checked = pipLock;
