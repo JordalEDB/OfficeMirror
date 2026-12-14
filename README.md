@@ -6,10 +6,10 @@ OfficeMirror turns your webcam into a rear-view mirror for your desk. It watches
 office door, shows a tiny mirror in the corner of your screen and gives you a heads-up
 *before* someone taps your shoulder.
 
-**Current version:** v1.10.17
+**Current version:** v1.10.18
 
 ## Use it
-- **Web (recommended):** open https://jordaledb.github.io/officemirror/ in Microsoft Edge or Google Chrome
+- **Web (recommended):** open https://jordaledb.github.io/OfficeMirror/ in Microsoft Edge or Google Chrome
   and click **⬇ Install app** to get it on your taskbar.
 - **iPhone / iPad:** open the link in Safari → Share → **Add to Home Screen**.
 - **Offline:** download `index.html` and open it from your PC.
