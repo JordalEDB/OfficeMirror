@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.20" data-build="2026-12-14 13:00"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.21" data-build="2026-12-14 13:04"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.20">
-<title>OfficeMirror v1.10.20 – Jordal EDB</title>
+<meta name="version" content="v1.10.21">
+<title>OfficeMirror v1.10.21 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -159,6 +159,33 @@
   .check input { width: 16px; height: 16px; accent-color: #f59e0b; flex: none; }
   .check span { flex: 1; }
   .check button { flex: none; padding: 4px 10px !important; font-size: 12px !important; }
+  /* Quick guide */
+  .tour { position: fixed; inset: 0; z-index: 2500; background: rgba(0,0,0,.72); display: none; align-items: center; justify-content: center; padding: 14px; }
+  .tour.open { display: flex; }
+  .tour-card { background: #1e1e1e; border: 1px solid #2b5485; border-radius: 14px; width: 100%; max-width: 420px; padding: 16px; box-shadow: 0 12px 40px rgba(0,0,0,.7); animation: splashIn .35s ease both; }
+  .tour-top { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: #9fb3c8; }
+  .tour-top button { background: none; border: none; color: #888; font-size: 12px; cursor: pointer; }
+  .tour-stage { margin-top: 10px; border-radius: 10px; overflow: hidden; background: #0f1720; border: 1px solid #2c2c2c; }
+  .tour-stage svg { display: block; width: 100%; height: auto; }
+  .tour h4 { color: #fff; font-size: 17px; margin-top: 12px; }
+  .tour p { color: #ccc; font-size: 13.5px; line-height: 1.5; margin-top: 4px; min-height: 40px; }
+  .tour-nav { display: flex; align-items: center; justify-content: space-between; margin-top: 12px; gap: 8px; }
+  .tour-dots { display: flex; gap: 6px; }
+  .tour-dots span { width: 8px; height: 8px; border-radius: 50%; background: #444; transition: background .2s, transform .2s; }
+  .tour-dots span.on { background: #f59e0b; transform: scale(1.25); }
+  .tour-nav .btn { flex: 0 0 auto; padding: 9px 16px; font-size: 13.5px; }
+  /* scene animations */
+  @keyframes tPulse { 0%,100% { opacity: .35; } 50% { opacity: 1; } }
+  @keyframes tDash { to { stroke-dashoffset: -24; } }
+  @keyframes tDraw { 0% { transform: scale(.05); opacity: 0; } 15% { opacity: 1; } 70%,100% { transform: scale(1); opacity: 1; } }
+  @keyframes tCursor { 0% { transform: translate(0,0); } 70%,100% { transform: translate(78px,118px); } }
+  @keyframes tPop { 0%,30% { transform: scale(0); } 55% { transform: scale(1.12); } 70%,100% { transform: scale(1); } }
+  @keyframes tPress { 0%,20% { transform: scale(1); } 28% { transform: scale(.92); } 36%,100% { transform: scale(1); } }
+  @keyframes tWalk { 0%,15% { transform: translateX(46px); opacity: 0; } 30% { opacity: 1; } 60%,100% { transform: translateX(0); opacity: 1; } }
+  @keyframes tAlarm { 0%,55% { stroke: #3a4b5f; } 60%,100% { stroke: #ff3b3b; } }
+  @keyframes tShake { 0%,58%,100% { transform: translate(0,0); } 62% { transform: translate(-3px,2px); } 66% { transform: translate(3px,-2px); } 70% { transform: translate(-2px,-1px); } 74% { transform: translate(2px,1px); } }
+  @keyframes tBubble { 0%,60% { opacity: 0; transform: translateY(6px); } 70%,100% { opacity: 1; transform: none; } }
+  .t-loop { animation-duration: 3.2s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
   .offscreen { position: fixed; left: -20px; top: -20px; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
 </style>
 </head>
@@ -169,7 +196,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.20 • Build 2026-12-14 13:00<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.21 • Build 2026-12-14 13:04<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -191,6 +218,22 @@
   </div>
 </div>
 
+<div id="tour" class="tour" role="dialog" aria-modal="true" aria-labelledby="tourTitle">
+  <div class="tour-card">
+    <div class="tour-top"><span>Quick guide • <span id="tourCount">1 / 4</span></span><button id="tourSkip" type="button">Skip</button></div>
+    <div class="tour-stage" id="tourStage"></div>
+    <h4 id="tourTitle"></h4>
+    <p id="tourText"></p>
+    <div class="tour-nav">
+      <div class="tour-dots" id="tourDots"></div>
+      <div style="display:flex; gap:8px;">
+        <button id="tourBack" class="btn sec" type="button">Back</button>
+        <button id="tourNext" class="btn" type="button">Next</button>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="panel">
   <!-- Shown by default. Hidden by the script when the app runs in a place where the camera works.
        If scripts are blocked (e.g. SharePoint preview), this message stays visible. -->
@@ -203,7 +246,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.20.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.21.html</button>
   </div>
 
   <div class="header">
@@ -212,7 +255,7 @@
       <div class="header-title">
         <h3>OfficeMirror<span class="tip"><b>Why does this exist?</b><br>I wear noise-cancelling headphones. They cancel the noise, but not the colleague who suddenly appears at my shoulder. After one jump scare too many, I built a rear-view mirror for my desk.<br><br>OfficeMirror watches the door with your webcam, shows a tiny mirror in the corner of your screen and gives you a heads-up <i>before</i> the shoulder tap.<br><br><b>Fewer jump scares. More dignity. Coffee stays in the cup.</b></span></h3>
         <span class="tagline">Noise-cancelling headphones don't cancel colleagues.</span>
-        <span>Jordal EDB Apps • Rear-view mirror and guard</span>
+        <span>Jordal EDB Apps • Rear-view mirror and guard • <a href="#" id="howToLink" style="color:#9fc5ff">How to use</a></span>
       </div>
     </div>
     <div class="header-actions">
@@ -221,7 +264,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
         Share app
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.20</b><br><span>2026-12-14 13:00</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.21</b><br><span>2026-12-14 13:04</span></div>
     </div>
   </div>
 
@@ -417,6 +460,7 @@
     <details>
       <summary>Version history and backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.21 (2026-12-14):</strong> Quick guide: a short animated how-to that shows the first time you open the app. Open it again any time with "How to use".</li>
         <li><strong>v1.10.20 (2026-12-14):</strong> Tidier header: the "?" stays right next to the title and the buttons sit on their own row. Texts use the word "and" instead of the ampersand sign.</li>
         <li><strong>v1.10.19 (2026-12-14):</strong> Pop-up size can be locked (locked and tiny by default), so window tools and snapping cannot change it. Padlock button in the pop-up and size presets in Advanced settings.</li>
         <li><strong>v1.10.18 (2026-12-14):</strong> Web address now written as jordaledb.github.io/OfficeMirror – easier to read.</li>
@@ -465,8 +509,8 @@
   </div>
 
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.20.html</span>
-    <span>Build 2026-12-14 13:00</span>
+    <span>Jordal EDB • OfficeMirror v1.10.21.html</span>
+    <span>Build 2026-12-14 13:04</span>
   </div>
 </div>
 
@@ -491,7 +535,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.20', build: '2026-12-14 13:00' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.21', build: '2026-12-14 13:04' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
@@ -2108,6 +2152,89 @@ $('advModal').addEventListener('click', e => { if (e.target.id === 'advModal') $
 })();
 
 // ---------------------------------------------------------------
+// Quick guide – short animated how-to (first start + "How to use")
+// ---------------------------------------------------------------
+const TOUR_KEY = 'officemirror-tour-done';
+// Shared scene: office wall, a door and a desk – example data for the animations
+const SCENE = (extra = '') => `<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+  <rect width="360" height="200" fill="#1b2633"/><rect y="168" width="360" height="32" fill="#141c26"/>
+  <rect x="246" y="46" width="62" height="122" rx="2" fill="#6b4a2b" stroke="#4a3220" stroke-width="3"/>
+  <circle cx="296" cy="110" r="3" fill="#e0b060"/>
+  <rect x="40" y="70" width="60" height="40" rx="3" fill="#24384f"/><rect x="46" y="76" width="48" height="28" fill="#3d6b96"/>
+  ${extra}</svg>`;
+const PERSON = `<g><circle cx="277" cy="86" r="11" fill="#f2c9a0"/><rect x="263" y="98" width="28" height="56" rx="10" fill="#4f7fbf"/><rect x="266" y="150" width="9" height="18" fill="#2b3a4f"/><rect x="279" y="150" width="9" height="18" fill="#2b3a4f"/></g>`;
+const TOUR = [
+  { title: 'Point a camera at the door',
+    text: 'Use the laptop camera or a USB camera that can see the door behind you. Pick it at the top of the app.',
+    svg: () => SCENE(`
+      <g transform="translate(70,120)"><rect x="-40" y="0" width="80" height="48" rx="4" fill="#2c2c2c" stroke="#555"/><rect x="-34" y="5" width="68" height="36" fill="#0f1720"/>
+        <rect x="-50" y="48" width="100" height="6" rx="2" fill="#444"/><circle cx="0" cy="2.5" r="2.5" fill="#2ecc71" class="t-loop" style="animation-name:tPulse"/></g>
+      <line x1="72" y1="122" x2="246" y2="100" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 6" class="t-loop" style="animation-name:tDash;animation-timing-function:linear"/>
+      <line x1="72" y1="122" x2="246" y2="160" stroke="#f59e0b" stroke-width="2" stroke-dasharray="6 6" class="t-loop" style="animation-name:tDash;animation-timing-function:linear"/>
+      <text x="180" y="30" fill="#f59e0b" font-size="13" font-family="system-ui" text-anchor="middle">📷 sees the door</text>`) },
+  { title: 'Drag a yellow box around the door',
+    text: 'Click and drag in the camera picture. The app only watches that area and zooms the mirror in on it.',
+    svg: () => SCENE(`
+      <rect x="238" y="38" width="78" height="138" fill="none" stroke="#ffcc00" stroke-width="3" class="t-loop" style="animation-name:tDraw;transform-box:fill-box;transform-origin:0 0"/>
+      <g class="t-loop" style="animation-name:tCursor"><path d="M238 38 l0 18 l5 -5 l4 9 l3 -1.5 l-4 -9 l7 0 z" fill="#fff" stroke="#000" stroke-width="1"/></g>
+      <text x="120" y="30" fill="#ffcc00" font-size="13" font-family="system-ui" text-anchor="middle">click + drag</text>`) },
+  { title: 'Open the mirror',
+    text: 'Click "Open mirror". A tiny mirror window appears in the corner of your screen – keep working, it stays on top.',
+    svg: () => `<svg viewBox="0 0 360 200" xmlns="http://www.w3.org/2000/svg">
+      <rect width="360" height="200" fill="#0f1720"/>
+      <rect x="20" y="20" width="230" height="160" rx="6" fill="#1e1e1e" stroke="#333"/>
+      <rect x="32" y="34" width="120" height="8" rx="3" fill="#444"/><rect x="32" y="50" width="200" height="6" rx="3" fill="#333"/><rect x="32" y="62" width="170" height="6" rx="3" fill="#333"/>
+      <g class="t-loop" style="animation-name:tPress;transform-box:fill-box;transform-origin:center"><rect x="32" y="138" width="130" height="28" rx="6" fill="#0066cc"/>
+        <text x="97" y="156" fill="#fff" font-size="12" font-weight="700" font-family="system-ui" text-anchor="middle">Open mirror</text></g>
+      <g class="t-loop" style="animation-name:tPop;transform-box:fill-box;transform-origin:top right">
+        <rect x="262" y="12" width="86" height="50" rx="5" fill="#1b2633" stroke="#f59e0b" stroke-width="2"/>
+        <rect x="300" y="18" width="20" height="40" fill="#6b4a2b"/><circle cx="268" cy="18" r="3" fill="#2ecc71"/></g>
+      <text x="300" y="80" fill="#f59e0b" font-size="11" font-family="system-ui" text-anchor="middle">your mirror</text></svg>` },
+  { title: 'Someone comes in – you get warned',
+    text: 'Sound, a red frame and a shake. If they stay to talk, the app goes quiet and re-arms itself when they leave.',
+    svg: () => SCENE(`
+      <g class="t-loop" style="animation-name:tWalk">${PERSON}</g>
+      <g class="t-loop" style="animation-name:tShake">
+        <rect x="12" y="12" width="118" height="68" rx="6" fill="#1b2633" stroke-width="4" class="t-loop" style="animation-name:tAlarm"/>
+        <rect x="72" y="20" width="24" height="54" fill="#6b4a2b"/><circle cx="84" cy="38" r="6" fill="#f2c9a0" class="t-loop" style="animation-name:tBubble"/></g>
+      <g class="t-loop" style="animation-name:tBubble"><rect x="140" y="22" width="96" height="30" rx="8" fill="#f59e0b"/>
+        <text x="188" y="42" fill="#111" font-size="12" font-weight="800" font-family="system-ui" text-anchor="middle">🔔 Ding-dong!</text></g>`) }
+];
+let tourStep = 0;
+function renderTour() {
+  const st = TOUR[tourStep];
+  $('tourStage').innerHTML = st.svg();
+  $('tourTitle').textContent = st.title;
+  $('tourText').textContent = st.text;
+  $('tourCount').textContent = `${tourStep + 1} / ${TOUR.length}`;
+  $('tourDots').innerHTML = TOUR.map((_, i) => `<span class="${i === tourStep ? 'on' : ''}"></span>`).join('');
+  $('tourBack').style.visibility = tourStep ? 'visible' : 'hidden';
+  $('tourNext').textContent = tourStep === TOUR.length - 1 ? "Got it – let's go" : 'Next';
+}
+function openTour() { tourStep = 0; renderTour(); $('tour').classList.add('open'); }
+function closeTour() {
+  $('tour').classList.remove('open');
+  try { localStorage.setItem(TOUR_KEY, '1'); } catch (e) {}
+}
+$('tourNext').onclick = () => { if (tourStep < TOUR.length - 1) { tourStep++; renderTour(); } else closeTour(); };
+$('tourBack').onclick = () => { if (tourStep > 0) { tourStep--; renderTour(); } };
+$('tourSkip').onclick = closeTour;
+$('tour').addEventListener('click', e => { if (e.target.id === 'tour') closeTour(); });
+window.addEventListener('keydown', e => {
+  if (!$('tour').classList.contains('open')) return;
+  if (e.key === 'Escape') closeTour();
+  if (e.key === 'ArrowRight') $('tourNext').click();
+  if (e.key === 'ArrowLeft') $('tourBack').click();
+});
+$('howToLink').onclick = e => { e.preventDefault(); openTour(); };
+// First start: show the guide once the loading screen is gone
+function maybeShowTour() {
+  let done = false;
+  try { done = !!localStorage.getItem(TOUR_KEY); } catch (e) {}
+  if (!done && !envProblem) setTimeout(openTour, 3000);
+}
+
+// ---------------------------------------------------------------
 // Controls
 // ---------------------------------------------------------------
 $('allVoicesChk').onchange = () => loadVoices();
@@ -2248,6 +2375,7 @@ async function init() {
     return;
   }
   $('envWarn').style.display = 'none';
+  maybeShowTour();
   loadSettings();
   if (IS_WEB && !$('webUrl').value) $('webUrl').value = location.origin + location.pathname.replace(/index\.html$/, '');
   if (!$('webUrl').value) $('webUrl').value = WEB_URL;
