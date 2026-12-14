@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.25" data-build="2026-12-14 17:06"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.26" data-build="2026-12-14 17:12"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.25">
-<title>OfficeMirror v1.10.25 – Jordal EDB</title>
+<meta name="version" content="v1.10.26">
+<title>OfficeMirror v1.10.26 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -196,7 +196,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.25 • Build 2026-12-14 17:06<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.26 • Build 2026-12-14 17:12<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -246,7 +246,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.25.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.26.html</button>
   </div>
 
   <div class="header">
@@ -264,7 +264,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
         Share app
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.25</b><br><span>2026-12-14 17:06</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.26</b><br><span>2026-12-14 17:12</span></div>
     </div>
   </div>
 
@@ -343,6 +343,9 @@
     <label for="customAlertText">✏️ Type what the alert should say:</label>
     <div class="inline-group"><input type="text" id="customAlertText" maxlength="160" value="Heads up, someone is behind you" placeholder="e.g. Boss incoming, look busy!"><button id="testCustomBtn" class="btn sec small" type="button">▶ Test</button></div>
   </div>
+  <label>Spoken language:</label>
+  <div class="inline-group"><select id="langSelect"></select><button id="testLangBtn" class="btn sec small" type="button">▶ Test</button></div>
+  <p id="langHint" class="hint" style="display:none"></p>
   <div id="soundWarn" class="warn">🔇 Sound is blocked by the browser until you click once in this window. Click here to enable sound.</div>
 
   <div id="speakerWrap" class="adv">
@@ -460,6 +463,7 @@
     <details>
       <summary>Version history and backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.26 (2026-12-14):</strong> Spoken language in the basic view: English (default), Norwegian, Swedish, Spanish and Gibberish. Pirate English in Advanced Features. New voice style: Dry British gentleman.</li>
         <li><strong>v1.10.25 (2026-12-14):</strong> Visitor mode now starts after 1 second of movement by default.</li>
         <li><strong>v1.10.24 (2026-12-14):</strong> The mirror now zooms to fit the door zone exactly in the pop-up, and a new door zone resets the extra zoom. Only one section open at a time; all sections start closed, also after the PC has been locked.</li>
         <li><strong>v1.10.23 (2026-12-14):</strong> Factory reset button is now always visible at the bottom, also in the basic view.</li>
@@ -515,8 +519,8 @@
   </div>
 
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.25.html</span>
-    <span>Build 2026-12-14 17:06</span>
+    <span>Jordal EDB • OfficeMirror v1.10.26.html</span>
+    <span>Build 2026-12-14 17:12</span>
   </div>
 </div>
 
@@ -541,7 +545,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.25', build: '2026-12-14 17:06' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.26', build: '2026-12-14 17:12' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
@@ -579,7 +583,7 @@ buf.width = 0;
 const camSelect = $('camSelect'), soundSelect = $('soundSelect'), speakerSelect = $('speakerSelect');
 const zoomInput = $('zoom'), sensInput = $('sens'), volInput = $('volume'), repeatsInput = $('repeats');
 const visitAfterInput = $('visitAfter'), autoRearmInput = $('autoRearm');
-const voiceSelect = $('voiceSelect'), voiceStyle = $('voiceStyle');
+const voiceSelect = $('voiceSelect'), voiceStyle = $('voiceStyle'), langSelect = $('langSelect');
 const welcomeText = $('welcomeText'), greetText = $('greetText'), customAlertText = $('customAlertText');
 const monitoringToggleBtn = $('monitoringToggleBtn'), soundToggleBtn = $('soundToggleBtn');
 const shakeToggleBtn = $('shakeToggleBtn'), voiceToggleBtn = $('voiceToggleBtn');
@@ -641,16 +645,82 @@ const outs = new Map();           // deviceId -> { ctx, gain, el }
 const soundBuffers = {};
 // Seconds between repeats for each sound
 const SOUND_SPACING = { default: 1.6, chime: 1.6, buzz: 1.7, klaxon: 2.3, sonar: 2.6, boing: 1.3, trombone: 2.9, cuckoo: 2.0, slide: 1.4 };
+// ---------------------------------------------------------------
+// LANGUAGES – what the app says out loud
+// ---------------------------------------------------------------
+const LANGS = {
+  en:     { label: 'English (default)' },
+  no:     { label: 'Norwegian – Norsk', name: 'Norwegian', lang: 'nb-NO', re: /^(nb|no|nn)\b/i, prefer: [/Finn Online/i, /Microsoft Jon/i, /^Henrik/i] },
+  sv:     { label: 'Swedish – Svenska', name: 'Swedish', lang: 'sv-SE', re: /^sv\b/i, prefer: [/Mattias Online/i, /Microsoft Bengt/i, /^Oskar/i] },
+  es:     { label: 'Spanish – Español', name: 'Spanish', lang: 'es-ES', re: /^es\b/i, prefer: [/Alvaro Online/i, /Microsoft Pablo/i, /^Jorge/i] },
+  gib:    { label: 'Gibberish – total nonsense', base: 'en' },
+  pirate: { label: 'Pirate English (understandable)', base: 'en', adv: true }
+};
+const TX = {
+  en: { welcome: 'Welcome to Jordal E D B apps.', greet: 'Hello there, stranger.', say_custom: 'Heads up, someone is behind you',
+        say_intruder: 'Intruder detected', say_timewaster: 'Incoming time waster', say_houston: 'Houston, we have a visitor',
+        say_shallnot: 'You shall not pass... without a meeting invite', say_johnny: "Heeere's... a colleague",
+        say_droids: "These are not the colleagues you're looking for. Move along", say_lookbusy: "Look busy! Somebody's coming",
+        say_smalltalk: 'Warning. Small talk incoming. Prepare to discuss the weather' },
+  no: { welcome: 'Velkommen til Jordal E D B apps.', greet: 'Hallo, fremmede.', say_custom: 'Pass på, noen står bak deg',
+        say_intruder: 'Inntrenger oppdaget', say_timewaster: 'Tidstyv på vei', say_houston: 'Houston, vi har besøk',
+        say_shallnot: 'Du skal ikke passere... uten møteinnkalling', say_johnny: 'Heeer er... en kollega',
+        say_droids: 'Dette er ikke kollegaene du leter etter. Gå videre', say_lookbusy: 'Se travel ut! Noen kommer',
+        say_smalltalk: 'Advarsel. Småprat på vei. Forbered deg på å snakke om været' },
+  sv: { welcome: 'Välkommen till Jordal E D B apps.', greet: 'Hej där, främling.', say_custom: 'Se upp, någon står bakom dig',
+        say_intruder: 'Inkräktare upptäckt', say_timewaster: 'Tidstjuv på väg', say_houston: 'Houston, vi har besök',
+        say_shallnot: 'Du ska inte passera... utan mötesinbjudan', say_johnny: 'Hääär är... en kollega',
+        say_droids: 'Det här är inte kollegorna du letar efter. Gå vidare', say_lookbusy: 'Se upptagen ut! Någon kommer',
+        say_smalltalk: 'Varning. Småprat på väg. Förbered dig på att prata om vädret' },
+  es: { welcome: 'Bienvenido a las apps de Jordal E D B.', greet: 'Hola, forastero.', say_custom: 'Cuidado, hay alguien detrás de ti',
+        say_intruder: 'Intruso detectado', say_timewaster: 'Se acerca un ladrón de tiempo', say_houston: 'Houston, tenemos una visita',
+        say_shallnot: 'No pasarás... sin una invitación a la reunión', say_johnny: 'Aquííí está... un compañero',
+        say_droids: 'Estos no son los compañeros que buscas. Circulen', say_lookbusy: '¡Haz como que trabajas! Viene alguien',
+        say_smalltalk: 'Atención. Charla trivial en camino. Prepárate para hablar del tiempo' }
+};
+const langKey = () => (LANGS[langSelect.value] ? langSelect.value : 'en');
+function T(k) { const L = LANGS[langKey()]; const t = TX[L.base || langKey()] || TX.en; return t[k] !== undefined ? t[k] : TX.en[k]; }
+// A text the user has not changed (a default in any language) follows the chosen language
+function isDefaultText(k, v) { v = (v || '').trim(); return !v || Object.values(TX).some(t => t[k] === v); }
+function textOrDefault(k, el) { const v = (el.value || '').trim(); return isDefaultText(k, v) ? T(k) : v; }
+
+// Pirate English – still easy to understand
+const PIRATE = [
+  [/\byou're\b/gi, 'ye be'], [/\byou\b/gi, 'ye'], [/\byour\b/gi, 'yer'], [/\bhello\b|\bhi\b/gi, 'ahoy'],
+  [/\bis\b|\bare\b/gi, 'be'], [/\bmy\b/gi, 'me'], [/\byes\b/gi, 'aye'], [/\bstranger\b/gi, 'landlubber'],
+  [/\bcolleagues\b/gi, 'shipmates'], [/\bcolleague\b/gi, 'shipmate'], [/\bsomeone\b|\bsomebody\b/gi, 'a scallywag'],
+  [/\bintruder\b/gi, 'boarder'], [/\bdetected\b/gi, 'spotted'], [/\boffice\b/gi, 'ship'], [/\bmeeting\b/gi, 'parley'],
+  [/\bboss\b/gi, 'captain'], [/\bfriend\b/gi, 'matey'], [/\bheads up\b|\bwarning\b/gi, 'avast'],
+  [/\bwelcome to\b/gi, 'welcome aboard'], [/\bcoming\b/gi, 'comin'], [/\bweather\b/gi, 'wind and waves']
+];
+function pirateSpeak(t) {
+  PIRATE.forEach(([re, w]) => { t = t.replace(re, m => /^[A-Z]/.test(m) ? w[0].toUpperCase() + w.slice(1) : w); });
+  return t;
+}
+// Gibberish – every word becomes the same nonsense every time, so it sounds like a real language
+const GIB = ['blib', 'wub', 'snor', 'gla', 'dooz', 'plim', 'ka', 'zin', 'frob', 'nu', 'bop', 'squee', 'mum', 'tif', 'flor',
+  'wum', 'bazoo', 'gli', 'dop', 'yub', 'snak', 'oop', 'flib', 'grom', 'pip', 'zor', 'wibble', 'ma', 'kroo', 'tee'];
+function gibberish(t) {
+  return t.replace(/[\p{L}']+/gu, w => {
+    if (/^(jordal|houston)$/i.test(w)) return w;
+    let h = 7; for (const c of w.toLowerCase()) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    let out = '';
+    for (let i = 0, n = Math.max(1, Math.round(w.length / 3)); i < n; i++) { out += GIB[h % GIB.length]; h = (h * 1103515245 + 12345) >>> 0; }
+    return /^\p{Lu}/u.test(w) ? out[0].toUpperCase() + out.slice(1) : out;
+  });
+}
+function langify(t) { const k = langKey(); return k === 'pirate' ? pirateSpeak(t) : k === 'gib' ? gibberish(t) : t; }
+
 const SPOKEN = {
-  say_intruder: () => 'Intruder detected',
-  say_timewaster: () => 'Incoming time waster',
-  say_houston: () => 'Houston, we have a visitor',
-  say_shallnot: () => 'You shall not pass... without a meeting invite',
-  say_johnny: () => "Heeere's... a colleague",
-  say_droids: () => "These are not the colleagues you're looking for. Move along",
-  say_lookbusy: () => "Look busy! Somebody's coming",
-  say_smalltalk: () => 'Warning. Small talk incoming. Prepare to discuss the weather',
-  say_custom: () => (customAlertText.value || '').trim() || 'Heads up, someone is behind you'
+  say_intruder: () => T('say_intruder'),
+  say_timewaster: () => T('say_timewaster'),
+  say_houston: () => T('say_houston'),
+  say_shallnot: () => T('say_shallnot'),
+  say_johnny: () => T('say_johnny'),
+  say_droids: () => T('say_droids'),
+  say_lookbusy: () => T('say_lookbusy'),
+  say_smalltalk: () => T('say_smalltalk'),
+  say_custom: () => textOrDefault('say_custom', customAlertText)
 };
 const isSpoken = k => k in SPOKEN;
 const ALL_OUTPUTS = '__all__';
@@ -1128,6 +1198,8 @@ const STYLES = {
               wrap: t => [['Psst. Agent, listen carefully. ' + t.toLowerCase() + '.'], ['Act natural.', 1, 0.9]] },
   captain:  { label: 'Airline captain', p: 0.92, r: 0.95, prefer: /(guy|christopher|david|mark|male)/i,
               wrap: t => [['Ladies and gentlemen, this is your captain speaking. ' + t + '.'], ['Please return to your desks and fasten your seatbelts.']] },
+  dry:      { label: 'Dry British gentleman', p: 0.95, r: 0.86, prefer: /(en-GB|ryan|thomas|george|daniel)/i,
+              wrap: t => [['Right. Terribly sorry to interrupt.', 1, 0.92], [t + '.', 0.97, 0.88], ['Do try to look as if you were doing something important.', 1.02, 0.92]] },
   nature:   { label: 'Nature documentary', p: 0.9, r: 0.82, prefer: /(en-GB|ryan|thomas|george)/i,
               wrap: t => [['Here, in its natural habitat, we observe something truly rare.'], [t + '.']] }
 };
@@ -1212,6 +1284,8 @@ function loadVoices() {
       used.add(v.name);
       (groups[p.g] = groups[p.g] || []).push([p.label, v.name]);
     });
+    const L = LANGS[langKey()];
+    if (L.re) { const own = voices.filter(v => L.re.test(v.lang)); if (own.length) groups[L.name + ' voices'] = own.map(v => [(/natural|neural|online/i.test(v.name) ? '★ ' : '') + v.name, v.name]); }
     // Nothing recognised on this device? Show the US / UK English voices instead
     if (!Object.keys(groups).length) groups['English voices'] = englishVoices().map(v => [v.name, v.name]);
   }
@@ -1225,8 +1299,27 @@ function loadVoices() {
     if (v) { const g = document.createElement('optgroup'); g.label = 'Your choice'; g.appendChild(new Option(v.name, v.name)); voiceSelect.appendChild(g); }
   }
   if ([...voiceSelect.options].some(o => o.value === cur)) voiceSelect.value = cur;
+  updateLangHint();
+}
+// Voice for the chosen language (undefined = English, null = no voice for that language on this device)
+function langVoice() {
+  const L = LANGS[langKey()];
+  if (!L.re) return undefined;
+  const chosen = voices.find(v => v.name === voiceSelect.value);
+  if (chosen && L.re.test(chosen.lang)) return chosen;
+  const own = voices.filter(v => L.re.test(v.lang));
+  for (const re of L.prefer) { const v = own.find(v => re.test(v.name)); if (v) return v; }
+  return own.sort((a, b) => voiceScore(b) - voiceScore(a))[0] || null;
+}
+function updateLangHint() {
+  const L = LANGS[langKey()], h = $('langHint');
+  const missing = L.re && voices.length && !voices.some(v => L.re.test(v.lang));
+  h.style.display = missing ? 'block' : 'none';
+  if (missing) h.textContent = 'No ' + L.name + ' voice found on this device. Windows: Settings → Time and language → Speech → Add voices. Microsoft Edge has online ' + L.name + ' voices built in.';
 }
 function pickVoice() {
+  const lv = langVoice();
+  if (lv !== undefined) return lv;
   const val = voiceSelect.value;
   if (val && val !== '__auto__') { const v = voices.find(v => v.name === val); if (v) return v; }
   if (val !== '__auto__') return defaultMaleVoice();
@@ -1240,8 +1333,10 @@ function pickVoice() {
 // Returns segments [text, pitch, rate]; full = the whole performance, otherwise just the line in the style's voice
 function styled(text, full = true) {
   const st = STYLES[voiceStyle.value] || STYLES.natural;
-  const segs = full ? (st === STYLES.natural ? [[text]] : st.wrap(text.replace(/[.!?]+$/, ''))) : [[text + (/[.!?]$/.test(text) ? '' : '!')]];
-  return segs.map(([t, p = 1, r = 1]) => [t, st.p * p, st.r * r]);
+  const foreign = !!LANGS[langKey()].re, gib = langKey() === 'gib';
+  const segs = full ? ((st === STYLES.natural || foreign) ? [[text]] : st.wrap(text.replace(/[.!?¡¿]+$/, ''))) : [[text + (/[.!?]$/.test(text) ? '' : '!')]];
+  if (full && langKey() === 'pirate') segs.unshift(['Arr!']);
+  return segs.map(([t, p = 1, r = 1]) => [langify(t), st.p * p * (gib ? 1.12 : 1), st.r * r]);
 }
 let speakStartedAt = 0;
 function speak(segs, { cancel = true, volume = 1 } = {}) {
@@ -1253,7 +1348,7 @@ function speak(segs, { cancel = true, volume = 1 } = {}) {
       speakStartedAt = performance.now();
       segs.forEach(([t, p, r], i) => {
         const u = new SpeechSynthesisUtterance(t);
-        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = 'en-US';
+        if (v) { u.voice = v; u.lang = v.lang; } else u.lang = LANGS[langKey()].lang || 'en-US';
         // Very low pitch makes most Windows voices grunt – keep it in a clear range
         u.pitch = Math.max(0.8, Math.min(1.9, p)); u.rate = Math.max(0.5, Math.min(2.2, r)); u.volume = volume;
         // If the voice fails (e.g. an online voice without internet), play a tone so you still get warned
@@ -1268,8 +1363,19 @@ function speak(segs, { cancel = true, volume = 1 } = {}) {
 }
 // (The old silent warm-up utterance could block the speech queue – removed)
 function warmSpeech() {}
-function sayWelcome(force = false) { if (S.voice || force) speak(styled(welcomeText.value.trim() || 'Welcome to Jordal E D B apps.')); }
-function sayGreeting(force = false) { if (S.voice || force) speak(styled(greetText.value.trim() || 'Hello there, stranger.')); }
+function sayWelcome(force = false) { if (S.voice || force) speak(styled(textOrDefault('welcome', welcomeText))); }
+function sayGreeting(force = false) { if (S.voice || force) speak(styled(textOrDefault('greet', greetText))); }
+function buildLangOptions(want) {
+  const cur = want || langSelect.value || (saved && saved.lang) || 'en';
+  langSelect.innerHTML = '';
+  Object.entries(LANGS).forEach(([k, L]) => { if (!L.adv || advanced) langSelect.add(new Option(L.label, k)); });
+  langSelect.value = [...langSelect.options].some(o => o.value === cur) ? cur : 'en';
+}
+// Texts nobody has changed follow the language
+function applyLangTexts() {
+  [['welcome', welcomeText], ['greet', greetText], ['say_custom', customAlertText]].forEach(([k, el]) => { if (isDefaultText(k, el.value)) el.value = TX[LANGS[langKey()].base || langKey()][k]; });
+  $('customAlertText2').value = customAlertText.value;
+}
 function triggerWelcome() {
   if (welcomeSpoken || envProblem) return;
   welcomeSpoken = true;
@@ -1296,6 +1402,7 @@ function applySettings(o) {
   if (o.autoRearm !== undefined) autoRearmInput.value = o.autoRearm;
   if (o.soundKey && (SOUND_SPACING[o.soundKey] || isSpoken(o.soundKey))) soundSelect.value = o.soundKey;
   if (o.voiceStyle) { const vs = o.voiceStyle === 'goofy' ? 'rubber' : o.voiceStyle; if (STYLES[vs]) voiceStyle.value = vs; }
+  if (o.lang && LANGS[o.lang]) buildLangOptions(o.lang);
   if (o.voiceName) selectIfPresent(voiceSelect, o.voiceName);
   if (typeof o.welcomeText === 'string' && o.welcomeText.trim()) welcomeText.value = o.welcomeText;
   if (typeof o.greetText === 'string' && o.greetText.trim()) greetText.value = o.greetText;
@@ -1324,13 +1431,15 @@ function applySettings(o) {
 function loadSettings() {
   try { saved = JSON.parse(localStorage.getItem(STATE_KEY) || '{}') || {}; } catch (e) { saved = {}; }
   applySettings(saved);
+  if (!langSelect.options.length) buildLangOptions();
+  loadVoices();
 }
 function saveSettings() {
   saved = {
     app: APP.name, vendor: APP.vendor, version: APP.version, updated: new Date().toISOString(),
     camId: camSelect.value || saved.camId || '', speakerId: speakerSelect.value,
     soundKey: soundSelect.value, volume: volInput.value, repeats: repeatsInput.value,
-    voiceName: voiceSelect.value, voiceStyle: voiceStyle.value,
+    voiceName: voiceSelect.value, voiceStyle: voiceStyle.value, lang: langKey(),
     welcomeText: welcomeText.value, greetText: greetText.value, customAlertText: customAlertText.value,
     sens: sensInput.value, zoom: zoomInput.value,
     visitAfter: visitAfterInput.value, autoRearm: autoRearmInput.value,
@@ -2148,6 +2257,7 @@ function setAdvanced(on, fromUser = true) {
   advanced = !!on;
   document.body.classList.toggle('basic', !advanced);
   buildSoundOptions();
+  buildLangOptions();
   if (!advanced && fromUser) {
     // Back to basics: switch off the advanced extras so nothing hidden keeps running
     speakerSelect.value = '';
@@ -2337,6 +2447,8 @@ voiceStyle.onchange = () => { saveSettings(); sayGreeting(true); };
 $('testVoiceBtn').onclick = () => sayGreeting(true);
 $('testVoiceSelBtn').onclick = () => sayGreeting(true);
 $('testWelcomeBtn').onclick = () => sayWelcome(true);
+langSelect.onchange = () => { applyLangTexts(); loadVoices(); saveSettings(); sayGreeting(true); };
+$('testLangBtn').onclick = () => speak(styled(isSpoken(soundSelect.value) ? SPOKEN[soundSelect.value]() : T('say_intruder'), false), { volume: alertVolume() });
 $('testGreetBtn').onclick = () => sayGreeting(true);
 const testCustom = () => speak(styled(SPOKEN.say_custom(), false), { volume: alertVolume() });
 $('testCustomBtn').onclick = testCustom;
