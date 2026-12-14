@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.18" data-build="2026-12-14 12:26"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.19" data-build="2026-12-14 12:53"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.18">
-<title>OfficeMirror v1.10.18 – Jordal EDB</title>
+<meta name="version" content="v1.10.19">
+<title>OfficeMirror v1.10.19 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -165,7 +165,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.18 • Build 2026-12-14 12:26<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.19 • Build 2026-12-14 12:53<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -199,7 +199,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.18.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.19.html</button>
   </div>
 
   <div class="header">
@@ -217,7 +217,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
         Share app
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.18</b><br><span>2026-12-14 12:26</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.19</b><br><span>2026-12-14 12:53</span></div>
     </div>
   </div>
 
@@ -394,6 +394,15 @@
           <input type="number" id="autoRearm" min="0" max="600" step="5" value="20">
         </div>
       </div>
+      <label class="check"><input type="checkbox" id="pipLockChk" checked=""><span><b>Lock pop-up size</b> – window tools and snapping cannot change it</span></label>
+      <label>Pop-up size:</label>
+      <select id="pipSizeSelect">
+        <option value="tiny">Tiny – 220 × 124 (default)</option>
+        <option value="small">Small – 320 × 180</option>
+        <option value="medium">Medium – 480 × 270</option>
+        <option value="custom">Custom – the size you set yourself</option>
+      </select>
+      <p class="hint">Custom size: unlock, drag the pop-up to the size you want, then click 🔒 in the pop-up (hover over it) to lock that size.</p>
       <label class="check"><input type="checkbox" id="rearmSoundChk" checked=""><span>Confirmation sound when <b>you</b> re-arm the guard</span><button id="testRearmBtn" class="btn sec small" type="button">▶ Test</button></label>
       <label class="check"><input type="checkbox" id="autoRearmSoundChk" checked=""><span>Different sound when the guard re-arms <b>automatically</b></span><button id="testAutoRearmBtn" class="btn sec small" type="button">▶ Test</button></label>
       <p class="hint">Visitor mode: if someone stays in the doorway, the alert repeats the set number of times, the visitor greeting is spoken, and then it goes quiet while you talk. The guard re-arms by itself when the doorway has been quiet.</p>
@@ -404,6 +413,7 @@
     <details>
       <summary>Version history &amp; backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.19 (2026-12-14):</strong> Pop-up size can be locked (locked and tiny by default), so window tools and snapping cannot change it. Padlock button in the pop-up and size presets in Advanced settings.</li>
         <li><strong>v1.10.18 (2026-12-14):</strong> Web address now written as jordaledb.github.io/OfficeMirror – easier to read.</li>
         <li><strong>v1.10.17 (2026-12-14):</strong> OfficeMirror has its own web address on GitHub Pages. The HTML file shows "Install app" and links there; sharing includes the link.</li>
         <li><strong>v1.10.16 (2026-12-14):</strong> Spoken alerts are now short (just the alert line) and come at most once every 3 seconds. ▶ Test buttons next to the voice list, welcome text, visitor greeting and custom alert text.</li>
@@ -450,8 +460,8 @@
   </div>
 
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.18.html</span>
-    <span>Build 2026-12-14 12:26</span>
+    <span>Jordal EDB • OfficeMirror v1.10.19.html</span>
+    <span>Build 2026-12-14 12:53</span>
   </div>
 </div>
 
@@ -476,7 +486,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.18', build: '2026-12-14 12:26' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.19', build: '2026-12-14 12:53' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
@@ -522,7 +532,9 @@ const toggleBtn = $('toggleBtn'), statusEl = $('status');
 
 const S = { monitoring: true, sound: true, shake: true, voice: true, rearmSound: true, autoRearmSound: true };
 let zone = { x: 0, y: 0, w: 1, h: 1 };
-let pipBounds = { width: 240, height: 140 };
+const PIP_SIZES = { tiny: { width: 220, height: 124 }, small: { width: 320, height: 180 }, medium: { width: 480, height: 270 } };
+let pipBounds = { ...PIP_SIZES.tiny };
+let pipLock = true, pipNeedsSnap = false, pipSnapTimer = null;
 let saved = {};
 let advanced = false;
 const BASIC_SOUNDS = ['default', 'chime', 'buzz', 'say_intruder'];
@@ -1243,7 +1255,12 @@ function applySettings(o) {
   if (typeof o.autoRearmSound === 'boolean') S.autoRearmSound = o.autoRearmSound;
   $('rearmSoundChk').checked = S.rearmSound;
   $('autoRearmSoundChk').checked = S.autoRearmSound;
-  if (o.pipBounds && o.pipBounds.width >= 150) pipBounds = { width: o.pipBounds.width, height: o.pipBounds.height };
+  // Size lock: default locked + tiny (older saved settings without the lock start tiny too)
+  if (typeof o.pipLock === 'boolean') {
+    pipLock = o.pipLock;
+    if (o.pipBounds && o.pipBounds.width >= 150) pipBounds = { width: o.pipBounds.width, height: o.pipBounds.height };
+  }
+  syncPipSizeUI();
   if (o.camId) selectIfPresent(camSelect, o.camId);
   if (o.speakerId) selectIfPresent(speakerSelect, o.speakerId);
   updateLabels();
@@ -1266,6 +1283,7 @@ function saveSettings() {
     monitoringEnabled: S.monitoring, soundEnabled: S.sound, shakeEnabled: S.shake, voiceEnabled: S.voice,
     advancedMode: advanced,
     rearmSound: S.rearmSound, autoRearmSound: S.autoRearmSound,
+    pipLock,
     webUrl: $('webUrl').value.trim()
   };
   try { localStorage.setItem(STATE_KEY, JSON.stringify(saved)); } catch (e) {}
@@ -1325,6 +1343,8 @@ function syncPipUI() {
     mon.className = 'ctrl-btn ' + (!S.monitoring ? 'paused' : (visitorActive ? 'visit' : 'active'));
   }
   if (snd) { snd.textContent = S.sound ? 'Sound: ON' : 'Sound: OFF'; snd.className = 'ctrl-btn ' + (S.sound ? 'active' : ''); }
+  const lk = d.getElementById('pipLockBtn');
+  if (lk) { lk.textContent = pipLock ? '🔒' : '🔓'; lk.title = pipLock ? 'Size locked – click to unlock and resize' : 'Click to lock the current size'; lk.className = 'ctrl-btn ' + (pipLock ? 'active' : ''); }
   if (dot) dot.style.background = !S.monitoring ? '#e74c3c' : (visitorActive ? '#f59e0b' : '#2ecc71');
 }
 // Small confirmation sound (only on your own headset / default output, a bit quieter than alerts)
@@ -1470,8 +1490,10 @@ function startTicker() {
 }
 function stopTicker() { if (ticker) { ticker.stop(); ticker = null; } }
 
+let lastSnapTry = 0;
 function tick(now) {
   runBurst(now);
+  if (pipLock && pipNeedsSnap && pipWindowRef && !pipWindowRef.closed && now - lastSnapTry > 1500) { lastSnapTry = now; enforcePipSize(pipWindowRef); }
   if (greetPending && burstLeft === 0 && now >= burstNextAt && (!speechBusy() || now - speakStartedAt > 9000)) { greetPending = false; sayGreeting(); }
   if (!stream || vid.readyState < 2 || !vid.videoWidth) return;
   if (buf.width !== vid.videoWidth || buf.height !== vid.videoHeight) fitCanvases();
@@ -1685,14 +1707,54 @@ function buildPipDocument(win, canvasStream) {
   const controls = d.createElement('div'); controls.className = 'hover-controls';
   const mon = d.createElement('button'); mon.id = 'pipMonBtn'; mon.className = 'ctrl-btn active'; mon.onclick = toggleMonitoring;
   const snd = d.createElement('button'); snd.id = 'pipSndBtn'; snd.className = 'ctrl-btn active'; snd.onclick = toggleSound;
-  controls.append(mon, snd);
+  const lock = d.createElement('button'); lock.id = 'pipLockBtn'; lock.className = 'ctrl-btn'; lock.onclick = () => togglePipLock(win);
+  controls.append(mon, snd, lock);
   d.body.append(v, dot, controls, banner, wm);
   pipShaking = false;
   syncPipUI();
   win.addEventListener('resize', () => {
-    if (win.innerWidth >= 150 && win.innerHeight >= 80) { pipBounds = { width: win.innerWidth, height: win.innerHeight }; saveSettings(); }
+    if (pipLock) {
+      // Locked: put the size back once the window has stopped moving (grid / snap tools resize while dragging)
+      clearTimeout(pipSnapTimer);
+      pipSnapTimer = setTimeout(() => enforcePipSize(win), 350);
+      return;
+    }
+    if (win.innerWidth >= 150 && win.innerHeight >= 80) { pipBounds = { width: win.innerWidth, height: win.innerHeight }; saveSettings(); syncPipSizeUI(); }
   });
+  // The browser only lets a pop-up resize itself right after a click in it – so a click also restores the locked size
+  d.addEventListener('pointerdown', () => { if (pipLock && pipNeedsSnap) enforcePipSize(win); }, true);
   win.addEventListener('pagehide', () => { if (pipWindowRef === win) { pipWindowRef = null; stopAll(); } });
+}
+// ---- Pop-up size lock ----
+function enforcePipSize(win) {
+  if (!win || win.closed || !pipLock) return;
+  const dw = pipBounds.width - win.innerWidth, dh = pipBounds.height - win.innerHeight;
+  if (Math.abs(dw) < 3 && Math.abs(dh) < 3) { pipNeedsSnap = false; return; }
+  try { win.resizeBy(dw, dh); } catch (e) {}
+  setTimeout(() => {
+    if (win.closed) return;
+    pipNeedsSnap = Math.abs(pipBounds.width - win.innerWidth) >= 3 || Math.abs(pipBounds.height - win.innerHeight) >= 3;
+  }, 200);
+}
+function togglePipLock(win) {
+  if (pipLock) { pipLock = false; setStatus('Pop-up size unlocked – resize it, then click 🔒 to lock'); }
+  else {
+    if (win && !win.closed && win.innerWidth >= 150) pipBounds = { width: win.innerWidth, height: win.innerHeight };
+    pipLock = true; pipNeedsSnap = false; setStatus(`Pop-up size locked at ${pipBounds.width} × ${pipBounds.height}`);
+  }
+  saveSettings(); syncPipUI(); syncPipSizeUI();
+}
+function syncPipSizeUI() {
+  $('pipLockChk').checked = pipLock;
+  const key = Object.keys(PIP_SIZES).find(k => PIP_SIZES[k].width === pipBounds.width && PIP_SIZES[k].height === pipBounds.height);
+  $('pipSizeSelect').value = (pipLock && key) || 'custom';
+}
+function applyPipSize(size) {
+  pipBounds = { ...size };
+  pipLock = true; pipNeedsSnap = true;
+  saveSettings(); syncPipSizeUI(); syncPipUI();
+  if (pipWindowRef && !pipWindowRef.closed) enforcePipSize(pipWindowRef);
+  setStatus(`Pop-up size locked at ${pipBounds.width} × ${pipBounds.height}` + (pipNeedsSnap && pipWindowRef ? ' – click the pop-up once if it has not changed yet' : ''));
 }
 async function openPiP() {
   if (envProblem) { setStatus('Download the file and open it from your PC first'); return; }
@@ -1706,6 +1768,15 @@ async function openPiP() {
     try {
       pipWindowRef = await documentPictureInPicture.requestWindow({ width: pipBounds.width || 240, height: pipBounds.height || 140 });
       buildPipDocument(pipWindowRef, canvasStream);
+      // If the browser will not make the pop-up as small as asked, lock the smallest size it allows
+      const w0 = pipWindowRef;
+      setTimeout(() => {
+        if (!pipLock || w0.closed) return;
+        if (w0.innerWidth > pipBounds.width + 2 || w0.innerHeight > pipBounds.height + 2) {
+          pipBounds = { width: Math.max(pipBounds.width, w0.innerWidth), height: Math.max(pipBounds.height, w0.innerHeight) };
+          pipNeedsSnap = false; saveSettings(); syncPipSizeUI();
+        }
+      }, 800);
     } catch (e) { pipWindowRef = null; }
   }
   if (!pipWindowRef) {
@@ -2111,11 +2182,15 @@ $('resetZoneBtn').onclick = () => {
   zoomInput.value = 1;
   updateLabels(); prevFrame = null; saveSettings();
 };
-$('resetPipPosBtn').onclick = () => {
-  pipBounds = { width: 240, height: 140 };
-  saveSettings();
-  if (pipWindowRef && !pipWindowRef.closed) { try { pipWindowRef.resizeTo(240, 140); } catch (e) {} }
-  setStatus('Pop-up size reset');
+$('resetPipPosBtn').onclick = () => applyPipSize(PIP_SIZES.tiny);
+$('pipLockChk').onchange = e => {
+  if (e.target.checked) togglePipLock(pipWindowRef); else if (pipLock) togglePipLock(pipWindowRef);
+  e.target.checked = pipLock;
+};
+$('pipSizeSelect').onchange = e => {
+  const k = e.target.value;
+  if (PIP_SIZES[k]) applyPipSize(PIP_SIZES[k]);
+  else { pipLock = false; saveSettings(); syncPipUI(); syncPipSizeUI(); $('pipSizeSelect').value = 'custom'; setStatus('Resize the pop-up, then click 🔒 in it to lock that size'); }
 };
 monitoringToggleBtn.onclick = toggleMonitoring;
 soundToggleBtn.onclick = toggleSound;
