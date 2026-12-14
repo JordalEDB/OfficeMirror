@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.22" data-build="2026-12-14 13:11"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.23" data-build="2026-12-14 14:02"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.22">
-<title>OfficeMirror v1.10.22 – Jordal EDB</title>
+<meta name="version" content="v1.10.23">
+<title>OfficeMirror v1.10.23 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -196,7 +196,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.22 • Build 2026-12-14 13:11<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.23 • Build 2026-12-14 14:02<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -246,7 +246,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.22.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.23.html</button>
   </div>
 
   <div class="header">
@@ -264,7 +264,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
         Share app
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.22</b><br><span>2026-12-14 13:11</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.23</b><br><span>2026-12-14 14:02</span></div>
     </div>
   </div>
 
@@ -460,6 +460,7 @@
     <details>
       <summary>Version history and backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.23 (2026-12-14):</strong> Factory reset button is now always visible at the bottom, also in the basic view.</li>
         <li><strong>v1.10.22 (2026-12-14):</strong> Alerts repeat 2 times per detection by default.</li>
         <li><strong>v1.10.21 (2026-12-14):</strong> Quick guide: a short animated how-to that shows the first time you open the app. Open it again any time with "How to use".</li>
         <li><strong>v1.10.20 (2026-12-14):</strong> Tidier header: the "?" stays right next to the title and the buttons sit on their own row. Texts use the word "and" instead of the ampersand sign.</li>
@@ -498,7 +499,6 @@
         <button id="exportBtn" class="btn sec small">Export settings (JSON)</button>
         <button id="importBtn" class="btn sec small">Import settings</button>
         <button id="saveCopyBtn" class="btn sec small">Save version copy (.html)</button>
-        <button id="factoryResetBtn" class="btn danger small" title="Delete all saved settings and start fresh">Factory reset</button>
         <input type="file" id="importFile" accept=".json,application/json" hidden="">
       </div>
     </details>
@@ -506,12 +506,15 @@
 
   <div class="adv-row">
     <p class="hint" id="advHint">More settings: voices, additional sounds and extra speakers.</p>
-    <button id="advToggleBtn" class="btn sec small" type="button">⚙️ Advanced Features: OFF</button>
+    <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end;">
+      <button id="factoryResetBtn" class="btn danger small" type="button" title="Delete all saved settings and go back to the default settings">↺ Factory reset</button>
+      <button id="advToggleBtn" class="btn sec small" type="button">⚙️ Advanced Features: OFF</button>
+    </div>
   </div>
 
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.22.html</span>
-    <span>Build 2026-12-14 13:11</span>
+    <span>Jordal EDB • OfficeMirror v1.10.23.html</span>
+    <span>Build 2026-12-14 14:02</span>
   </div>
 </div>
 
@@ -536,7 +539,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.22', build: '2026-12-14 13:11' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.23', build: '2026-12-14 14:02' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
