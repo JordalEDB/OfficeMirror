@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.23" data-build="2026-12-14 14:02"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.24" data-build="2026-12-14 17:02"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.23">
-<title>OfficeMirror v1.10.23 – Jordal EDB</title>
+<meta name="version" content="v1.10.24">
+<title>OfficeMirror v1.10.24 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -196,7 +196,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.23 • Build 2026-12-14 14:02<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.24 • Build 2026-12-14 17:02<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -246,7 +246,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.23.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.24.html</button>
   </div>
 
   <div class="header">
@@ -264,7 +264,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
         Share app
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.23</b><br><span>2026-12-14 14:02</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.24</b><br><span>2026-12-14 17:02</span></div>
     </div>
   </div>
 
@@ -302,7 +302,7 @@
   </div>
   <p class="hint">Click and drag a yellow box around the <strong>door</strong> – the mirror zooms in on that area automatically.</p>
 
-  <label>Extra zoom: <span id="zoomVal">1.0</span>x</label>
+  <label>Extra zoom: <span id="zoomVal">1.0</span>x <span style="color:#777">(the mirror zooms to the door zone automatically)</span></label>
   <input type="range" id="zoom" min="1" max="3" step="0.1" value="1">
 
   <label>Sensitivity in door zone: <span id="sensVal">40</span>% &nbsp;<span style="color:#777">(movement now: <span id="meterVal">–</span>)</span></label>
@@ -460,6 +460,7 @@
     <details>
       <summary>Version history and backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.24 (2026-12-14):</strong> The mirror now zooms to fit the door zone exactly in the pop-up, and a new door zone resets the extra zoom. Only one section open at a time; all sections start closed, also after the PC has been locked.</li>
         <li><strong>v1.10.23 (2026-12-14):</strong> Factory reset button is now always visible at the bottom, also in the basic view.</li>
         <li><strong>v1.10.22 (2026-12-14):</strong> Alerts repeat 2 times per detection by default.</li>
         <li><strong>v1.10.21 (2026-12-14):</strong> Quick guide: a short animated how-to that shows the first time you open the app. Open it again any time with "How to use".</li>
@@ -513,8 +514,8 @@
   </div>
 
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.23.html</span>
-    <span>Build 2026-12-14 14:02</span>
+    <span>Jordal EDB • OfficeMirror v1.10.24.html</span>
+    <span>Build 2026-12-14 17:02</span>
   </div>
 </div>
 
@@ -539,7 +540,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.23', build: '2026-12-14 14:02' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.24', build: '2026-12-14 17:02' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
@@ -1505,11 +1506,19 @@ async function startPreview() {
     return false;
   }
 }
+// The mirror takes the pop-up's shape (or the camera's shape when there is no pop-up)
+function updateMirrorAspect() {
+  let ar = (vid.videoWidth || 640) / (vid.videoHeight || 360);
+  if (pipWindowRef && !pipWindowRef.closed && pipWindowRef.innerWidth > 50 && pipWindowRef.innerHeight > 30) ar = pipWindowRef.innerWidth / pipWindowRef.innerHeight;
+  else if (pipLock && !USE_FULLSCREEN_MIRROR && pipBounds.width && pipBounds.height) ar = pipBounds.width / pipBounds.height;
+  const h = Math.max(120, Math.round(640 / ar));
+  if (cvs.width !== 640 || cvs.height !== h) { cvs.width = 640; cvs.height = h; }
+}
 function fitCanvases() {
   const vw = vid.videoWidth || 640, vh = vid.videoHeight || 360, ar = vh / vw;
   buf.width = vw; buf.height = vh;
   setupCvs.width = 480; setupCvs.height = Math.round(480 * ar);
-  cvs.width = 640; cvs.height = Math.round(640 * ar);
+  updateMirrorAspect();
   MW = 64; MH = Math.max(16, Math.round(64 * ar));
   mCvs.width = MW; mCvs.height = MH;
   prevFrame = null;
@@ -1647,13 +1656,15 @@ function drawSetup() {
     sCtx.strokeRect(zx, zy, zw, zh);
   }
 }
+// Fit the door zone to the mirror's shape (= the pop-up's shape), so the whole zone fills the mirror
 function getCropRect(vw, vh) {
-  const extra = num(zoomInput, 1) || 1, ar = vw / vh;
+  const extra = num(zoomInput, 1) || 1, ar = cvs.width / cvs.height;
   let zw = zone.w * vw, zh = zone.h * vh;
   const cx = (zone.x + zone.w / 2) * vw, cy = (zone.y + zone.h / 2) * vh;
   if (zw / zh > ar) zh = zw / ar; else zw = zh * ar;
-  zw = Math.min(vw, zw / extra);
-  zh = Math.min(vh, zh / extra);
+  zw /= extra; zh /= extra;
+  if (zw > vw) { zw = vw; zh = zw / ar; }
+  if (zh > vh) { zh = vh; zw = zh * ar; }
   return { sx: Math.max(0, Math.min(vw - zw, cx - zw / 2)), sy: Math.max(0, Math.min(vh - zh, cy - zh / 2)), sw: zw, sh: zh };
 }
 function drawMirror(now) {
@@ -1712,6 +1723,7 @@ function endDraw() {
   if (!isDrawing) return;
   isDrawing = false;
   if (zone.w < 0.04 || zone.h < 0.04) zone = { x: 0, y: 0, w: 1, h: 1 };
+  else { zoomInput.value = 1; updateLabels(); }   // new door zone: the mirror fits it automatically
   prevFrame = null;
   saveSettings();
 }
@@ -1766,6 +1778,7 @@ function buildPipDocument(win, canvasStream) {
   pipShaking = false;
   syncPipUI();
   win.addEventListener('resize', () => {
+    updateMirrorAspect();
     if (pipLock) {
       // Locked: put the size back once the window has stopped moving (grid / snap tools resize while dragging)
       clearTimeout(pipSnapTimer);
@@ -1821,6 +1834,7 @@ async function openPiP() {
     try {
       pipWindowRef = await documentPictureInPicture.requestWindow({ width: pipBounds.width || 240, height: pipBounds.height || 140 });
       buildPipDocument(pipWindowRef, canvasStream);
+      updateMirrorAspect();
       // If the browser will not make the pop-up as small as asked, lock the smallest size it allows
       const w0 = pipWindowRef;
       setTimeout(() => {
@@ -1890,6 +1904,19 @@ $('fsPipBtn').onclick = async () => {
   try { pipVid.srcObject = cvs.captureStream(30); await pipVid.play(); await pipVid.requestPictureInPicture(); videoPipActive = true; } catch (e) {}
 };
 // iPhone/iPad pause the camera when the app is in the background – restart it when you come back
+// Sections: only one open at a time, all closed at start and after the PC has been locked / away
+const sections = [...document.querySelectorAll('.panel details')];
+function closeAllSections() { sections.forEach(d => { d.open = false; }); }
+sections.forEach(d => d.addEventListener('toggle', () => {
+  if (d.open) sections.forEach(o => { if (o !== d && o.open) o.open = false; });
+}));
+closeAllSections();
+let hiddenSince = 0;
+document.addEventListener('visibilitychange', () => {
+  if (document.visibilityState === 'hidden') { hiddenSince = Date.now(); return; }
+  if (hiddenSince && Date.now() - hiddenSince > 60000) closeAllSections();
+  hiddenSince = 0;
+});
 document.addEventListener('visibilitychange', () => {
   if (document.visibilityState !== 'visible') return;
   if (fsActive) requestWakeLock();
