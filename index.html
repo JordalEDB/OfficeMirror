@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.30" data-build="2026-12-14 22:24"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.31" data-build="2026-12-15 16:24"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.30">
-<title>OfficeMirror v1.10.30 – Jordal EDB</title>
+<meta name="version" content="v1.10.31">
+<title>OfficeMirror v1.10.31 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -50,8 +50,22 @@
   option { color: #fff; }
   .inline-group { display: flex; gap: 8px; align-items: center; margin-top: 4px; }
   .inline-group select, .inline-group input[type="text"] { margin-top: 0; flex: 1; min-width: 0; }
-  .preview-wrap { position: relative; margin-top: 12px; border-radius: 6px; overflow: hidden; border: 1px solid #444; background: #000; cursor: crosshair; user-select: none; touch-action: none; }
+  .preview-wrap { position: relative; margin-top: 12px; border-radius: 6px; overflow: hidden; border: 1px solid #444; background: #000; cursor: default; user-select: none; display: flex; justify-content: center; }
+  .preview-wrap.editing { cursor: crosshair; touch-action: none; border-color: #ffcc00; }
   #setupCvs { display: block; width: 100%; height: auto; }
+  @media (pointer: coarse), (max-width: 700px) { #setupCvs { width: auto; max-width: 100%; max-height: 34vh; } }
+  .zone-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 8px; }
+  .zone-bar .zone-msg { flex: 1 1 220px; font-size: 12.5px; color: #bbb; line-height: 1.4; }
+  .zone-bar .zone-msg.ask { color: #ffcc00; }
+  .zone-bar .zone-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  .tabs { position: sticky; top: 0; z-index: 50; display: flex; gap: 0; margin: 4px -4px 10px; background: #1e1e1e; border-bottom: 1px solid #444; }
+  .tabs .tab { flex: 1; background: none; border: none; border-bottom: 3px solid transparent; color: #aaa; font: 600 14px system-ui, sans-serif; padding: 10px 6px; cursor: pointer; }
+  .tabs .tab.active { color: #fff; border-bottom-color: #f5a623; }
+  .page { display: none; }
+  .page.active { display: block; }
+  .iab-warn { display: none; background: #0f2f4f; border: 1px solid #3d7bd6; color: #dbeafe; border-radius: 8px; padding: 10px 12px; margin: 8px 0 4px; font-size: 13px; line-height: 1.45; }
+  .iab-warn b { color: #fff; }
+  .iab-warn .iab-btns { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
   .meter { height: 6px; background: #2a2a2a; border-radius: 3px; position: relative; margin-top: 6px; }
   .meter .fill { height: 100%; width: 0; background: #2ecc71; border-radius: 3px; transition: width .15s linear; }
   .meter .fill.hot { background: #e74c3c; }
@@ -201,7 +215,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.30 • Build 2026-12-14 22:24<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.31 • Build 2026-12-15 16:24<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -251,7 +265,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.30.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.31.html</button>
   </div>
 
   <div class="header">
@@ -270,7 +284,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
         Share app
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.30</b><br><span>2026-12-14 22:24</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.31</b><br><span>2026-12-15 16:24</span></div>
     </div>
   </div>
 
@@ -296,6 +310,12 @@
     </div>
   </div>
 
+  <div id="iabWarn" class="iab-warn"></div>
+  <div class="tabs" role="tablist">
+    <button class="tab active" type="button" data-page="pageMirror" role="tab">🪞 Mirror</button>
+    <button class="tab" type="button" data-page="pageSettings" role="tab">⚙️ Settings</button>
+  </div>
+  <div id="pageMirror" class="page active">
   <label id="camLabel">Camera (laptop or external USB camera):</label>
   <div class="inline-group">
     <select id="camSelect"></select>
@@ -306,14 +326,36 @@
   <div class="preview-wrap">
     <canvas id="setupCvs" width="480" height="270"></canvas>
   </div>
-  <p class="hint">Click and drag a yellow box around the <strong>door</strong> – the mirror zooms in on that area automatically.</p>
-
-  <label>Extra zoom: <span id="zoomVal">1.0</span>x <span style="color:#777">(the mirror zooms to the door zone automatically)</span></label>
-  <input type="range" id="zoom" min="1" max="3" step="0.1" value="1">
+  <div class="zone-bar">
+    <div id="zoneMsg" class="zone-msg">Starting camera…</div>
+    <div class="zone-btns">
+      <button id="zoneOkBtn" class="btn small" type="button" style="display:none">✓ Watch this area</button>
+      <button id="zoneEditBtn" class="btn sec small" type="button">✏️ Edit door zone</button>
+      <button id="resetZoneBtn" class="btn sec small" type="button" style="display:none" title="Watch the whole picture instead of a door zone">Whole picture</button>
+    </div>
+  </div>
 
   <label>Sensitivity in door zone: <span id="sensVal">40</span>% &nbsp;<span style="color:#777">(movement now: <span id="meterVal">–</span>)</span></label>
   <input type="range" id="sens" min="5" max="95" value="40">
   <div class="meter" title="Green/red bar = movement in the door zone. Orange line = trigger level."><div class="fill" id="meterFill"></div><div class="mark" id="meterMark"></div></div>
+
+  <div id="soundWarn" class="warn">🔇 Sound is blocked by the browser until you click once in this window. Click here to enable sound.</div>
+  <div class="row">
+    <button id="monitoringToggleBtn" class="btn toggle-on">Monitoring: ACTIVE</button>
+    <button id="soundToggleBtn" class="btn toggle-on">Sound alert: ON</button>
+    <button id="shakeToggleBtn" class="btn toggle-on adv">Shake: ON</button>
+  </div>
+
+  <div class="row">
+    <button id="toggleBtn" class="btn">Open mirror (top right)</button>
+    <button id="resetPipPosBtn" class="btn sec small adv" title="Reset the pop-up to its small default size">Reset size</button>
+  </div>
+  <p id="status" style="margin-top: 10px; font-size: 13px; color: #888;">Status: Starting…</p>
+  </div>
+
+  <div id="pageSettings" class="page">
+  <label>Extra zoom: <span id="zoomVal">1.0</span>x <span style="color:#777">(the mirror zooms to the door zone automatically)</span></label>
+  <input type="range" id="zoom" min="1" max="3" step="0.1" value="1">
 
   <label>Alert sound:</label>
   <div class="inline-group">
@@ -352,7 +394,6 @@
   <label>Spoken language:</label>
   <div class="inline-group"><select id="langSelect"></select><button id="testLangBtn" class="btn sec small" type="button">▶ Test</button></div>
   <p id="langHint" class="hint" style="display:none"></p>
-  <div id="soundWarn" class="warn">🔇 Sound is blocked by the browser until you click once in this window. Click here to enable sound.</div>
 
   <div id="speakerWrap" class="adv">
   <label>Extra speaker for alerts (in addition to headset):</label>
@@ -363,18 +404,6 @@
   <p class="hint" id="speakerHint" style="display:none"></p>
   </div>
 
-  <div class="row">
-    <button id="monitoringToggleBtn" class="btn toggle-on">Monitoring: ACTIVE</button>
-    <button id="soundToggleBtn" class="btn toggle-on">Sound alert: ON</button>
-    <button id="shakeToggleBtn" class="btn toggle-on adv">Shake: ON</button>
-  </div>
-
-  <div class="row">
-    <button id="toggleBtn" class="btn">Open mirror (top right)</button>
-    <button id="resetPipPosBtn" class="btn sec small adv" title="Reset the pop-up to its small default size">Reset size</button>
-    <button id="resetZoneBtn" class="btn sec small">Reset zone</button>
-  </div>
-  <p id="status" style="margin-top: 10px; font-size: 13px; color: #888;">Status: Starting…</p>
 
   <div class="section adv">
     <details id="voiceDetails">
@@ -470,6 +499,7 @@
     <details>
       <summary>Version history and backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.31 (2026-12-15):</strong> Two pages: Mirror and Settings. The app suggests a door zone; you confirm it and it is locked until you choose Edit door zone. Alerts start only after the first confirmed zone, and the app starts quietly afterwards. Smaller preview on phones. The camera restarts by itself if the picture freezes. A notice when the app is opened inside Messenger, Facebook or a similar app.</li>
         <li><strong>v1.10.30 (2026-12-14):</strong> "Look inside" button at the top: a 10-second animation of the five main parts and how they work together, from camera to mirror.</li>
         <li><strong>v1.10.29 (2026-12-14):</strong> "Inside view" at the bottom of the page: a 10-second exploded view of the parts the app is made of.</li>
         <li><strong>v1.10.28 (2026-12-14):</strong> The door zone follows the door when you tilt or turn the screen. Moving the camera no longer sets off the alarm.</li>
@@ -529,9 +559,11 @@
     </div>
   </div>
 
+  </div>
+
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.30.html</span>
-    <span>Build 2026-12-14 22:24</span>
+    <span>Jordal EDB • OfficeMirror v1.10.31.html</span>
+    <span>Build 2026-12-15 16:24</span>
   </div>
 </div>
 
@@ -556,7 +588,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.30', build: '2026-12-14 22:24' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.31', build: '2026-12-15 16:24' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
@@ -640,6 +672,8 @@ let visitorActive = false, visitorQuietSince = 0, visitorHasLeftOnce = false, gr
 let pipWindowRef = null, videoPipActive = false, pipShaking = false;
 let MW = 64, MH = 36;
 let isDrawing = false, startX = 0, startY = 0;
+// Door zone: suggested by the app, confirmed by the user, then locked until "Edit door zone"
+let zoneConfirmed = false, zoneEdit = false, zoneSuggested = false, quietUntil = 0, startQuiet = false;
 let welcomeSpoken = false;
 let audioOutputs = [];
 
@@ -651,6 +685,36 @@ function alertVolume() { return Math.max(0.05, Math.min(1, num(volInput, 90) / 1
 // ---------------------------------------------------------------
 // Where is the app running? (SharePoint / OneDrive / Teams preview)
 // ---------------------------------------------------------------
+function inAppBrowserName() {
+  const ua = navigator.userAgent || '';
+  if (/Messenger|FB_IAB\/MESSENGER|FBAN\/Messenger|FBAN\/MessengerForiOS/i.test(ua)) return 'Messenger';
+  if (/FBAN|FBAV|FB_IAB|FBIOS/i.test(ua)) return 'Facebook';
+  if (/Instagram/i.test(ua)) return 'Instagram';
+  if (/LinkedInApp/i.test(ua)) return 'LinkedIn';
+  if (/Snapchat/i.test(ua)) return 'Snapchat';
+  if (/musical_ly|TikTok|BytedanceWebview/i.test(ua)) return 'TikTok';
+  if (/Teams\//i.test(ua) && IS_TOUCH) return 'Teams';
+  if (/Line\//i.test(ua)) return 'LINE';
+  if (/Android/i.test(ua) && /; wv\)/.test(ua)) return 'an app';
+  return '';
+}
+function showInAppBrowserNotice() {
+  const app = inAppBrowserName(), box = $('iabWarn');
+  if (!app) return;
+  const url = (IS_WEB ? location.href.split('#')[0] : WEB_URL);
+  const android = /Android/i.test(navigator.userAgent);
+  const how = android ? 'Tap <b>Open in browser</b> below, or the <b>⋮</b> menu and choose <b>Open in Chrome</b>.'
+                      : 'Tap the <b>•••</b> or <b>share</b> button at the top or bottom and choose <b>Open in Safari</b> (or Open in browser).';
+  box.innerHTML = '<b>You opened OfficeMirror inside ' + app + '.</b> The camera, sound and mirror work best in your normal browser. ' + how +
+    '<div class="iab-btns">' + (android ? '<button class="btn small" id="iabOpen" type="button">Open in browser</button>' : '') +
+    '<button class="btn sec small" id="iabCopy" type="button">Copy link</button></div>';
+  box.style.display = 'block';
+  if (android) $('iabOpen').onclick = () => { location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end'; };
+  $('iabCopy').onclick = async () => {
+    try { await navigator.clipboard.writeText(url); $('iabCopy').textContent = 'Link copied – paste it in your browser'; }
+    catch (e) { prompt('Copy this link and paste it in your browser:', url); }
+  };
+}
 function detectEnvironmentProblem() {
   let framed = false;
   try { framed = window.self !== window.top; } catch (e) { framed = true; }
@@ -1443,6 +1507,8 @@ function applySettings(o) {
   if (typeof o.greetText === 'string' && o.greetText.trim()) greetText.value = o.greetText;
   if (typeof o.customAlertText === 'string' && o.customAlertText.trim()) customAlertText.value = o.customAlertText;
   if (o.zone && o.zone.w > 0.02 && o.zone.h > 0.02) zone = o.zone;
+  // Earlier versions: a drawn zone counts as confirmed
+  zoneConfirmed = typeof o.zoneConfirmed === 'boolean' ? o.zoneConfirmed : !!(o.zone && (o.zone.w < 0.99 || o.zone.h < 0.99));
   if (typeof o.followZone === 'boolean') $('followZoneChk').checked = o.followZone;
   if (typeof o.monitoringEnabled === 'boolean') S.monitoring = o.monitoringEnabled;
   if (typeof o.soundEnabled === 'boolean') S.sound = o.soundEnabled;
@@ -1480,7 +1546,7 @@ function saveSettings() {
     welcomeText: welcomeText.value, greetText: greetText.value, customAlertText: customAlertText.value,
     sens: sensInput.value, zoom: zoomInput.value,
     visitAfter: visitAfterInput.value, autoRearm: autoRearmInput.value,
-    zone, pipBounds, followZone: $('followZoneChk').checked,
+    zone, zoneConfirmed, pipBounds, followZone: $('followZoneChk').checked,
     monitoringEnabled: S.monitoring, soundEnabled: S.sound, shakeEnabled: S.shake, voiceEnabled: S.voice,
     advancedMode: advanced,
     rearmSound: S.rearmSound, autoRearmSound: S.autoRearmSound,
@@ -1560,6 +1626,7 @@ function confirmRearm(auto) {
   if (auto ? S.autoRearmSound : S.rearmSound) playConfirm(auto ? 'autorearm' : 'rearm');
 }
 function reactivateGuard(auto = false) {
+  startQuiet = false;
   confirmRearm(auto);
   visitorActive = false; visitorQuietSince = 0; visitorHasLeftOnce = false; greetPending = false;
   motionStart = 0; alertUntil = 0; S.monitoring = true; prevFrame = null; burstEndAt = 0;
@@ -1633,6 +1700,8 @@ async function startPreview() {
   try {
     stream = await navigator.mediaDevices.getUserMedia({ video, audio: false });
     vid.srcObject = stream;
+    lastVidChange = performance.now();
+    stream.getVideoTracks().forEach(t => { t.addEventListener('ended', () => recoverCamera('ended')); });
     await vid.play().catch(() => {});
     buf.width = 0;
     startTicker();
@@ -1700,18 +1769,52 @@ function startTicker() {
 function stopTicker() { if (ticker) { ticker.stop(); ticker = null; } }
 
 let lastSnapTry = 0;
+// Frozen picture? (phones sometimes stop the camera without telling) – wake it up, then restart it
+let firstFrameAt = 0, lastRealFrame = 0;
+const HAS_RVFC = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
+if (HAS_RVFC) { const onFrame = () => { lastRealFrame = performance.now(); vid.requestVideoFrameCallback(onFrame); }; vid.requestVideoFrameCallback(onFrame); }
+let lastVidTime = -1, lastVidChange = 0, camRecovering = false, lastRecover = 0;
+function watchCamera(now) {
+  if (!stream || camRecovering) return;
+  if (IS_TOUCH && document.hidden) { lastVidChange = now; return; }   // phones pause the camera in the background – that is normal
+  const track = stream.getVideoTracks()[0];
+  if (HAS_RVFC && !document.hidden) { if (lastRealFrame > lastVidChange) lastVidChange = lastRealFrame; }   // counts real new pictures
+  else { const t = vid.currentTime; if (t !== lastVidTime) { lastVidTime = t; lastVidChange = now; } }
+  const dead = !track || track.readyState === 'ended';
+  if (dead || now - lastVidChange > 3000) recoverCamera(dead ? 'ended' : 'frozen');
+}
+async function recoverCamera(why) {
+  const now = performance.now();
+  if (camRecovering || now - lastRecover < 4000) return;
+  camRecovering = true; lastRecover = now;
+  try {
+    if (why === 'frozen') {                       // first try: just play again
+      await vid.play().catch(() => {});
+      await new Promise(r => setTimeout(r, 1200));
+      const moving = HAS_RVFC ? performance.now() - lastRealFrame < 1000 : vid.currentTime !== lastVidTime;
+      if (moving && stream && stream.getVideoTracks()[0].readyState === 'live') { lastVidChange = performance.now(); return; }
+    }
+    setStatus('The camera picture stopped – restarting it…');
+    if (await startPreview()) { quietUntil = performance.now() + 2500; setStatus('Camera restarted automatically'); }
+  } finally { camRecovering = false; lastVidChange = performance.now(); }
+}
+document.addEventListener('visibilitychange', () => {
+  if (!document.hidden && stream) { lastVidChange = performance.now(); quietUntil = performance.now() + 2000; vid.play().catch(() => {}); }
+});
 function tick(now) {
   runBurst(now);
+  watchCamera(now);
   if (pipLock && pipNeedsSnap && pipWindowRef && !pipWindowRef.closed && now - lastSnapTry > 1500) { lastSnapTry = now; enforcePipSize(pipWindowRef); }
   if (greetPending && burstLeft === 0 && now >= burstNextAt && (!speechBusy() || now - speakStartedAt > 9000)) { greetPending = false; sayGreeting(); }
   if (!stream || vid.readyState < 2 || !vid.videoWidth) return;
-  if (buf.width !== vid.videoWidth || buf.height !== vid.videoHeight) fitCanvases();
+  if (buf.width !== vid.videoWidth || buf.height !== vid.videoHeight) { fitCanvases(); firstFrameAt = now; }
   bCtx.save();
   bCtx.translate(buf.width, 0);
   bCtx.scale(-1, 1);
   bCtx.drawImage(vid, 0, 0, buf.width, buf.height);
   bCtx.restore();
   checkMotion(now);
+  if (!zoneConfirmed && !zoneSuggested && !zoneEdit && firstFrameAt && now - firstFrameAt > 1500) maybeSuggestZone();
   if (!document.hidden) drawSetup();
   drawMirror(now);
   updatePipShake(now);
@@ -1804,7 +1907,7 @@ function pictureSlid(a, b) {
   return (best.dx || best.dy) && best.c < 18 && best.c < still * 0.6;
 }
 function trackDoor(now, force) {
-  if (!followOn() || isFullZone() || isDrawing || !buf.width) return;
+  if (!followOn() || isFullZone() || isDrawing || zoneEdit || !zoneConfirmed || !buf.width) return;
   if (anchorPending) {
     if (now < anchorDueAt) return;
     const g = trackGray(); anchor = { ...g, zone: { ...zone } }; anchorPending = false; saveAnchor(); return;
@@ -1881,6 +1984,8 @@ function checkMotion(now) {
   updateMeter(level, threshold);
 
   if (!S.monitoring) { motionStart = 0; alertUntil = 0; return; }
+  // No alerts before the first door zone is confirmed, while editing it, or just after a camera restart
+  if (!zoneConfirmed || zoneEdit || now < quietUntil) { motionStart = 0; alertUntil = 0; return; }
 
   if (visitorActive) {
     alertUntil = 0;
@@ -1888,8 +1993,8 @@ function checkMotion(now) {
     if (!visitorQuietSince) visitorQuietSince = now;
     const quiet = now - visitorQuietSince;
     if (quiet > 6000 && !visitorHasLeftOnce) { visitorHasLeftOnce = true; syncPipUI(); }
-    const rearm = num(autoRearmInput, 0) * 1000;
-    if (rearm > 0 && quiet >= rearm) reactivateGuard(true);
+    const rearm = startQuiet ? 5000 : num(autoRearmInput, 0) * 1000;   // after start-up: armed after 5 s of quiet
+    if (rearm > 0 && quiet >= rearm) { const wasStart = startQuiet; startQuiet = false; reactivateGuard(true); if (wasStart) setStatus('The doorway is quiet – the guard is on'); }
     return;
   }
 
@@ -1932,8 +2037,15 @@ function drawSetup() {
     const zx = zone.x * w, zy = zone.y * h, zw = zone.w * w, zh = zone.h * h;
     if (zw >= 1 && zh >= 1) sCtx.drawImage(buf, zone.x * buf.width, zone.y * buf.height, zone.w * buf.width, zone.h * buf.height, zx, zy, zw, zh);
     sCtx.strokeStyle = '#ffcc00';
-    sCtx.lineWidth = 2;
+    sCtx.lineWidth = zoneEdit ? 3 : 2;
+    sCtx.setLineDash(zoneConfirmed && !zoneEdit ? [] : [10, 6]);
     sCtx.strokeRect(zx, zy, zw, zh);
+    sCtx.setLineDash([]);
+    const tag = zoneEdit ? 'EDITING' : (zoneConfirmed ? '🔒' : 'SUGGESTED');
+    sCtx.font = 'bold 13px system-ui, sans-serif';
+    const tw = sCtx.measureText(tag).width + 10;
+    sCtx.fillStyle = '#ffcc00'; sCtx.fillRect(zx, Math.max(0, zy - 18), tw, 18);
+    sCtx.fillStyle = '#12355b'; sCtx.fillText(tag, zx + 5, Math.max(13, zy - 5));
   }
 }
 // Fit the door zone to the mirror's shape (= the pop-up's shape), so the whole zone fills the mirror
@@ -1990,6 +2102,8 @@ function relPoint(e) {
   return { x: Math.max(0, Math.min(1, (e.clientX - r.left) / r.width)), y: Math.max(0, Math.min(1, (e.clientY - r.top) / r.height)) };
 }
 setupCvs.addEventListener('pointerdown', e => {
+  if (!zoneEdit) return;                     // locked: touching the picture does nothing
+  e.preventDefault();
   const p = relPoint(e);
   startX = p.x; startY = p.y; isDrawing = true;
   try { setupCvs.setPointerCapture(e.pointerId); } catch (err) {}
@@ -2002,11 +2116,67 @@ setupCvs.addEventListener('pointermove', e => {
 function endDraw() {
   if (!isDrawing) return;
   isDrawing = false;
-  if (zone.w < 0.04 || zone.h < 0.04) zone = { x: 0, y: 0, w: 1, h: 1 };
+  if (zone.w < 0.04 || zone.h < 0.04) zone = zoneBeforeEdit || { x: 0, y: 0, w: 1, h: 1 };   // a tap is not a new zone
   else { zoomInput.value = 1; updateLabels(); }   // new door zone: the mirror fits it automatically
   prevFrame = null;
-  setAnchorSoon(300);
-  saveSettings();
+  updateZoneBar();
+}
+let zoneBeforeEdit = null;
+function updateZoneBar() {
+  const msg = $('zoneMsg'), ok = $('zoneOkBtn'), ed = $('zoneEditBtn'), whole = $('resetZoneBtn');
+  const finger = IS_TOUCH ? 'your finger' : 'the mouse';
+  $('setupCvs').parentElement.classList.toggle('editing', zoneEdit);
+  msg.classList.toggle('ask', !zoneConfirmed || zoneEdit);
+  if (zoneEdit) {
+    msg.innerHTML = 'Drag a box around the <b>door</b> with ' + finger + '. Then tap <b>Lock zone</b>.';
+    ok.textContent = '🔒 Lock zone'; ok.style.display = ''; ed.textContent = 'Cancel'; whole.style.display = '';
+  } else if (!zoneConfirmed) {
+    msg.innerHTML = zoneSuggested ? 'Is the yellow box on the <b>door</b>? Alerts start when you confirm.' : 'Mark the <b>door</b> to start. Alerts start when you confirm.';
+    ok.textContent = '✓ Yes, watch this area'; ok.style.display = zoneSuggested ? '' : 'none'; ed.textContent = '✏️ Draw it myself'; whole.style.display = 'none';
+  } else {
+    msg.innerHTML = '🔒 ' + (isFullZone() ? 'Watching the whole picture.' : 'Door zone locked.') + ' Change it with Edit door zone.';
+    ok.style.display = 'none'; ed.textContent = '✏️ Edit door zone'; whole.style.display = 'none';
+  }
+}
+function startZoneEdit() {
+  if (zoneEdit) { zone = zoneBeforeEdit || zone; zoneEdit = false; prevFrame = null; updateZoneBar(); return; }   // Cancel
+  zoneBeforeEdit = { ...zone }; zoneEdit = true; updateZoneBar();
+  setStatus('Editing the door zone – alerts are paused');
+}
+function confirmZone() {
+  const first = !zoneConfirmed;
+  zoneEdit = false; zoneConfirmed = true; zoneSuggested = false; zoneBeforeEdit = null;
+  prevFrame = null; setAnchorSoon(300); saveSettings(); updateZoneBar();
+  quietUntil = performance.now() + 2500;      // let the hand that tapped get out of the picture
+  if (first) { visitorActive = false; startQuiet = false; reactivateGuard(false); setStatus('Door zone locked – the guard is on'); }
+  else setStatus('Door zone locked');
+}
+// First start: guess where the door is – an upright area with strong vertical edges on both sides (the door frame)
+function guessDoorZone() {
+  const g = trackGray(), W = g.w, H = g.h, px = (x, y) => g.gray[y * W + x];
+  const col = new Float32Array(W), ya = Math.round(H * 0.15), yb = Math.round(H * 0.9);
+  for (let x = 1; x < W - 1; x++) { let e = 0; for (let y = ya; y < yb; y++) e += Math.abs(px(x + 1, y) - px(x - 1, y)); col[x] = e / (yb - ya); }
+  const sm = col.map((v, x) => (col[Math.max(0, x - 1)] + v + col[Math.min(W - 1, x + 1)]) / 3);
+  let best = null;
+  for (let a = 2; a < W - 3; a++) for (let b = a + Math.round(W * 0.12); b <= Math.min(W - 3, a + Math.round(W * 0.45)); b++) {
+    const centre = 1 - Math.abs((a + b) / 2 / W - 0.5);           // doors behind you are rarely at the very edge
+    const sc = (Math.min(sm[a], sm[b]) * 2 + Math.max(sm[a], sm[b]) * 0.5) * (0.7 + 0.3 * centre);
+    if (!best || sc > best.sc) best = { a, b, sc };
+  }
+  const mean = sm.reduce((p, v) => p + v, 0) / W;
+  if (!best || best.sc < mean * 2.2 || mean < 1) return { x: 0.3, y: 0.12, w: 0.4, h: 0.8 };   // nothing clear: a sensible middle area
+  const row = y => { let e = 0; for (let x = best.a; x <= best.b; x++) e += Math.abs(px(x, y + 1) - px(x, y - 1)); return e; };
+  let top = Math.round(H * 0.08), tb = -1;
+  for (let y = 2; y < H * 0.5; y++) { const r = row(y); if (r > tb) { tb = r; top = y; } }
+  const pad = 0.03;
+  const x = Math.max(0, best.a / W - pad), y = Math.max(0, top / H - pad);
+  return { x, y, w: Math.min(1 - x, (best.b - best.a) / W + pad * 2), h: Math.min(1 - y, 0.97 - y) };
+}
+function maybeSuggestZone() {
+  if (zoneConfirmed || zoneEdit || zoneSuggested || !buf.width) return;
+  zone = guessDoorZone(); zoneSuggested = true; zoomInput.value = 1; updateLabels(); prevFrame = null;
+  updateZoneBar();
+  setStatus('Suggested a door zone – confirm it or draw your own');
 }
 setupCvs.addEventListener('pointerup', endDraw);
 setupCvs.addEventListener('pointercancel', endDraw);
@@ -2628,9 +2798,10 @@ $('testCustom2Btn').onclick = testCustom;
 $('resetZoneBtn').onclick = () => {
   zone = { x: 0, y: 0, w: 1, h: 1 };
   zoomInput.value = 1;
-  setAnchorSoon();
-  updateLabels(); prevFrame = null; saveSettings();
+  updateLabels(); prevFrame = null; updateZoneBar();
 };
+$('zoneEditBtn').onclick = startZoneEdit;
+$('zoneOkBtn').onclick = confirmZone;
 $('resetPipPosBtn').onclick = () => applyPipSize(PIP_SIZES.tiny);
 $('followZoneChk').onchange = () => { if ($('followZoneChk').checked) setAnchorSoon(300); saveSettings(); };
 $('pipLockChk').onchange = e => {
@@ -2647,6 +2818,13 @@ soundToggleBtn.onclick = toggleSound;
 shakeToggleBtn.onclick = () => { S.shake = !S.shake; refreshUI(); saveSettings(); };
 voiceToggleBtn.onclick = () => { S.voice = !S.voice; refreshUI(); saveSettings(); if (S.voice) sayGreeting(true); };
 toggleBtn.onclick = () => (pipWindowRef || fsActive || document.pictureInPictureElement) ? stopAll() : openPiP();
+// Two pages: Mirror (everyday use) and Settings
+function showPage(id) {
+  document.querySelectorAll('.tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.page === id));
+  document.querySelectorAll('.page').forEach(p => p.classList.toggle('active', p.id === id));
+  window.scrollTo({ top: 0 });
+}
+document.querySelectorAll('.tabs .tab').forEach(t => t.onclick = () => showPage(t.dataset.page));
 // Tap the title to show the story on touch screens
 document.querySelector('.header-title h3').addEventListener('click', e => e.currentTarget.classList.toggle('show'));
 
@@ -2665,7 +2843,6 @@ function adaptToDevice() {
     $('pinMobile').style.display = 'block';
     $('pinDesktop').style.display = 'none';
     document.querySelector('#soundWarn').textContent = '🔇 Tap here once to enable sound.';
-    document.querySelector('.preview-wrap + .hint').innerHTML = 'Drag a yellow box with your finger around the <strong>door</strong> – the mirror zooms in on that area automatically.';
   }
   document.querySelectorAll('img.logo-icon').forEach(i => { i.src = LOGO_ICON_URI; });
   // Home Screen icon for iPhone / iPad
@@ -2704,7 +2881,15 @@ async function init() {
   loadVoices();
   if (saved.voiceName) selectIfPresent(voiceSelect, saved.voiceName);
   navigator.mediaDevices.addEventListener('devicechange', () => enumerateDevices(false));
+  showInAppBrowserNotice();
+  updateZoneBar();
+  if (zoneConfirmed && S.monitoring) {
+    // Start quietly: you are probably moving around right now. The guard arms after 5 s of a quiet doorway.
+    visitorActive = true; visitorHasLeftOnce = true; startQuiet = true; refreshUI();
+  }
   await startPreview();
+  if (zoneConfirmed && S.monitoring) setStatus('Starting quietly – the guard turns on when the doorway has been still for 5 seconds');
+  else if (!zoneConfirmed) setStatus('Mark the door to start');
 }
 init();
 
