@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.33" data-build="2026-12-15 16:48"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.34" data-build="2026-12-15 17:00"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.33">
-<title>OfficeMirror v1.10.33 – Jordal EDB</title>
+<meta name="version" content="v1.10.34">
+<title>OfficeMirror v1.10.34 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -258,7 +258,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.33 • Build 2026-12-15 16:48<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.34 • Build 2026-12-15 17:00<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -308,7 +308,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.33.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.34.html</button>
   </div>
 
   <div class="header">
@@ -327,7 +327,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
         <span class="lbl">Share app</span>
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.33</b><br><span>2026-12-15 16:48</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.34</b><br><span>2026-12-15 17:00</span></div>
     </div>
   </div>
 
@@ -523,6 +523,8 @@
           <input type="number" id="autoRearm" min="0" max="600" step="5" value="20">
         </div>
       </div>
+      <label class="check"><input type="checkbox" id="dogChk"><span><b>🐶 Dog spotter</b> – says "Look, a dog" in the chosen language when a dog walks into the picture (at most once every 10 minutes) and counts the dogs on the mirror. The first time, a small recognition model (about 5 MB) is downloaded. The pictures never leave your device.</span></label>
+      <div class="inline-group" id="dogRow" style="display:none"><span id="dogHint" class="hint" style="flex:1; margin:0">Dogs spotted: 0</span><button id="dogTestBtn" class="btn sec small" type="button">▶ Test</button><button id="dogResetBtn" class="btn sec small" type="button">Reset count</button></div>
       <label class="check"><input type="checkbox" id="followZoneChk" checked=""><span><b>Follow the door</b> – the door zone moves with the picture when you tilt or turn the screen</span></label>
       <label class="check"><input type="checkbox" id="pipLockChk" checked=""><span><b>Lock pop-up size</b> – window tools and snapping cannot change it</span></label>
       <label>Pop-up size:</label>
@@ -543,6 +545,7 @@
     <details>
       <summary>Version history and backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.34 (2026-12-15):</strong> When you turn the guard back on, it counts down 3 seconds on screen so you can step out of the door zone. New in Advanced settings: Dog spotter – says "Look, a dog" in your language, at most once every 10 minutes, and counts the dogs on the mirror.</li>
         <li><strong>v1.10.33 (2026-12-15):</strong> On phones the Mirror page fits on one screen without scrolling: compact header, the camera picture sized to the screen, and Open mirror right below the door zone.</li>
         <li><strong>v1.10.32 (2026-12-15):</strong> The alert sound restarts by itself if the browser or phone has put it to sleep, if it stalls, or if a headset or speaker is connected or disconnected. The same goes for extra speakers and the spoken voice.</li>
         <li><strong>v1.10.31 (2026-12-15):</strong> Two pages: Mirror and Settings. The app suggests a door zone; you confirm it and it is locked until you choose Edit door zone. Alerts start only after the first confirmed zone, and the app starts quietly afterwards. Smaller preview on phones. The camera restarts by itself if the picture freezes. A notice when the app is opened inside Messenger, Facebook or a similar app.</li>
@@ -608,8 +611,8 @@
   </div>
 
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.33.html</span>
-    <span>Build 2026-12-15 16:48</span>
+    <span>Jordal EDB • OfficeMirror v1.10.34.html</span>
+    <span>Build 2026-12-15 17:00</span>
   </div>
 </div>
 
@@ -634,7 +637,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.33', build: '2026-12-15 16:48' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.34', build: '2026-12-15 17:00' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
@@ -807,22 +810,22 @@ const LANGS = {
   pirate: { label: 'Pirate English (understandable)', base: 'en', adv: true }
 };
 const TX = {
-  en: { welcome: 'Welcome to Jordal E D B apps.', greet: 'Hello there, stranger.', say_custom: 'Heads up, someone is behind you',
+  en: { dog: 'Look, a dog', welcome: 'Welcome to Jordal E D B apps.', greet: 'Hello there, stranger.', say_custom: 'Heads up, someone is behind you',
         say_intruder: 'Intruder detected', say_timewaster: 'Incoming time waster', say_houston: 'Houston, we have a visitor',
         say_shallnot: 'You shall not pass... without a meeting invite', say_johnny: "Heeere's... a colleague",
         say_droids: "These are not the colleagues you're looking for. Move along", say_lookbusy: "Look busy! Somebody's coming",
         say_smalltalk: 'Warning. Small talk incoming. Prepare to discuss the weather' },
-  no: { welcome: 'Velkommen til Jordal E D B apps.', greet: 'Hallo, fremmede.', say_custom: 'Pass på, noen står bak deg',
+  no: { dog: 'Se der, en hund', welcome: 'Velkommen til Jordal E D B apps.', greet: 'Hallo, fremmede.', say_custom: 'Pass på, noen står bak deg',
         say_intruder: 'Inntrenger oppdaget', say_timewaster: 'Tidstyv på vei', say_houston: 'Houston, vi har besøk',
         say_shallnot: 'Du skal ikke passere... uten møteinnkalling', say_johnny: 'Heeer er... en kollega',
         say_droids: 'Dette er ikke kollegaene du leter etter. Gå videre', say_lookbusy: 'Se travel ut! Noen kommer',
         say_smalltalk: 'Advarsel. Småprat på vei. Forbered deg på å snakke om været' },
-  sv: { welcome: 'Välkommen till Jordal E D B apps.', greet: 'Hej där, främling.', say_custom: 'Se upp, någon står bakom dig',
+  sv: { dog: 'Titta, en hund', welcome: 'Välkommen till Jordal E D B apps.', greet: 'Hej där, främling.', say_custom: 'Se upp, någon står bakom dig',
         say_intruder: 'Inkräktare upptäckt', say_timewaster: 'Tidstjuv på väg', say_houston: 'Houston, vi har besök',
         say_shallnot: 'Du ska inte passera... utan mötesinbjudan', say_johnny: 'Hääär är... en kollega',
         say_droids: 'Det här är inte kollegorna du letar efter. Gå vidare', say_lookbusy: 'Se upptagen ut! Någon kommer',
         say_smalltalk: 'Varning. Småprat på väg. Förbered dig på att prata om vädret' },
-  es: { welcome: 'Bienvenido a las apps de Jordal E D B.', greet: 'Hola, forastero.', say_custom: 'Cuidado, hay alguien detrás de ti',
+  es: { dog: 'Mira, un perro', welcome: 'Bienvenido a las apps de Jordal E D B.', greet: 'Hola, forastero.', say_custom: 'Cuidado, hay alguien detrás de ti',
         say_intruder: 'Intruso detectado', say_timewaster: 'Se acerca un ladrón de tiempo', say_houston: 'Houston, tenemos una visita',
         say_shallnot: 'No pasarás... sin una invitación a la reunión', say_johnny: 'Aquííí está... un compañero',
         say_droids: 'Estos no son los compañeros que buscas. Circulen', say_lookbusy: '¡Haz como que trabajas! Viene alguien',
@@ -840,7 +843,7 @@ const PIRATE = [
   [/\bis\b|\bare\b/gi, 'be'], [/\bmy\b/gi, 'me'], [/\byes\b/gi, 'aye'], [/\bstranger\b/gi, 'landlubber'],
   [/\bcolleagues\b/gi, 'shipmates'], [/\bcolleague\b/gi, 'shipmate'], [/\bsomeone\b|\bsomebody\b/gi, 'a scallywag'],
   [/\bintruder\b/gi, 'boarder'], [/\bdetected\b/gi, 'spotted'], [/\boffice\b/gi, 'ship'], [/\bmeeting\b/gi, 'parley'],
-  [/\bboss\b/gi, 'captain'], [/\bfriend\b/gi, 'matey'], [/\bheads up\b|\bwarning\b/gi, 'avast'],
+  [/\bboss\b/gi, 'captain'], [/\bdog\b/gi, 'sea dog'], [/\bfriend\b/gi, 'matey'], [/\bheads up\b|\bwarning\b/gi, 'avast'],
   [/\bwelcome to\b/gi, 'welcome aboard'], [/\bcoming\b/gi, 'comin'], [/\bweather\b/gi, 'wind and waves']
 ];
 function pirateSpeak(t) {
@@ -1618,6 +1621,7 @@ function applySettings(o) {
   if (typeof o.rearmSound === 'boolean') S.rearmSound = o.rearmSound;
   if (typeof o.webUrl === 'string') $('webUrl').value = o.webUrl;
   if (typeof o.autoRearmSound === 'boolean') S.autoRearmSound = o.autoRearmSound;
+  if (typeof o.dogSpotter === 'boolean') { $('dogChk').checked = o.dogSpotter; setTimeout(updateDogUI, 0); }
   $('rearmSoundChk').checked = S.rearmSound;
   $('autoRearmSoundChk').checked = S.autoRearmSound;
   // Size lock: default locked + tiny (older saved settings without the lock start tiny too)
@@ -1647,7 +1651,7 @@ function saveSettings() {
     welcomeText: welcomeText.value, greetText: greetText.value, customAlertText: customAlertText.value,
     sens: sensInput.value, zoom: zoomInput.value,
     visitAfter: visitAfterInput.value, autoRearm: autoRearmInput.value,
-    zone, zoneConfirmed, pipBounds, followZone: $('followZoneChk').checked,
+    zone, zoneConfirmed, dogSpotter: $('dogChk').checked, pipBounds, followZone: $('followZoneChk').checked,
     monitoringEnabled: S.monitoring, soundEnabled: S.sound, shakeEnabled: S.shake, voiceEnabled: S.voice,
     advancedMode: advanced,
     rearmSound: S.rearmSound, autoRearmSound: S.autoRearmSound,
@@ -1726,18 +1730,43 @@ function playConfirm(key) {
 function confirmRearm(auto) {
   if (auto ? S.autoRearmSound : S.rearmSound) playConfirm(auto ? 'autorearm' : 'rearm');
 }
+let armUntil = 0, armShown = 0;
 function reactivateGuard(auto = false) {
   startQuiet = false;
-  confirmRearm(auto);
   visitorActive = false; visitorQuietSince = 0; visitorHasLeftOnce = false; greetPending = false;
   motionStart = 0; alertUntil = 0; S.monitoring = true; prevFrame = null; burstEndAt = 0;
+  if (auto) { confirmRearm(true); armUntil = 0; setStatus('Guard re-armed automatically (doorway quiet)'); }
+  else startArming();
   refreshUI(); saveSettings();
-  setStatus(auto ? 'Guard re-armed automatically (doorway quiet)' : 'Guard re-armed');
+}
+// Turned on by hand: count down 3 seconds on screen so you can step out of the door zone
+function startArming() {
+  armUntil = performance.now() + 3000; armShown = 0;
+  quietUntil = Math.max(quietUntil, armUntil);
+}
+function runArming(now) {
+  if (!armUntil) return;
+  const left = Math.ceil((armUntil - now) / 1000);
+  if (left <= 0) { armUntil = 0; prevFrame = null; confirmRearm(false); setStatus('Guard on'); refreshUI(); return; }
+  if (left !== armShown) { armShown = left; setStatus('Guard turns on in ' + left + ' … step out of the door zone'); }
+}
+function drawArming(g, W, H, now) {
+  if (!armUntil || now >= armUntil) return;
+  const left = Math.ceil((armUntil - now) / 1000), frac = ((armUntil - now) % 1000) / 1000, r = Math.min(W, H) * 0.22;
+  g.save();
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, 0, W, H);
+  g.beginPath(); g.arc(W / 2, H / 2, r, 0, Math.PI * 2); g.fillStyle = 'rgba(18,53,91,0.9)'; g.fill();
+  g.beginPath(); g.arc(W / 2, H / 2, r, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * frac); g.strokeStyle = '#f5a623'; g.lineWidth = r * 0.12; g.stroke();
+  g.fillStyle = '#fff'; g.font = 'bold ' + Math.round(r * 1.1) + 'px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText(String(left), W / 2, H / 2 + r * 0.04);
+  g.font = 'bold ' + Math.round(r * 0.28) + 'px system-ui, sans-serif'; g.fillStyle = '#f5a623';
+  g.fillText('Step out of the door zone', W / 2, Math.min(H - r * 0.25, H / 2 + r * 1.35));
+  g.restore();
 }
 function toggleMonitoring() {
   if (visitorActive) { reactivateGuard(); return; }
   S.monitoring = !S.monitoring;
-  if (S.monitoring) confirmRearm(false);
+  if (S.monitoring) startArming(); else armUntil = 0;
   alertUntil = 0; motionStart = 0; burstLeft = 0; greetPending = false;
   refreshUI(); saveSettings();
 }
@@ -1904,6 +1933,8 @@ document.addEventListener('visibilitychange', () => {
 });
 function tick(now) {
   runBurst(now);
+  runArming(now);
+  runDogSpotter(now);
   watchCamera(now);
   checkAudio(now);
   if (pipLock && pipNeedsSnap && pipWindowRef && !pipWindowRef.closed && now - lastSnapTry > 1500) { lastSnapTry = now; enforcePipSize(pipWindowRef); }
@@ -2149,6 +2180,7 @@ function drawSetup() {
     sCtx.fillStyle = '#ffcc00'; sCtx.fillRect(zx, Math.max(0, zy - 18), tw, 18);
     sCtx.fillStyle = '#12355b'; sCtx.fillText(tag, zx + 5, Math.max(13, zy - 5));
   }
+  drawArming(sCtx, w, h, performance.now());
 }
 // Fit the door zone to the mirror's shape (= the pop-up's shape), so the whole zone fills the mirror
 function getCropRect(vw, vh) {
@@ -2171,6 +2203,8 @@ function drawMirror(now) {
   if (shaking) ctx.translate(Math.sin(now * 0.12) * 18 * k, Math.cos(now * 0.16) * 14 * k);
   ctx.drawImage(buf, r.sx, r.sy, r.sw, r.sh, 0, 0, W, H);
   ctx.restore();
+  drawDogCount(ctx, W, H, k);
+  drawArming(ctx, W, H, now);
   if (!pipWindowRef && logoImg.complete && logoImg.naturalWidth > 0) {
     ctx.save();
     ctx.globalAlpha = 0.85;
@@ -2250,7 +2284,7 @@ function confirmZone() {
   zoneEdit = false; zoneConfirmed = true; zoneSuggested = false; zoneBeforeEdit = null;
   prevFrame = null; setAnchorSoon(300); saveSettings(); updateZoneBar();
   quietUntil = performance.now() + 2500;      // let the hand that tapped get out of the picture
-  if (first) { visitorActive = false; startQuiet = false; reactivateGuard(false); setStatus('Door zone locked – the guard is on'); }
+  if (first) { visitorActive = false; startQuiet = false; reactivateGuard(false); }
   else setStatus('Door zone locked');
 }
 // First start: guess where the door is – an upright area with strong vertical edges on both sides (the door frame)
@@ -2847,7 +2881,7 @@ soundSelect.onchange = async () => {
 $('factoryResetBtn').onclick = () => {
   if (!confirm('Factory reset OfficeMirror?\n\nAll your settings (door zone, sounds, voices, texts, speakers) will be deleted and the app restarts with default settings.')) return;
   try { stopAll(); } catch (e) {}
-  try { localStorage.removeItem(STATE_KEY); localStorage.removeItem(ANCHOR_KEY); } catch (e) {}
+  try { localStorage.removeItem(STATE_KEY); localStorage.removeItem(ANCHOR_KEY); localStorage.removeItem(DOG_KEY); } catch (e) {}
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   location.reload();
 };
@@ -2931,6 +2965,76 @@ function placeHeaderButtons() {
 }
 placeHeaderButtons();
 phoneLayout.addEventListener ? phoneLayout.addEventListener('change', placeHeaderButtons) : phoneLayout.addListener(placeHeaderButtons);
+// ---------------------------------------------------------------
+// Dog spotter (Advanced) – recognises dogs with a small model that runs in the browser
+// ---------------------------------------------------------------
+const DOG_LIBS = ['https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js',
+                  'https://cdn.jsdelivr.net/npm/@tensorflow-models/coco-ssd@2.2.3/dist/coco-ssd.min.js'];
+const DOG_PAUSE = 10 * 60 * 1000, DOG_KEY = 'officemirror-dogs-v1';
+let dogModel = null, dogLoading = null, dogBusy = false, lastDogCheck = 0, dogFlashUntil = 0;
+let dogStats = { count: 0, last: 0 };
+try { dogStats = Object.assign(dogStats, JSON.parse(localStorage.getItem(DOG_KEY) || '{}')); } catch (e) {}
+const dogCvs = document.createElement('canvas'), dogCtx = dogCvs.getContext('2d');
+const dogOn = () => $('dogChk').checked;
+function saveDogs() { try { localStorage.setItem(DOG_KEY, JSON.stringify(dogStats)); } catch (e) {} }
+function dogHint(text) { $('dogHint').textContent = text || ('Dogs spotted: ' + dogStats.count + (dogStats.last ? ' (last ' + new Date(dogStats.last).toLocaleString() + ')' : '')); }
+function loadScript(src) {
+  return new Promise((ok, fail) => {
+    if ([...document.scripts].some(sc => sc.src === src)) return ok();
+    const sc = document.createElement('script'); sc.src = src; sc.async = true; sc.onload = ok; sc.onerror = () => fail(new Error('load ' + src));
+    document.head.appendChild(sc);
+  });
+}
+function loadDogModel() {
+  if (dogModel || dogLoading) return dogLoading;
+  dogHint('Downloading the dog recognition model…');
+  dogLoading = (async () => {
+    try {
+      for (const src of DOG_LIBS) await loadScript(src);
+      dogModel = await window.cocoSsd.load({ base: 'lite_mobilenet_v2' });
+      dogHint(); setStatus('Dog spotter ready');
+    } catch (e) {
+      dogHint('Could not download the dog recognition model. Check the internet connection and turn Dog spotter off and on again.');
+    } finally { dogLoading = null; }
+  })();
+  return dogLoading;
+}
+function runDogSpotter(now) {
+  if (!dogOn() || !dogModel || dogBusy || !buf.width || now - lastDogCheck < 1500) return;
+  if (Date.now() - dogStats.last < DOG_PAUSE) return;                 // a dog was seen less than 10 minutes ago
+  lastDogCheck = now; dogBusy = true;
+  const w = 320, h = Math.round(320 * buf.height / buf.width);
+  if (dogCvs.width !== w || dogCvs.height !== h) { dogCvs.width = w; dogCvs.height = h; }
+  dogCtx.drawImage(buf, 0, 0, w, h);
+  Promise.resolve(dogModel.detect(dogCvs, 6, 0.5))
+    .then(found => { const d = (found || []).find(o => o.class === 'dog' && o.score >= 0.55); if (d) dogSpotted(); })
+    .catch(() => {})
+    .finally(() => { dogBusy = false; });
+}
+function dogSpotted() {
+  dogStats.count += 1; dogStats.last = Date.now(); saveDogs(); dogHint();
+  dogFlashUntil = performance.now() + 4000;
+  if (S.sound) speak(styled(T('dog'), false), { volume: alertVolume() });
+  setStatus('Dog spotted – number ' + dogStats.count + '. Next check in 10 minutes.');
+}
+// Watermark on the mirror: a small dog and the count
+function drawDogCount(g, W, H, k) {
+  if (!dogOn()) return;
+  const flash = performance.now() < dogFlashUntil, size = Math.round((flash ? 34 : 24) * k);
+  g.save();
+  g.globalAlpha = flash ? 0.95 : 0.6;
+  g.font = 'bold ' + size + 'px system-ui, "Segoe UI Emoji", "Apple Color Emoji", sans-serif';
+  g.textBaseline = 'bottom'; g.textAlign = 'left';
+  const label = '🐶 × ' + dogStats.count, tw = g.measureText(label).width;
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(8 * k, H - size - 18 * k, tw + 16 * k, size + 10 * k);
+  g.fillStyle = flash ? '#f5a623' : '#ffffff';
+  g.fillText(label, 16 * k, H - 12 * k);
+  g.restore();
+}
+function updateDogUI() { $('dogRow').style.display = dogOn() ? 'flex' : 'none'; if (dogOn()) { if (dogModel) dogHint(); loadDogModel(); } }
+$('dogChk').onchange = () => { updateDogUI(); saveSettings(); };
+$('dogTestBtn').onclick = () => speak(styled(T('dog'), false), { volume: alertVolume() });
+$('dogResetBtn').onclick = () => { if (confirm('Set the dog count back to 0?')) { dogStats = { count: 0, last: 0 }; saveDogs(); dogHint(); } };
 // Two pages: Mirror (everyday use) and Settings
 function showPage(id) {
   document.querySelectorAll('.tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.page === id));
