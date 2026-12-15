@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.37" data-build="2026-12-15 21:43"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.38" data-build="2026-12-15 22:00"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.37">
-<title>OfficeMirror v1.10.37 – Jordal EDB</title>
+<meta name="version" content="v1.10.38">
+<title>OfficeMirror v1.10.38 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -262,7 +262,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.37 • Build 2026-12-15 21:43<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.38 • Build 2026-12-15 22:00<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -312,7 +312,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.37.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.38.html</button>
   </div>
 
   <div class="header">
@@ -331,7 +331,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
         <span class="lbl">Share app</span>
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.37</b><br><span>2026-12-15 21:43</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.38</b><br><span>2026-12-15 22:00</span></div>
     </div>
   </div>
 
@@ -402,6 +402,19 @@
   </div>
 
   <div id="pageSettings" class="page">
+  <label>Mirror view <span style="color:#777">(what the mirror shows)</span>:</label>
+  <div class="inline-group"><select id="viewSelect">
+    <option value="virtual" selected="">Virtual door zone (default)</option>
+    <option value="radar">Submarine radar</option>
+    <option value="retro">Retro game</option>
+    <option value="nature">Nature documentary</option>
+    <option value="weather">Office weather report</option>
+    <option value="camera">Live camera (the real picture all the time)</option>
+  </select><button id="viewTestBtn" class="btn sec small" type="button" title="Show a pretend visitor in the mirror">▶ Try</button></div>
+  <canvas id="viewPreview" style="display:block; width:100%; max-width:420px; margin:8px auto 0; border:1px solid #444; border-radius:6px; background:#000"></canvas>
+  <label>Glimpse of the real picture when someone comes: <span id="glimpseVal">2 s</span></label>
+  <input type="range" id="glimpseInput" min="0" max="5" step="0.5" value="2">
+  <p class="hint" style="margin-top:2px">Only the live camera view shows the picture all the time. The other views show it as a short glimpse when someone walks in, then switch to the drawing. 0 = no glimpse.</p>
   <label>Extra zoom: <span id="zoomVal">1.0</span>x <span style="color:#777">(the mirror zooms to the door zone automatically)</span></label>
   <input type="range" id="zoom" min="1" max="3" step="0.1" value="1">
 
@@ -549,6 +562,7 @@
     <details>
       <summary>Version history and backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.38 (2026-12-15):</strong> Mirror views: the mirror no longer shows you all day. It shows a virtual drawing of the door zone, and a friendly figure stands where the visitor stands. The real picture is only shown as a short glimpse (2 s) when someone walks in. Other views under Settings: Submarine radar, Retro game, Nature documentary, Office weather report, or the live camera as before.</li>
         <li><strong>v1.10.37 (2026-12-15):</strong> Fixed sound stopping on iPhone and iPad: iOS paused the hidden camera video, the app then restarted the camera again and again, and every restart cut the sound. The camera video now stays active, a frozen picture is detected from the picture itself, and restarts back off if they do not help. In full screen a tap brings the sound back if iOS has paused it.</li>
         <li><strong>v1.10.36 (2026-12-15):</strong> Fixed: the Mirror and Settings tabs covered the "Why does this exist?" box.</li>
         <li><strong>v1.10.35 (2026-12-15):</strong> The default alert sound is now Phone buzzing on desk (stealth).</li>
@@ -618,8 +632,8 @@
   </div>
 
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.37.html</span>
-    <span>Build 2026-12-15 21:43</span>
+    <span>Jordal EDB • OfficeMirror v1.10.38.html</span>
+    <span>Build 2026-12-15 22:00</span>
   </div>
 </div>
 
@@ -645,7 +659,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.37', build: '2026-12-15 21:43' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.38', build: '2026-12-15 22:00' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
@@ -1364,6 +1378,7 @@ const soundsReady = buildSounds().catch(e => console.warn('Sound build failed', 
 // Repeated alert burst – driven by the frame ticker so it also works when minimised
 let burstLeft = 0, burstNextAt = 0, burstEndAt = 0, burstFirst = true;
 function startBurst(now) {
+  startGlimpse(now);
   burstLeft = Math.max(1, Math.min(10, Math.round(num(repeatsInput, 2))));
   burstNextAt = now;
   burstFirst = true;
@@ -1633,6 +1648,8 @@ function applySettings(o) {
   if (typeof o.rearmSound === 'boolean') S.rearmSound = o.rearmSound;
   if (typeof o.webUrl === 'string') $('webUrl').value = o.webUrl;
   if (typeof o.autoRearmSound === 'boolean') S.autoRearmSound = o.autoRearmSound;
+  if (o.mirrorView && [...viewSelect.options].some(op => op.value === o.mirrorView)) viewSelect.value = o.mirrorView;
+  if (typeof o.glimpseSec === 'number') { glimpseInput.value = o.glimpseSec; updateGlimpseLabel(); }
   if (typeof o.dogSpotter === 'boolean') { $('dogChk').checked = o.dogSpotter; setTimeout(updateDogUI, 0); }
   $('rearmSoundChk').checked = S.rearmSound;
   $('autoRearmSoundChk').checked = S.autoRearmSound;
@@ -1663,7 +1680,7 @@ function saveSettings() {
     welcomeText: welcomeText.value, greetText: greetText.value, customAlertText: customAlertText.value,
     sens: sensInput.value, zoom: zoomInput.value,
     visitAfter: visitAfterInput.value, autoRearm: autoRearmInput.value,
-    zone, zoneConfirmed, dogSpotter: $('dogChk').checked, pipBounds, followZone: $('followZoneChk').checked,
+    zone, zoneConfirmed, mirrorView: viewSelect.value, glimpseSec: num(glimpseInput, 2), dogSpotter: $('dogChk').checked, pipBounds, followZone: $('followZoneChk').checked,
     monitoringEnabled: S.monitoring, soundEnabled: S.sound, shakeEnabled: S.shake, voiceEnabled: S.voice,
     advancedMode: advanced,
     rearmSound: S.rearmSound, autoRearmSound: S.autoRearmSound,
@@ -1985,6 +2002,7 @@ function tick(now) {
   if (!zoneConfirmed && !zoneSuggested && !zoneEdit && firstFrameAt && now - firstFrameAt > 1500) maybeSuggestZone();
   if (!document.hidden) drawSetup();
   drawMirror(now);
+  drawViewPreview();
   updatePipShake(now);
 }
 function isAlerting(now) { return S.monitoring && !visitorActive && now < alertUntil; }
@@ -2113,12 +2131,12 @@ function checkMotion(now) {
 
   const x0 = Math.max(0, Math.floor(zone.x * MW)), x1 = Math.min(MW, Math.ceil((zone.x + zone.w) * MW));
   const y0 = Math.max(0, Math.floor(zone.y * MH)), y1 = Math.min(MH, Math.ceil((zone.y + zone.h) * MH));
-  let changed = 0, total = 0;
+  let changed = 0, total = 0, sumX = 0, minY = MH, maxY = -1;
   for (let y = y0; y < y1; y++) {
     for (let x = x0; x < x1; x++) {
       const i = (y * MW + x) * 4;
       const d = Math.abs(frame[i] - prev[i]) + Math.abs(frame[i + 1] - prev[i + 1]) + Math.abs(frame[i + 2] - prev[i + 2]);
-      if (d > 45) changed++;
+      if (d > 45) { changed++; sumX += x; if (y < minY) minY = y; if (y > maxY) maxY = y; }
       total++;
     }
   }
@@ -2148,6 +2166,7 @@ function checkMotion(now) {
   if (!motionStart && !visitorActive) trackDoor(now, false);
   const level = changed / total * 100;
   const threshold = thresholdPct();
+  updateSeen(now, changed ? { x: (sumX / changed + 0.5) / MW, top: minY / MH, bottom: Math.max((maxY + 1) / MH, zone.y + zone.h * 0.9) } : null, changed >= 3 && level > threshold * 0.5);
   const hasMovement = level > threshold;
   updateMeter(level, threshold);
 
@@ -2238,6 +2257,7 @@ function drawMirror(now) {
   if (shaking) ctx.translate(Math.sin(now * 0.12) * 18 * k, Math.cos(now * 0.16) * 14 * k);
   ctx.drawImage(buf, r.sx, r.sy, r.sw, r.sh, 0, 0, W, H);
   ctx.restore();
+  drawMirrorView(ctx, W, H, k, now);
   drawDogCount(ctx, W, H, k);
   drawArming(ctx, W, H, now);
   if (!pipWindowRef && logoImg.complete && logoImg.naturalWidth > 0) {
@@ -2989,6 +3009,292 @@ soundToggleBtn.onclick = toggleSound;
 shakeToggleBtn.onclick = () => { S.shake = !S.shake; refreshUI(); saveSettings(); };
 voiceToggleBtn.onclick = () => { S.voice = !S.voice; refreshUI(); saveSettings(); if (S.voice) sayGreeting(true); };
 toggleBtn.onclick = () => (pipWindowRef || fsActive || document.pictureInPictureElement) ? stopAll() : openPiP();
+
+// ---------------------------------------------------------------
+// Mirror views – people do not like watching themselves all day. The mirror shows a drawn view;
+// the real camera picture is only shown as a short glimpse when someone walks in.
+// ---------------------------------------------------------------
+const viewSelect = $('viewSelect'), glimpseInput = $('glimpseInput');
+let glimpseUntil = 0, visitCount = 0, fakeVisitUntil = 0, frozenGlimpse = null, frozenAt = 0;
+let seen = { on: false, x: 0.5, top: 0.2, bottom: 0.9, last: 0, since: 0 };   // where the person is, as a share of the camera picture
+let buddy = { x: 0, b: 0, h: 0, a: 0, shown: false, born: 0, leaveAt: 0 };     // the drawn figure, smoothed
+const artCvs = document.createElement('canvas'), artCtx = artCvs.getContext('2d');
+const artSmall = document.createElement('canvas'), artSmallCtx = artSmall.getContext('2d', { willReadFrequently: true });
+let artKey = '', artAt = 0;
+const mirrorView = () => (!zoneConfirmed || viewSelect.value === 'camera') ? 'camera' : viewSelect.value;
+const glimpseMs = () => Math.max(0, num(glimpseInput, 2)) * 1000;
+function updateGlimpseLabel() { $('glimpseVal').textContent = glimpseMs() ? (glimpseMs() / 1000) + ' s' : 'off'; }
+function startGlimpse(now) {
+  visitCount += 1; glimpseUntil = now + glimpseMs(); frozenGlimpse = null;
+}
+// Called from the motion check with the moving pixels inside the door zone
+function updateSeen(now, box, strong) {
+  if (strong && box) {
+    const k = seen.on ? 0.35 : 1;
+    seen.x += (box.x - seen.x) * k; seen.top += (box.top - seen.top) * k; seen.bottom += (box.bottom - seen.bottom) * k;
+    if (!seen.on) seen.since = now;
+    seen.on = true; seen.last = now;
+  }
+}
+const someoneThere = now => (fakeVisitUntil > now) || (seen.on && now - seen.last < 3500) || (visitorActive && !visitorHasLeftOnce && now - seen.last < 15000);
+function tryView() {
+  const now = performance.now();
+  fakeVisitUntil = now + 7000;
+  seen = { on: true, x: zone.x + zone.w / 2, top: zone.y + zone.h * 0.15, bottom: zone.y + zone.h * 0.98, last: now, since: now };
+  startGlimpse(now);
+  setStatus('Showing a pretend visitor in the mirror');
+}
+// Frame position (0..1 of the camera picture) -> mirror canvas pixels
+function toMirror(fx, fy, W, H) {
+  const r = getCropRect(buf.width, buf.height);
+  return { x: (fx * buf.width - r.sx) / r.sw * W, y: (fy * buf.height - r.sy) / r.sh * H };
+}
+
+// The drawing of the room: edges of the door area, like a blueprint. Made when nobody is there.
+function buildArt(W, H, now) {
+  const r = getCropRect(buf.width, buf.height);
+  const key = [W, H, Math.round(r.sx / 8), Math.round(r.sy / 8), Math.round(r.sw / 8)].join(',');
+  const quiet = !someoneThere(now) && now - seen.last > 5000;
+  if (artKey && (key === artKey || !quiet) && (now - artAt < 90000 || !quiet)) return;
+  const sw = 160, sh = Math.max(40, Math.round(160 * H / W));
+  if (artSmall.width !== sw || artSmall.height !== sh) { artSmall.width = sw; artSmall.height = sh; }
+  artSmallCtx.drawImage(buf, r.sx, r.sy, r.sw, r.sh, 0, 0, sw, sh);
+  const d = artSmallCtx.getImageData(0, 0, sw, sh).data, g = new Float32Array(sw * sh);
+  for (let i = 0, j = 0; j < g.length; i += 4, j++) g[j] = d[i] * 0.3 + d[i + 1] * 0.59 + d[i + 2] * 0.11;
+  const mag = new Float32Array(sw * sh); let max = 1;
+  for (let y = 1; y < sh - 1; y++) for (let x = 1; x < sw - 1; x++) {
+    const p = y * sw + x;
+    const gx = g[p - sw + 1] + 2 * g[p + 1] + g[p + sw + 1] - g[p - sw - 1] - 2 * g[p - 1] - g[p + sw - 1];
+    const gy = g[p + sw - 1] + 2 * g[p + sw] + g[p + sw + 1] - g[p - sw - 1] - 2 * g[p - sw] - g[p - sw + 1];
+    mag[p] = Math.hypot(gx, gy); if (mag[p] > max) max = mag[p];
+  }
+  const sorted = Array.from(mag).sort((a, b) => b - a), cut = Math.max(18, sorted[Math.floor(mag.length * 0.13)] || 0);
+  artCvs.width = W; artCvs.height = H;
+  const bg = artCtx.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, '#0b1d33'); bg.addColorStop(1, '#10304f');
+  artCtx.fillStyle = bg; artCtx.fillRect(0, 0, W, H);
+  artCtx.strokeStyle = 'rgba(120,180,255,0.08)'; artCtx.lineWidth = 1;
+  for (let x = 0; x < W; x += W / 16) { artCtx.beginPath(); artCtx.moveTo(x, 0); artCtx.lineTo(x, H); artCtx.stroke(); }
+  for (let y = 0; y < H; y += W / 16) { artCtx.beginPath(); artCtx.moveTo(0, y); artCtx.lineTo(W, y); artCtx.stroke(); }
+  const cw = W / sw, ch = H / sh;
+  for (let p = 0; p < mag.length; p++) if (mag[p] > cut) {
+    artCtx.fillStyle = 'rgba(140,205,255,' + Math.min(0.9, 0.25 + mag[p] / max).toFixed(2) + ')';
+    artCtx.fillRect((p % sw) * cw, Math.floor(p / sw) * ch, cw + 0.5, ch + 0.5);
+  }
+  // the door zone itself
+  const a = toMirror(zone.x, zone.y, W, H), b = toMirror(zone.x + zone.w, zone.y + zone.h, W, H);
+  artCtx.setLineDash([10, 7]); artCtx.strokeStyle = 'rgba(255,204,0,0.75)'; artCtx.lineWidth = 2;
+  artCtx.strokeRect(a.x, a.y, b.x - a.x, b.y - a.y); artCtx.setLineDash([]);
+  artKey = key; artAt = now;
+}
+
+// Where the figure should stand, smoothed so it glides instead of jumping
+function moveBuddy(now, W, H) {
+  const there = someoneThere(now);
+  const foot = toMirror(seen.x, seen.bottom, W, H), head = toMirror(seen.x, seen.top, W, H);
+  const th = Math.max(H * 0.28, Math.min(H * 0.72, (foot.y - head.y) * 0.85));
+  if (there && !buddy.shown) { buddy = { x: foot.x, b: Math.min(H * 0.98, foot.y), h: th, a: 0, shown: true, born: now, leaveAt: 0 }; }
+  if (there) {
+    buddy.leaveAt = 0;
+    buddy.x += (foot.x - buddy.x) * 0.12; buddy.b += (Math.min(H * 0.98, foot.y) - buddy.b) * 0.12; buddy.h += (th - buddy.h) * 0.12;
+    buddy.a = Math.min(1, buddy.a + 0.08);
+  } else if (buddy.shown) {
+    if (!buddy.leaveAt) buddy.leaveAt = now;
+    if (now - buddy.leaveAt > 1200) buddy.a = Math.max(0, buddy.a - 0.06);
+    if (buddy.a <= 0) buddy.shown = false;
+  }
+  return there;
+}
+// A friendly orange figure with big eyes. Waves when it leaves.
+function drawBuddy(g, x, bottom, h, now, alpha, waving) {
+  if (alpha <= 0) return;
+  const pop = Math.min(1, (now - buddy.born) / 350), s = h * (0.6 + 0.4 * (1 - Math.pow(1 - pop, 3)));
+  const bob = Math.sin(now / 260) * s * 0.012, w = s * 0.42, headR = s * 0.17, top = bottom - s + bob;
+  g.save(); g.globalAlpha = alpha;
+  g.fillStyle = 'rgba(0,0,0,0.35)'; g.beginPath(); g.ellipse(x, bottom, w * 0.55, s * 0.03, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#f5a623'; g.strokeStyle = '#8a5200'; g.lineWidth = Math.max(2, s * 0.012);
+  // body
+  g.beginPath(); g.roundRect ? g.roundRect(x - w / 2, top + headR * 1.7, w, s - headR * 1.7 - s * 0.02, w * 0.35) : g.rect(x - w / 2, top + headR * 1.7, w, s - headR * 1.7);
+  g.fill(); g.stroke();
+  // arms
+  const sh = top + headR * 2.4, armL = s * 0.26;
+  g.lineCap = 'round'; g.lineWidth = s * 0.06; g.strokeStyle = '#f5a623';
+  g.beginPath(); g.moveTo(x - w / 2, sh); g.lineTo(x - w / 2 - armL * 0.45, sh + armL * 0.8); g.stroke();
+  const wave = waving ? Math.sin(now / 120) * 0.6 : 0;
+  g.beginPath(); g.moveTo(x + w / 2, sh);
+  if (waving) g.lineTo(x + w / 2 + armL * Math.cos(-1.1 + wave), sh + armL * Math.sin(-1.1 + wave)); else g.lineTo(x + w / 2 + armL * 0.45, sh + armL * 0.8);
+  g.stroke();
+  // head
+  g.fillStyle = '#f5a623'; g.strokeStyle = '#8a5200'; g.lineWidth = Math.max(2, s * 0.012);
+  g.beginPath(); g.arc(x, top + headR, headR, 0, Math.PI * 2); g.fill(); g.stroke();
+  // eyes, looking at you; they blink now and then
+  const blink = (now % 4200) < 140, ex = headR * 0.42, ey = top + headR * 0.95;
+  g.fillStyle = '#fff';
+  [-1, 1].forEach(sd => { g.beginPath(); g.ellipse(x + sd * ex, ey, headR * 0.26, blink ? headR * 0.04 : headR * 0.32, 0, 0, Math.PI * 2); g.fill(); });
+  if (!blink) { g.fillStyle = '#12355b'; [-1, 1].forEach(sd => { g.beginPath(); g.arc(x + sd * ex, ey + headR * 0.06, headR * 0.13, 0, Math.PI * 2); g.fill(); }); }
+  g.strokeStyle = '#8a5200'; g.lineWidth = Math.max(1.5, s * 0.01);
+  g.beginPath(); g.arc(x, top + headR * 1.25, headR * 0.35, 0.15 * Math.PI, 0.85 * Math.PI); g.stroke();
+  g.restore();
+}
+function caption(g, W, H, k, text, sub, color, atBottom) {
+  g.save();
+  g.font = 'bold ' + Math.round(20 * k) + 'px system-ui, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'top';
+  const tw = Math.min(W - 20 * k, g.measureText(text).width + 24 * k), bh = (sub ? 50 : 32) * k;
+  const y0 = atBottom ? H - bh - 10 * k : 10 * k;
+  g.fillStyle = 'rgba(0,0,0,0.55)'; g.fillRect((W - tw) / 2, y0, tw, bh);
+  g.fillStyle = color || '#ffffff'; g.fillText(text, W / 2, y0 + 5 * k, W - 30 * k);
+  if (sub) { g.font = Math.round(13 * k) + 'px system-ui, sans-serif'; g.fillStyle = '#d8e4f0'; g.fillText(sub, W / 2, y0 + 29 * k, W - 30 * k); }
+  g.restore();
+}
+const pick = (list) => list[(visitCount - 1 + list.length) % list.length];
+
+// 1. Virtual door zone
+function drawVirtual(g, W, H, k, now) {
+  buildArt(W, H, now);
+  g.drawImage(artCvs, 0, 0, W, H);
+  const there = moveBuddy(now, W, H);
+  drawBuddy(g, buddy.x, buddy.b, buddy.h, now, buddy.a, !there && buddy.shown);
+  if (there) caption(g, W, H, k, 'Visitor at the door', pick(['Someone is standing in the doorway', 'Coming your way', 'Pretend to be busy', 'Friendly or deadline? Unknown']), '#f5a623', true);
+  else caption(g, W, H, k, 'All clear', 'Virtual view – nobody is filmed', '#7fe0a0', true);
+}
+// 2. Submarine radar
+function drawRadar(g, W, H, k, now) {
+  const cx = W / 2, cy = H * 0.98, R = Math.min(W * 0.48, H * 0.92);
+  g.fillStyle = '#021a0c'; g.fillRect(0, 0, W, H);
+  g.strokeStyle = 'rgba(60,255,120,0.25)'; g.lineWidth = 1.5 * k;
+  for (let i = 1; i <= 4; i++) { g.beginPath(); g.arc(cx, cy, R * i / 4, Math.PI, Math.PI * 2); g.stroke(); }
+  for (let a = -75; a <= 75; a += 25) { const t = (a - 90) * Math.PI / 180; g.beginPath(); g.moveTo(cx, cy); g.lineTo(cx + Math.cos(t) * R, cy + Math.sin(t) * R); g.stroke(); }
+  const sweep = Math.sin(now / 1600) * 78, st = (sweep - 90) * Math.PI / 180;
+  const grd = g.createRadialGradient(cx, cy, 0, cx, cy, R); grd.addColorStop(0, 'rgba(60,255,120,0.0)'); grd.addColorStop(1, 'rgba(60,255,120,0.35)');
+  g.fillStyle = grd; g.beginPath(); g.moveTo(cx, cy); g.arc(cx, cy, R, st - 0.18, st + 0.18); g.closePath(); g.fill();
+  // the door, as a bar on the outer ring
+  const zl = toMirror(zone.x, 0, W, H).x / W, zr = toMirror(zone.x + zone.w, 0, W, H).x / W;
+  const ang = f => ((f - 0.5) * 150 - 90) * Math.PI / 180;
+  g.strokeStyle = 'rgba(255,204,0,0.8)'; g.lineWidth = 5 * k; g.beginPath(); g.arc(cx, cy, R * 0.97, ang(zl), ang(zr)); g.stroke();
+  const there = moveBuddy(now, W, H);
+  if (buddy.shown) {
+    const f = buddy.x / W, dist = 1 - Math.min(0.85, buddy.h / H) * 0.9, t = ang(f), bx = cx + Math.cos(t) * R * dist, by = cy + Math.sin(t) * R * dist;
+    const pulse = 0.5 + 0.5 * Math.sin(now / 150);
+    g.save(); g.globalAlpha = buddy.a;
+    g.fillStyle = 'rgba(120,255,160,' + (0.3 + 0.3 * pulse) + ')'; g.beginPath(); g.arc(bx, by, (14 + 10 * pulse) * k, 0, Math.PI * 2); g.fill();
+    g.fillStyle = '#b8ffcc'; g.beginPath(); g.arc(bx, by, 7 * k, 0, Math.PI * 2); g.fill();
+    g.restore();
+  }
+  g.fillStyle = 'rgba(120,255,160,0.8)'; g.font = Math.round(12 * k) + 'px ui-monospace, monospace'; g.textAlign = 'left'; g.textBaseline = 'bottom';
+  g.fillText('SONAR  ' + (there ? 'CONTACT' : 'NO CONTACT'), 12 * k, H - 10 * k);
+  if (there) caption(g, W, H, k, pick(['Unknown vessel at the door', 'Colleague in the water', 'Coffee vessel approaching', 'Contact bearing door, closing']), 'Dive, dive, dive', '#7dffa8');
+}
+// 3. Retro game
+const retroCvs = document.createElement('canvas'), retroCtx = retroCvs.getContext('2d');
+const SPRITE = ['..XXXX..', '.XXXXXX.', 'XX.XX.XX', 'XXXXXXXX', '.X.XX.X.', 'X......X', '.X....X.'];
+function drawRetro(g, W, H, k, now) {
+  buildArt(W, H, now);
+  const px = Math.max(8, Math.round(W / 48));
+  g.imageSmoothingEnabled = false;
+  g.fillStyle = '#0b0820'; g.fillRect(0, 0, W, H);
+  const pw = Math.max(1, Math.round(W / px)), ph = Math.max(1, Math.round(H / px));
+  if (retroCvs.width !== pw || retroCvs.height !== ph) { retroCvs.width = pw; retroCvs.height = ph; }
+  retroCtx.drawImage(artCvs, 0, 0, pw, ph);
+  g.globalAlpha = 0.55; g.drawImage(retroCvs, 0, 0, W, H); g.globalAlpha = 1;
+  g.fillStyle = 'rgba(11,8,32,0.35)'; g.fillRect(0, 0, W, H);
+  for (let y = 0; y < H; y += 4) { g.fillStyle = 'rgba(0,0,0,0.18)'; g.fillRect(0, y, W, 1); }
+  const there = moveBuddy(now, W, H);
+  if (buddy.shown) {
+    const cell = Math.max(4, buddy.h / 9), sx = buddy.x - cell * 4, sy = buddy.b - cell * SPRITE.length + Math.sin(now / 200) * cell * 0.3;
+    g.save(); g.globalAlpha = buddy.a; g.fillStyle = (Math.floor(now / 400) % 2) ? '#ff5ad1' : '#ffd23f';
+    SPRITE.forEach((row, ry) => [...row].forEach((c, rx) => { if (c === 'X') g.fillRect(Math.round(sx + rx * cell), Math.round(sy + ry * cell), Math.ceil(cell), Math.ceil(cell)); }));
+    g.restore();
+  }
+  g.imageSmoothingEnabled = true;
+  g.font = 'bold ' + Math.round(14 * k) + 'px ui-monospace, "Courier New", monospace'; g.textBaseline = 'top'; g.textAlign = 'left';
+  g.fillStyle = '#7dd3ff'; g.fillText('VISITORS ' + String(visitCount).padStart(3, '0'), 12 * k, 12 * k);
+  g.textAlign = 'right'; g.fillStyle = '#ff6b6b'; g.fillText('FOCUS ' + '♥'.repeat(Math.max(0, 5 - Math.min(5, visitCount))), W - 12 * k, 12 * k);
+  if (there && (Math.floor(now / 500) % 2 === 0)) { g.textAlign = 'center'; g.fillStyle = '#ffd23f'; g.font = 'bold ' + Math.round(18 * k) + 'px ui-monospace, monospace'; g.fillText('A COLLEAGUE APPROACHES – LEVEL ' + visitCount, W / 2, 38 * k, W - 20 * k); }
+  if (!there) { g.textAlign = 'center'; g.fillStyle = '#7dffa8'; g.font = Math.round(13 * k) + 'px ui-monospace, monospace'; g.fillText('PRESS NOTHING TO CONTINUE WORKING', W / 2, H - 26 * k); }
+}
+// 4. Nature documentary
+function drawNature(g, W, H, k, now) {
+  const there = moveBuddy(now, W, H);
+  if (there && frozenGlimpse) {
+    g.drawImage(frozenGlimpse, 0, 0, W, H);
+    g.save(); g.globalCompositeOperation = 'color'; g.fillStyle = '#7a5a30'; g.fillRect(0, 0, W, H); g.restore();
+    const v = g.createRadialGradient(W / 2, H / 2, H * 0.3, W / 2, H / 2, W * 0.7); v.addColorStop(0, 'rgba(0,0,0,0)'); v.addColorStop(1, 'rgba(0,0,0,0.65)');
+    g.fillStyle = v; g.fillRect(0, 0, W, H);
+    g.save(); g.fillStyle = 'rgba(0,0,0,0.6)'; g.fillRect(0, H - 54 * k, W, 54 * k);
+    g.fillStyle = '#f4e4c1'; g.font = 'italic ' + Math.round(15 * k) + 'px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+    g.fillText(pick(['Here we see the colleague in its natural habitat.', 'Cautiously, it approaches the desk. It wants something.', 'The rare meeting-inviter, seldom seen before lunch.', 'Silently, it circles the coffee machine.']), W / 2, H - 27 * k, W - 24 * k);
+    g.restore();
+    return;
+  }
+  const sky = g.createLinearGradient(0, 0, 0, H); sky.addColorStop(0, '#f6c27a'); sky.addColorStop(0.6, '#f3dfb0'); sky.addColorStop(1, '#c9b27a');
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  g.fillStyle = 'rgba(255,240,200,0.9)'; g.beginPath(); g.arc(W * 0.78, H * 0.3, H * 0.11, 0, Math.PI * 2); g.fill();
+  g.fillStyle = '#8f7a45'; g.beginPath(); g.moveTo(0, H * 0.72); for (let x = 0; x <= W; x += W / 20) g.lineTo(x, H * 0.7 + Math.sin(x / W * 7) * H * 0.04); g.lineTo(W, H); g.lineTo(0, H); g.fill();
+  g.fillStyle = '#5d6b3a'; g.fillRect(W * 0.18, H * 0.42, W * 0.012, H * 0.3);
+  g.beginPath(); g.ellipse(W * 0.186, H * 0.42, W * 0.09, H * 0.05, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = 'rgba(90,140,170,0.8)'; g.beginPath(); g.ellipse(W * 0.55, H * 0.86, W * 0.2, H * 0.05, 0, 0, Math.PI * 2); g.fill();
+  g.fillStyle = 'rgba(0,0,0,0.45)'; g.fillRect(0, H - 40 * k, W, 40 * k);
+  g.fillStyle = '#f4e4c1'; g.font = 'italic ' + Math.round(14 * k) + 'px Georgia, serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+  g.fillText('Nothing stirs at the waterhole. The worker is safe – for now.', W / 2, H - 20 * k, W - 20 * k);
+}
+// 5. Office weather report
+function drawWeather(g, W, H, k, now) {
+  const there = moveBuddy(now, W, H);
+  const sky = g.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, there ? '#5b6e82' : '#4aa3e8'); sky.addColorStop(1, there ? '#9aa9b8' : '#bfe3ff');
+  g.fillStyle = sky; g.fillRect(0, 0, W, H);
+  if (!there) {
+    const sx = W * 0.5, sy = H * 0.5, r = H * 0.18, rot = now / 3000;
+    g.strokeStyle = '#ffd23f'; g.lineWidth = 5 * k;
+    for (let i = 0; i < 12; i++) { const a = rot + i * Math.PI / 6; g.beginPath(); g.moveTo(sx + Math.cos(a) * r * 1.25, sy + Math.sin(a) * r * 1.25); g.lineTo(sx + Math.cos(a) * r * 1.6, sy + Math.sin(a) * r * 1.6); g.stroke(); }
+    g.fillStyle = '#ffd23f'; g.beginPath(); g.arc(sx, sy, r, 0, Math.PI * 2); g.fill();
+    caption(g, W, H, k, 'Calm at the door', 'Clear skies, light breeze, zero small talk', '#ffffff');
+  } else {
+    const cx = Math.max(W * 0.2, Math.min(W * 0.8, buddy.x)), cy = H * 0.42, s = Math.max(H * 0.14, buddy.h * 0.3);
+    g.save(); g.globalAlpha = buddy.a;
+    g.fillStyle = '#e9eef3';
+    [[-1, 0, 1], [0, -0.45, 1.25], [1, 0, 1], [0.5, 0.15, 0.9], [-0.5, 0.15, 0.9]].forEach(([dx, dy, rr]) => { g.beginPath(); g.arc(cx + dx * s, cy + dy * s, s * 0.75 * rr, 0, Math.PI * 2); g.fill(); });
+    g.strokeStyle = '#7fb6ff'; g.lineWidth = 3 * k;
+    for (let i = 0; i < 9; i++) { const x = cx - s * 1.4 + i * s * 0.35, off = ((now / 6 + i * 37) % (H * 0.4)); g.beginPath(); g.moveTo(x, cy + s * 0.6 + off); g.lineTo(x - 4 * k, cy + s * 0.6 + off + 12 * k); g.stroke(); }
+    if ((now % 2500) < 120) { g.fillStyle = 'rgba(255,255,200,0.5)'; g.fillRect(0, 0, W, H); }
+    g.restore();
+    caption(g, W, H, k, pick(['Low pressure approaching from the door', 'Storm warning: meeting incoming', 'Heavy small talk expected', 'Local showers of questions']), 'Risk of small talk for the next 10 minutes', '#ffd23f');
+  }
+}
+const VIEW_DRAW = { virtual: drawVirtual, radar: drawRadar, retro: drawRetro, nature: drawNature, weather: drawWeather };
+// Draws the chosen view over the mirror, after the glimpse. Returns true when the live picture is hidden.
+function drawMirrorView(g, W, H, k, now) {
+  const view = mirrorView();
+  if (view === 'camera' || !buf.width) return false;
+  if (now < glimpseUntil) {
+    moveBuddy(now, W, H);
+    g.save(); g.fillStyle = 'rgba(0,0,0,0.5)'; g.font = 'bold ' + Math.round(13 * k) + 'px system-ui, sans-serif';
+    const t = 'Glimpse ' + Math.ceil((glimpseUntil - now) / 1000); g.fillRect(10 * k, 10 * k, g.measureText(t).width + 16 * k, 24 * k);
+    g.fillStyle = '#fff'; g.textBaseline = 'middle'; g.fillText(t, 18 * k, 22 * k); g.restore();
+    return false;
+  }
+  if (!frozenGlimpse && someoneThere(now)) {                     // keep the last real picture for the nature film
+    frozenGlimpse = document.createElement('canvas'); frozenGlimpse.width = W; frozenGlimpse.height = H;
+    frozenGlimpse.getContext('2d').drawImage(cvs, 0, 0);
+  }
+  const fade = Math.min(1, (now - glimpseUntil) / 600);
+  g.save(); g.globalAlpha = fade;
+  (VIEW_DRAW[view] || drawVirtual)(g, W, H, k, now);
+  g.restore();
+  return true;
+}
+// A small copy of the mirror on the Settings page, so you can see the view you pick
+const viewPrev = $('viewPreview'), viewPrevCtx = viewPrev.getContext('2d');
+function drawViewPreview() {
+  if (!$('pageSettings').classList.contains('active') || !cvs.width) return;
+  const w = viewPrev.clientWidth || 320, h = Math.round(w * cvs.height / cvs.width);
+  if (viewPrev.width !== w || viewPrev.height !== h) { viewPrev.width = w; viewPrev.height = h; }
+  viewPrevCtx.drawImage(cvs, 0, 0, w, h);
+}
+viewSelect.onchange = () => { artKey = ''; saveSettings(); };
+glimpseInput.oninput = () => { updateGlimpseLabel(); saveSettings(); };
+$('viewTestBtn').onclick = tryView;
+updateGlimpseLabel();
+
 // Phones: the header buttons move into the tab row as small icons, to save height
 const phoneLayout = window.matchMedia('(max-width: 600px)');
 function placeHeaderButtons() {
