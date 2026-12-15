@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.36" data-build="2026-12-15 21:26"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.37" data-build="2026-12-15 21:43"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.36">
-<title>OfficeMirror v1.10.36 – Jordal EDB</title>
+<meta name="version" content="v1.10.37">
+<title>OfficeMirror v1.10.37 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -250,6 +250,9 @@
   @keyframes tBubble { 0%,60% { opacity: 0; transform: translateY(6px); } 70%,100% { opacity: 1; transform: none; } }
   .t-loop { animation-duration: 3.2s; animation-iteration-count: infinite; animation-timing-function: ease-in-out; }
   .offscreen { position: fixed; left: -20px; top: -20px; width: 2px; height: 2px; opacity: 0; pointer-events: none; }
+  /* iPhone/iPad pause videos that are off screen or invisible – keep the camera video on screen, tiny and almost transparent */
+  .live-video { position: fixed; left: 0; bottom: 0; width: 4px; height: 4px; opacity: 0.01; pointer-events: none; z-index: 0; }
+  .fs-snd { position: absolute; left: 50%; bottom: 70px; transform: translateX(-50%); display: none; z-index: 4; background: rgba(120,80,0,.92); color: #fff; border: 1px solid #f5a623; border-radius: 8px; padding: 8px 14px; font: 600 14px system-ui, sans-serif; }
 </style>
 </head>
 <body class="basic">
@@ -259,7 +262,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.36 • Build 2026-12-15 21:26<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.37 • Build 2026-12-15 21:43<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -309,7 +312,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.36.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.37.html</button>
   </div>
 
   <div class="header">
@@ -328,7 +331,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
         <span class="lbl">Share app</span>
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.36</b><br><span>2026-12-15 21:26</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.37</b><br><span>2026-12-15 21:43</span></div>
     </div>
   </div>
 
@@ -546,6 +549,7 @@
     <details>
       <summary>Version history and backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.37 (2026-12-15):</strong> Fixed sound stopping on iPhone and iPad: iOS paused the hidden camera video, the app then restarted the camera again and again, and every restart cut the sound. The camera video now stays active, a frozen picture is detected from the picture itself, and restarts back off if they do not help. In full screen a tap brings the sound back if iOS has paused it.</li>
         <li><strong>v1.10.36 (2026-12-15):</strong> Fixed: the Mirror and Settings tabs covered the "Why does this exist?" box.</li>
         <li><strong>v1.10.35 (2026-12-15):</strong> The default alert sound is now Phone buzzing on desk (stealth).</li>
         <li><strong>v1.10.34 (2026-12-15):</strong> When you turn the guard back on, it counts down 3 seconds on screen so you can step out of the door zone. New in Advanced settings: Dog spotter – says "Look, a dog" in your language, at most once every 10 minutes, and counts the dogs on the mirror.</li>
@@ -614,18 +618,19 @@
   </div>
 
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.36.html</span>
-    <span>Build 2026-12-15 21:26</span>
+    <span>Jordal EDB • OfficeMirror v1.10.37.html</span>
+    <span>Build 2026-12-15 21:43</span>
   </div>
 </div>
 
-<video id="vid" class="offscreen" autoplay="" muted="" playsinline=""></video>
+<video id="vid" class="live-video" autoplay="" muted="" playsinline=""></video>
 <canvas id="mirrorCvs" class="offscreen" width="640" height="360"></canvas>
 <canvas id="motionCvs" class="offscreen" width="64" height="36"></canvas>
-<video id="pipVid" class="offscreen" autoplay="" muted="" playsinline=""></video>
+<video id="pipVid" class="live-video" autoplay="" muted="" playsinline=""></video>
 
 <div id="fsView" class="fs-view">
   <div class="fs-top"><div class="fs-dot" id="fsDot"></div><div class="fs-badge"><img class="logo-icon" alt="">Jordal EDB</div></div>
+  <div class="fs-snd" id="fsSoundWarn">🔇 Tap anywhere to turn the sound back on</div>
   <div class="fs-visit" id="fsVisit"><button id="fsVisitBtn" type="button">Visitor – Re-arm guard</button></div>
   <div class="fs-bar" id="fsBar">
     <button id="fsMonBtn" type="button" class="active">Guard: ON</button>
@@ -640,7 +645,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.36', build: '2026-12-15 21:26' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.37', build: '2026-12-15 21:43' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
@@ -885,6 +890,7 @@ function ensureAudio() {
   if (!AC) return null;
   if (!audioCtx) {
     audioCtx = new AC();
+    audioCtx.onstatechange = () => { updateSoundWarn(); if (audioCtx && audioCtx.state === 'interrupted') setTimeout(() => audioCtx && audioCtx.resume().catch(() => {}), 800); };
     masterGain = audioCtx.createGain();
     masterGain.connect(audioCtx.destination);
     keepAwake(audioCtx, audioCtx.destination);
@@ -956,8 +962,11 @@ if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
 function updateSoundWarn() {
   const blocked = !audioCtx || audioCtx.state !== 'running';
   $('soundWarn').style.display = blocked && S.sound && !envProblem ? 'block' : 'none';
+  const fs = $('fsSoundWarn'); if (fs) fs.style.display = blocked && S.sound && audioRanOnce ? 'block' : 'none';
+  if (!blocked) audioRanOnce = true;
 }
-['pointerdown', 'keydown'].forEach(ev => window.addEventListener(ev, () => { ensureAudio(); configureOutputs(); }, { capture: true }));
+let audioRanOnce = false;
+['pointerdown', 'touchend', 'keydown'].forEach(ev => window.addEventListener(ev, () => { ensureAudio(); configureOutputs(); for (const o of outs.values()) if (o.ctx.state !== 'running') o.ctx.resume().catch(() => {}); }, { capture: true }));
 window.addEventListener('pointerdown', () => setTimeout(() => { if (isSpoken(soundSelect.value)) warmSpeech(); }, 3000), { once: true });
 $('soundWarn').onclick = () => { ensureAudio(); playAlert(true); };
 
@@ -1903,32 +1912,55 @@ function stopTicker() { if (ticker) { ticker.stop(); ticker = null; } }
 
 let lastSnapTry = 0;
 // Frozen picture? (phones sometimes stop the camera without telling) – wake it up, then restart it
-let firstFrameAt = 0, lastRealFrame = 0;
-const HAS_RVFC = 'requestVideoFrameCallback' in HTMLVideoElement.prototype;
-if (HAS_RVFC) { const onFrame = () => { lastRealFrame = performance.now(); vid.requestVideoFrameCallback(onFrame); }; vid.requestVideoFrameCallback(onFrame); }
+let firstFrameAt = 0;
+// A live camera always has a little noise, so two samples are never identical – unless the picture has frozen
+const fzCvs = document.createElement('canvas'); fzCvs.width = 32; fzCvs.height = 32;   // full-resolution patch: noise is not averaged away
+const fzCtx = fzCvs.getContext('2d', { willReadFrequently: true });
+let fzPrev = null, fzLastSample = 0, lastPixelChange = 0, camRestarts = 0;
+function samplePicture(now) {
+  if (now - fzLastSample < 500 || !vid.videoWidth) return;
+  fzLastSample = now;
+  try {
+    fzCtx.drawImage(vid, Math.max(0, (vid.videoWidth >> 1) - 16), Math.max(0, (vid.videoHeight >> 1) - 16), 32, 32, 0, 0, 32, 32);
+    const d = fzCtx.getImageData(0, 0, 32, 32).data;
+    let changed = !fzPrev;
+    if (fzPrev) for (let i = 0; i < d.length; i++) if (d[i] !== fzPrev[i]) { changed = true; break; }
+    if (changed) { lastPixelChange = now; fzPrev = d; }
+  } catch (e) { lastPixelChange = now; }
+}
 let lastVidTime = -1, lastVidChange = 0, camRecovering = false, lastRecover = 0;
 function watchCamera(now) {
   if (!stream || camRecovering) return;
   if (IS_TOUCH && document.hidden) { lastVidChange = now; return; }   // phones pause the camera in the background – that is normal
   const track = stream.getVideoTracks()[0];
-  if (HAS_RVFC && !document.hidden) { if (lastRealFrame > lastVidChange) lastVidChange = lastRealFrame; }   // counts real new pictures
-  else { const t = vid.currentTime; if (t !== lastVidTime) { lastVidTime = t; lastVidChange = now; } }
+  samplePicture(now);
+  if (lastPixelChange > lastVidChange) lastVidChange = lastPixelChange;
+  if (vid.paused && !document.hidden) vid.play().catch(() => {});      // iOS can pause the video – just play on
   const dead = !track || track.readyState === 'ended';
-  if (dead || now - lastVidChange > 3000) recoverCamera(dead ? 'ended' : 'frozen');
+  if (dead || now - lastVidChange > 5000) recoverCamera(dead ? 'ended' : 'frozen');
 }
 async function recoverCamera(why) {
   const now = performance.now();
-  if (camRecovering || now - lastRecover < 4000) return;
+  // Restarting the camera interrupts the sound on iPhone/iPad, so wait longer each time it did not help
+  const wait = [4000, 30000, 120000, 300000][Math.min(camRestarts, 3)];
+  if (now - lastRecover > 600000) camRestarts = 0;
+  if (camRecovering || now - lastRecover < wait) return;
   camRecovering = true; lastRecover = now;
   try {
     if (why === 'frozen') {                       // first try: just play again
       await vid.play().catch(() => {});
       await new Promise(r => setTimeout(r, 1200));
-      const moving = HAS_RVFC ? performance.now() - lastRealFrame < 1000 : vid.currentTime !== lastVidTime;
+      await new Promise(r => setTimeout(r, 600)); samplePicture(performance.now() + 1000);
+      const moving = performance.now() - lastPixelChange < 2500;
       if (moving && stream && stream.getVideoTracks()[0].readyState === 'live') { lastVidChange = performance.now(); return; }
     }
     setStatus('The camera picture stopped – restarting it…');
-    if (await startPreview()) { quietUntil = performance.now() + 2500; setStatus('Camera restarted automatically'); }
+    camRestarts += 1;
+    if (await startPreview()) {
+      quietUntil = performance.now() + 2500; fzPrev = null; lastPixelChange = performance.now();
+      if (audioCtx && audioCtx.state !== 'running') audioCtx.resume().catch(() => {});   // the restart may have paused the sound
+      setStatus('Camera restarted automatically');
+    }
   } finally { camRecovering = false; lastVidChange = performance.now(); }
 }
 document.addEventListener('visibilitychange', () => {
