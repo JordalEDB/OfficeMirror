@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.31" data-build="2026-12-15 16:24"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.32" data-build="2026-12-15 16:41"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.31">
-<title>OfficeMirror v1.10.31 – Jordal EDB</title>
+<meta name="version" content="v1.10.32">
+<title>OfficeMirror v1.10.32 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -215,7 +215,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.31 • Build 2026-12-15 16:24<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.32 • Build 2026-12-15 16:41<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -265,7 +265,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.31.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.32.html</button>
   </div>
 
   <div class="header">
@@ -284,7 +284,7 @@
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
         Share app
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.31</b><br><span>2026-12-15 16:24</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.32</b><br><span>2026-12-15 16:41</span></div>
     </div>
   </div>
 
@@ -499,6 +499,7 @@
     <details>
       <summary>Version history and backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.32 (2026-12-15):</strong> The alert sound restarts by itself if the browser or phone has put it to sleep, if it stalls, or if a headset or speaker is connected or disconnected. The same goes for extra speakers and the spoken voice.</li>
         <li><strong>v1.10.31 (2026-12-15):</strong> Two pages: Mirror and Settings. The app suggests a door zone; you confirm it and it is locked until you choose Edit door zone. Alerts start only after the first confirmed zone, and the app starts quietly afterwards. Smaller preview on phones. The camera restarts by itself if the picture freezes. A notice when the app is opened inside Messenger, Facebook or a similar app.</li>
         <li><strong>v1.10.30 (2026-12-14):</strong> "Look inside" button at the top: a 10-second animation of the five main parts and how they work together, from camera to mirror.</li>
         <li><strong>v1.10.29 (2026-12-14):</strong> "Inside view" at the bottom of the page: a 10-second exploded view of the parts the app is made of.</li>
@@ -562,8 +563,8 @@
   </div>
 
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.31.html</span>
-    <span>Build 2026-12-15 16:24</span>
+    <span>Jordal EDB • OfficeMirror v1.10.32.html</span>
+    <span>Build 2026-12-15 16:41</span>
   </div>
 </div>
 
@@ -588,7 +589,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.31', build: '2026-12-15 16:24' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.32', build: '2026-12-15 16:41' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
@@ -703,13 +704,18 @@ function showInAppBrowserNotice() {
   if (!app) return;
   const url = (IS_WEB ? location.href.split('#')[0] : WEB_URL);
   const android = /Android/i.test(navigator.userAgent);
-  const how = android ? 'Tap <b>Open in browser</b> below, or the <b>⋮</b> menu and choose <b>Open in Chrome</b>.'
-                      : 'Tap the <b>•••</b> or <b>share</b> button at the top or bottom and choose <b>Open in Safari</b> (or Open in browser).';
+  const ios = IS_IOS;
+  const how = 'Tap <b>Open in browser</b> below. If nothing happens, ' + (android ? 'tap the <b>⋮</b> menu and choose <b>Open in Chrome</b>.' : ios ? 'tap the <b>•••</b> button and choose <b>Open in Safari</b>.' : 'copy the link and paste it in your browser.');
   box.innerHTML = '<b>You opened OfficeMirror inside ' + app + '.</b> The camera, sound and mirror work best in your normal browser. ' + how +
-    '<div class="iab-btns">' + (android ? '<button class="btn small" id="iabOpen" type="button">Open in browser</button>' : '') +
+    '<div class="iab-btns"><button class="btn small" id="iabOpen" type="button">🌐 Open in browser</button>' +
     '<button class="btn sec small" id="iabCopy" type="button">Copy link</button></div>';
   box.style.display = 'block';
-  if (android) $('iabOpen').onclick = () => { location.href = 'intent://' + url.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end'; };
+  $('iabOpen').onclick = () => {
+    const bare = url.replace(/^https?:\/\//, '');
+    if (android) location.href = 'intent://' + bare + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent(url) + ';end';
+    else if (ios) location.href = 'x-safari-https://' + bare;          // iOS 17 and newer: opens Safari
+    else window.open(url, '_blank');
+  };
   $('iabCopy').onclick = async () => {
     try { await navigator.clipboard.writeText(url); $('iabCopy').textContent = 'Link copied – paste it in your browser'; }
     catch (e) { prompt('Copy this link and paste it in your browser:', url); }
@@ -847,6 +853,55 @@ function keepAwake(c, dest) {
     src.connect(g); g.connect(dest); src.start();
   } catch (e) {}
 }
+// ---------------------------------------------------------------
+// Sound watchdog – browsers and phones put sound to sleep after a while, and a headset that is
+// unplugged or reconnected can leave the sound running into nothing. Check every 2 s and repair.
+// ---------------------------------------------------------------
+let lastAudioCheck = 0, ctxTime = -1, ctxStill = 0, ctxNotRunningSince = 0, audioRan = false;
+function rebuildAudio(why) {
+  try { if (audioCtx && audioCtx.state !== 'closed') audioCtx.close().catch(() => {}); } catch (e) {}
+  audioCtx = null; masterGain = null; ctxTime = -1; ctxStill = 0; ctxNotRunningSince = 0;
+  ensureAudio();
+  if (why) setStatus('Sound restarted automatically (' + why + ')');
+}
+function rebuildOutputs() {
+  for (const o of outs.values()) closeOut(o);
+  outs.clear();
+  configureOutputs();
+}
+function checkAudio(now) {
+  if (now - lastAudioCheck < 2000 || !S.sound || !audioCtx) return;
+  lastAudioCheck = now;
+  if (IS_TOUCH && document.hidden) return;                 // phones mute web pages in the background – that is normal
+  const st = audioCtx.state;
+  if (st === 'closed') { rebuildAudio('it was closed'); return; }
+  if (st !== 'running') {                                  // suspended or interrupted (phone call, other app, power saving)
+    if (!ctxNotRunningSince) ctxNotRunningSince = now;
+    audioCtx.resume().then(updateSoundWarn).catch(() => {});
+    if (audioRan && now - ctxNotRunningSince > 6000 && !IS_TOUCH) rebuildAudio('it was asleep');   // never before the first click   // desktop: a fresh start is allowed
+    updateSoundWarn();                                     // phones may need one tap – the yellow box asks for it
+    return;
+  }
+  ctxNotRunningSince = 0; audioRan = true;
+  // "Running" but the clock does not move: the sound is going nowhere (lost headset / speaker)
+  const t = audioCtx.currentTime;
+  if (t === ctxTime) { if ((ctxStill += 1) >= 2) { rebuildAudio('it had stopped'); rebuildOutputs(); return; } }
+  else { ctxTime = t; ctxStill = 0; }
+  for (const [id, o] of outs) {
+    if (o.ctx.state === 'closed') { outs.delete(id); configureOutputs(); continue; }
+    if (o.ctx.state !== 'running') o.ctx.resume().catch(() => {});
+  }
+  // Speech engine stuck in "paused" (Chrome / Edge do this after long idle)
+  try { if (window.speechSynthesis && speechSynthesis.paused) speechSynthesis.resume(); } catch (e) {}
+}
+// A headset or speaker was connected or disconnected: start the sound again on the current outputs
+if (navigator.mediaDevices && navigator.mediaDevices.addEventListener) {
+  let devTimer = 0;
+  navigator.mediaDevices.addEventListener('devicechange', () => {
+    clearTimeout(devTimer);
+    devTimer = setTimeout(() => { if (audioCtx) { rebuildAudio('audio devices changed'); rebuildOutputs(); } }, 1200);
+  });
+}
 function updateSoundWarn() {
   const blocked = !audioCtx || audioCtx.state !== 'running';
   $('soundWarn').style.display = blocked && S.sound && !envProblem ? 'block' : 'none';
@@ -908,6 +963,7 @@ function updateSpeakerHint() {
 }
 
 function playBuffer(key) {
+  if (audioCtx && audioCtx.state === 'closed') rebuildAudio();
   const b = soundBuffers[key] || soundBuffers.default;
   if (!b) return;
   const vol = alertVolume();
@@ -1804,6 +1860,7 @@ document.addEventListener('visibilitychange', () => {
 function tick(now) {
   runBurst(now);
   watchCamera(now);
+  checkAudio(now);
   if (pipLock && pipNeedsSnap && pipWindowRef && !pipWindowRef.closed && now - lastSnapTry > 1500) { lastSnapTry = now; enforcePipSize(pipWindowRef); }
   if (greetPending && burstLeft === 0 && now >= burstNextAt && (!speechBusy() || now - speakStartedAt > 9000)) { greetPending = false; sayGreeting(); }
   if (!stream || vid.readyState < 2 || !vid.videoWidth) return;
@@ -2859,6 +2916,7 @@ function adaptToDevice() {
 }
 async function init() {
   adaptToDevice();
+  showInAppBrowserNotice();          // first: in Messenger and similar apps the camera is often blocked
   setTimeout(updateInstallUI, 0);
   setAdvanced(false, false);
   envProblem = detectEnvironmentProblem();
@@ -2881,7 +2939,6 @@ async function init() {
   loadVoices();
   if (saved.voiceName) selectIfPresent(voiceSelect, saved.voiceName);
   navigator.mediaDevices.addEventListener('devicechange', () => enumerateDevices(false));
-  showInAppBrowserNotice();
   updateZoneBar();
   if (zoneConfirmed && S.monitoring) {
     // Start quietly: you are probably moving around right now. The guard arms after 5 s of a quiet doorway.
