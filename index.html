@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.32" data-build="2026-12-15 16:41"><head>
+<html lang="en" data-app="OfficeMirror" data-vendor="Jordal EDB" data-version="v1.10.33" data-build="2026-12-15 16:48"><head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -9,8 +9,8 @@
 <meta name="theme-color" content="#121212">
 <link rel="apple-touch-icon" id="touchIcon" href="">
 <meta name="application-name" content="OfficeMirror - Jordal EDB">
-<meta name="version" content="v1.10.32">
-<title>OfficeMirror v1.10.32 – Jordal EDB</title>
+<meta name="version" content="v1.10.33">
+<title>OfficeMirror v1.10.33 – Jordal EDB</title>
 <link rel="icon" id="favicon" href="">
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -141,6 +141,49 @@
     button.btn { padding: 12px 8px; font-size: 13.5px; }
     .grid2 { grid-template-columns: 1fr; }
   }
+  /* Phones: the Mirror page fits on one screen. Start-up first: picture, door zone, Open mirror. */
+  .tabs-tools { display: none; }
+  @media (max-width: 600px) {
+    body { padding-top: max(6px, env(safe-area-inset-top)); padding-bottom: 6px; }
+    .panel { padding: 10px 12px; }
+    .header { margin-bottom: 4px; padding-bottom: 6px; gap: 8px; flex-wrap: nowrap; align-items: center; }
+    .header-left { flex: 1 1 auto; gap: 8px; min-width: 0; }
+    .header-actions { flex: 0 0 auto; }
+    .header-actions .share-btn { display: none !important; }
+    .logo-tile img { width: 44px; height: 27px; }
+    .header-title h3 { font-size: 17px; }
+    .header-title .tagline, .header-title .sub-txt { display: none; }
+    .header-title > span:last-child { display: block; font-size: 11px; white-space: nowrap; }
+    .stamp { font-size: 9px; padding: 2px 6px; }
+    .stamp b { font-size: 10.5px; }
+    .tabs { margin: 0 -2px 6px; align-items: center; }
+    .tabs .tab { padding: 7px 4px; font-size: 13.5px; }
+    .tabs-tools { display: flex; gap: 6px; padding-left: 6px; }
+    .tabs-tools .share-btn { padding: 5px 8px; font-size: 14px; }
+    .lbl { display: none; }
+    #pageMirror.active { display: flex; flex-direction: column; }
+    #camLabel { display: none; }
+    #pageMirror .cam-row { order: 1; margin-top: 0; }
+    #pageMirror .cam-row select { margin-top: 0; padding: 6px; }
+    #pageMirror .cam-row .btn { padding: 6px 12px; font-size: 16px; }
+    #camWarn { order: 2; }
+    #pageMirror .preview-wrap { order: 3; margin-top: 6px; }
+    #setupCvs { width: auto; max-width: 100%; max-height: clamp(130px, calc(100svh - 460px), 46vh); }
+    #pageMirror .zone-bar { order: 4; margin-top: 4px; gap: 6px; flex-wrap: nowrap; }
+    #pageMirror .zone-bar .zone-msg { flex: 1 1 auto; font-size: 11.5px; line-height: 1.3; }
+    #pageMirror .zone-bar .btn { padding: 7px 9px; font-size: 12.5px; white-space: nowrap; }
+    #pageMirror .row-open { order: 5; margin-top: 8px; }
+    #pageMirror .row-open #toggleBtn { padding: 13px 8px; font-size: 15px; }
+    #pageMirror .row-toggles { order: 6; margin-top: 6px; flex-wrap: nowrap; }
+    #pageMirror .row-toggles .btn { padding: 8px 6px; font-size: 12.5px; line-height: 1.2; }
+    #pageMirror .sens-label { order: 7; margin-top: 8px; font-size: 12px; }
+    #pageMirror .sens-input { order: 8; }
+    #pageMirror .meter { order: 9; margin-top: 4px; }
+    #soundWarn { order: 10; padding: 4px 8px; margin-top: 6px; }
+    #status { order: 11; margin-top: 6px !important; font-size: 11.5px !important; }
+    .footer-rev { display: none; }
+    .iab-warn { padding: 8px 10px; font-size: 12px; }
+  }
   /* Basic / Advanced mode */
   body.basic .adv { display: none !important; }
   .adv-row { margin-top: 16px; border-top: 1px solid #2c2c2c; padding-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
@@ -215,7 +258,7 @@
     <h1>OfficeMirror</h1>
     <p class="splash-tag">Noise-cancelling headphones don't cancel colleagues.</p>
     <div class="splash-bar"><div></div></div>
-    <p class="splash-meta">v1.10.32 • Build 2026-12-15 16:41<br>Jordal EDB Apps</p>
+    <p class="splash-meta">v1.10.33 • Build 2026-12-15 16:48<br>Jordal EDB Apps</p>
     <p class="splash-skip" id="splashSkip">Click anywhere to skip</p>
   </div>
 </div>
@@ -265,7 +308,7 @@
     </ol>
     <span style="font-size:12px">On <b>iPhone / iPad</b>: open the app from its web address (https link) in Safari – not from the Files app or a preview.</span><br>
     <a class="btn" href="https://jordaledb.github.io/OfficeMirror/" target="_blank" rel="noopener" style="display:inline-block; text-decoration:none; margin-right:6px; background:#0066cc;">Open the web version</a>
-    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.32.html</button>
+    <button id="envDownloadBtn" class="btn" type="button">Download OfficeMirror v1.10.33.html</button>
   </div>
 
   <div class="header">
@@ -274,17 +317,17 @@
       <div class="header-title">
         <h3>OfficeMirror<span class="tip"><b>Why does this exist?</b><br>I wear noise-cancelling headphones. They cancel the noise, but not the colleague who suddenly appears at my shoulder. After one jump scare too many, I built a rear-view mirror for my desk.<br><br>OfficeMirror watches the door with your webcam, shows a tiny mirror in the corner of your screen and gives you a heads-up <i>before</i> the shoulder tap.<br><br><b>Fewer jump scares. More dignity. Coffee stays in the cup.</b></span></h3>
         <span class="tagline">Noise-cancelling headphones don't cancel colleagues.</span>
-        <span>Jordal EDB Apps • Rear-view mirror and guard • <a href="#" id="howToLink" style="color:#9fc5ff">How to use</a></span>
+        <span><span class="sub-txt">Jordal EDB Apps • Rear-view mirror and guard • </span><a href="#" id="howToLink" style="color:#9fc5ff">How to use</a></span>
       </div>
     </div>
     <div class="header-actions">
-      <button id="installBtn" class="share-btn" type="button" style="display:none; background:#0066cc; border-color:#0066cc; color:#fff;" title="Install OfficeMirror as an app – own window, own icon, pin to taskbar">⬇ Install app</button>
-      <button id="insideBtn" class="share-btn" type="button" title="See the five main parts of OfficeMirror and how they work together (10 seconds)">🔍 Look inside</button>
+      <button id="installBtn" class="share-btn" type="button" style="display:none; background:#0066cc; border-color:#0066cc; color:#fff;" title="Install OfficeMirror as an app – own window, own icon, pin to taskbar">⬇<span class="lbl"> Install app</span></button>
+      <button id="insideBtn" class="share-btn" type="button" title="See the five main parts of OfficeMirror and how they work together (10 seconds)">🔍<span class="lbl"> Look inside</span></button>
       <button id="shareBtn" class="share-btn" title="Share the HTML file with colleagues (Teams / Outlook)">
         <svg viewBox="0 0 24 24"><path d="M18 16.08c-.76 0-1.44.3-1.96.77L8.91 12.7c.05-.23.09-.46.09-.7s-.04-.47-.09-.7l7.05-4.11c.54.5 1.25.81 2.04.81 1.66 0 3-1.34 3-3s-1.34-3-3-3-3 1.34-3 3c0 .24.04.47.09.7L8.04 9.81C7.5 9.31 6.79 9 6 9c-1.66 0-3 1.34-3 3s1.34 3 3 3c.79 0 1.5-.31 2.04-.81l7.12 4.16c-.05.21-.08.43-.08.65 0 1.61 1.31 2.92 2.92 2.92s2.92-1.31 2.92-2.92c0-1.61-1.31-2.92-2.92-2.92z"></path></svg>
-        Share app
+        <span class="lbl">Share app</span>
       </button>
-      <div class="stamp" title="Build Stamp"><b>v1.10.32</b><br><span>2026-12-15 16:41</span></div>
+      <div class="stamp" title="Build Stamp"><b>v1.10.33</b><br><span>2026-12-15 16:48</span></div>
     </div>
   </div>
 
@@ -314,12 +357,13 @@
   <div class="tabs" role="tablist">
     <button class="tab active" type="button" data-page="pageMirror" role="tab">🪞 Mirror</button>
     <button class="tab" type="button" data-page="pageSettings" role="tab">⚙️ Settings</button>
+    <div class="tabs-tools" id="tabsTools"></div>
   </div>
   <div id="pageMirror" class="page active">
   <label id="camLabel">Camera (laptop or external USB camera):</label>
-  <div class="inline-group">
+  <div class="inline-group cam-row">
     <select id="camSelect"></select>
-    <button id="refreshDevicesBtn" class="btn sec small">Refresh devices</button>
+    <button id="refreshDevicesBtn" class="btn sec small" title="Refresh devices">↻<span class="lbl"> Refresh devices</span></button>
   </div>
   <div id="camWarn" class="cam-warn"></div>
 
@@ -335,18 +379,18 @@
     </div>
   </div>
 
-  <label>Sensitivity in door zone: <span id="sensVal">40</span>% &nbsp;<span style="color:#777">(movement now: <span id="meterVal">–</span>)</span></label>
-  <input type="range" id="sens" min="5" max="95" value="40">
+  <label class="sens-label">Sensitivity in door zone: <span id="sensVal">40</span>% &nbsp;<span style="color:#777">(movement now: <span id="meterVal">–</span>)</span></label>
+  <input type="range" id="sens" class="sens-input" min="5" max="95" value="40">
   <div class="meter" title="Green/red bar = movement in the door zone. Orange line = trigger level."><div class="fill" id="meterFill"></div><div class="mark" id="meterMark"></div></div>
 
   <div id="soundWarn" class="warn">🔇 Sound is blocked by the browser until you click once in this window. Click here to enable sound.</div>
-  <div class="row">
+  <div class="row row-toggles">
     <button id="monitoringToggleBtn" class="btn toggle-on">Monitoring: ACTIVE</button>
     <button id="soundToggleBtn" class="btn toggle-on">Sound alert: ON</button>
     <button id="shakeToggleBtn" class="btn toggle-on adv">Shake: ON</button>
   </div>
 
-  <div class="row">
+  <div class="row row-open">
     <button id="toggleBtn" class="btn">Open mirror (top right)</button>
     <button id="resetPipPosBtn" class="btn sec small adv" title="Reset the pop-up to its small default size">Reset size</button>
   </div>
@@ -499,6 +543,7 @@
     <details>
       <summary>Version history and backup</summary>
       <ul class="history-list">
+        <li><strong>v1.10.33 (2026-12-15):</strong> On phones the Mirror page fits on one screen without scrolling: compact header, the camera picture sized to the screen, and Open mirror right below the door zone.</li>
         <li><strong>v1.10.32 (2026-12-15):</strong> The alert sound restarts by itself if the browser or phone has put it to sleep, if it stalls, or if a headset or speaker is connected or disconnected. The same goes for extra speakers and the spoken voice.</li>
         <li><strong>v1.10.31 (2026-12-15):</strong> Two pages: Mirror and Settings. The app suggests a door zone; you confirm it and it is locked until you choose Edit door zone. Alerts start only after the first confirmed zone, and the app starts quietly afterwards. Smaller preview on phones. The camera restarts by itself if the picture freezes. A notice when the app is opened inside Messenger, Facebook or a similar app.</li>
         <li><strong>v1.10.30 (2026-12-14):</strong> "Look inside" button at the top: a 10-second animation of the five main parts and how they work together, from camera to mirror.</li>
@@ -563,8 +608,8 @@
   </div>
 
   <div class="footer-rev">
-    <span>Jordal EDB • OfficeMirror v1.10.32.html</span>
-    <span>Build 2026-12-15 16:41</span>
+    <span>Jordal EDB • OfficeMirror v1.10.33.html</span>
+    <span>Build 2026-12-15 16:48</span>
   </div>
 </div>
 
@@ -589,7 +634,7 @@
 // Meta + clean copy of this file (captured before anything changes)
 // ---------------------------------------------------------------
 const WEB_URL = 'https://jordaledb.github.io/OfficeMirror/';
-const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.32', build: '2026-12-15 16:41' };
+const APP = { name: 'OfficeMirror', vendor: 'Jordal EDB', version: 'v1.10.33', build: '2026-12-15 16:48' };
 const ORIGINAL_HTML = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
 const STATE_KEY = 'officemirror-settings-v1';
 
@@ -1628,7 +1673,7 @@ function selectIfPresent(sel, value) {
 // ---------------------------------------------------------------
 function refreshUI() {
   if (!S.monitoring) { monitoringToggleBtn.textContent = 'Monitoring: PAUSED'; monitoringToggleBtn.className = 'btn sec'; }
-  else if (visitorActive) { monitoringToggleBtn.textContent = 'Visitor (click to re-arm)'; monitoringToggleBtn.className = 'btn visit-mode'; }
+  else if (visitorActive) { monitoringToggleBtn.textContent = phoneLayout.matches ? 'Visitor – tap to re-arm' : 'Visitor (click to re-arm)'; monitoringToggleBtn.className = 'btn visit-mode'; }
   else { monitoringToggleBtn.textContent = 'Monitoring: ACTIVE'; monitoringToggleBtn.className = 'btn toggle-on'; }
   soundToggleBtn.textContent = S.sound ? 'Sound alert: ON' : 'Sound alert: OFF';
   soundToggleBtn.className = S.sound ? 'btn toggle-on' : 'btn sec';
@@ -2875,6 +2920,17 @@ soundToggleBtn.onclick = toggleSound;
 shakeToggleBtn.onclick = () => { S.shake = !S.shake; refreshUI(); saveSettings(); };
 voiceToggleBtn.onclick = () => { S.voice = !S.voice; refreshUI(); saveSettings(); if (S.voice) sayGreeting(true); };
 toggleBtn.onclick = () => (pipWindowRef || fsActive || document.pictureInPictureElement) ? stopAll() : openPiP();
+// Phones: the header buttons move into the tab row as small icons, to save height
+const phoneLayout = window.matchMedia('(max-width: 600px)');
+function placeHeaderButtons() {
+  const tools = $('tabsTools'), head = document.querySelector('.header-actions'), stamp = head.querySelector('.stamp');
+  ['installBtn', 'insideBtn', 'shareBtn'].forEach(id => {
+    const b = $(id);
+    if (phoneLayout.matches) tools.appendChild(b); else head.insertBefore(b, stamp);
+  });
+}
+placeHeaderButtons();
+phoneLayout.addEventListener ? phoneLayout.addEventListener('change', placeHeaderButtons) : phoneLayout.addListener(placeHeaderButtons);
 // Two pages: Mirror (everyday use) and Settings
 function showPage(id) {
   document.querySelectorAll('.tabs .tab').forEach(t => t.classList.toggle('active', t.dataset.page === id));
